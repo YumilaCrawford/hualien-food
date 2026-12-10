@@ -669,7 +669,7 @@ const RAW=[
 ['原野牧場','Yuanye Muchang','新城鄉七星街9號','10:00–17:30',[],'','S',[2],['goatlatte'],[],[],24.0050,121.6200,1],
 ['Truku 的屋頂','Truku de Wuding','秀林鄉270號','11:00–14:00, 17:30–18:30',[3],'','LD',[2],['hunter','wildegg','makaosalad','saltporkrice'],['bookahead','minorder'],[['d','hunter','350',''],['d','wildegg','180',''],['d','makaosalad','100','']],24.1500,121.6200,0],
 ['小好美 Hao-Mei 廚房','Xiao Haomei Chufang','秀林鄉景美村加灣17-51號','11:00–15:00',[1,2],'','L',[1],['makaorou'],['hwy9','lunchonly'],[],24.0520,121.6150,1],
-['尚啦雅麵飯館','Shanglaya Mian Fan Guan','萬榮鄉明利村明利107之2','06:00–09:00, 10:30–20:00',[],'','BLD',[1],['noodlerice'],['resonly'],[],23.7270,121.3820,1],
+['尚啦雅麵飯館','Shanglaya Mian Fan Guan','萬榮鄉明利村明利107之2','06:00–09:00, 10:30–20:00',[],'','BLD',[1],['noodlerice'],['resonly'],[],23.7270,121.3820,2],
 ['嗡嗡私廚','Wengweng Sichu','卓溪鄉卓溪村中正路43號','17:30–21:00',[],'','D',[3],['bunongmeal'],['resonly'],[['d','bunongmeal','600–800','']],23.3900,121.2450,1],
 ['愛朱家（原無名乾麵）','Aizhujia (Wuming Ganmian)','和平路251號','11:00–15:00, 16:00–18:50',[],'','LD',[1],['ganmian','bianshi'],['fat60','soldout'],[['d','ganmian','55','']],23.9820,121.6060,0],
 ['源香飲食店（新港街無名麵店）','Yuanxiang Yinshidian','新港街65號','09:00–19:00',[0],'','BLD',[1],['ganmian'],['nosign'],[],23.9744,121.6052,1],
@@ -691,9 +691,11 @@ const $=s=>document.querySelector(s), NS='http://www.w3.org/2000/svg';
 const MEALS={B:{k:'mB',e:'🍳',c:'#f08c00'},L:{k:'mL',e:'🍱',c:'#2f9e44'},D:{k:'mD',e:'🍜',c:'#c92a2a'},S:{k:'mS',e:'🍰',c:'#d6336c'}};
 const TIERS={1:{k:'tLow',d:'≤ NT$150'},2:{k:'tMid',d:'NT$150–400'},3:{k:'tHigh',d:'NT$400+'}};
 const px=(lat,lng)=>({x:(lng-121.575)/0.06*1000,y:(23.998-lat)/0.048*876});
-const shops=RAW.map((r,i)=>{const [name,py,addr,T,C,Xk,m,p,dishes,notes,P,lat,lng,est]=r;
+const ALLSHOPS=RAW.map((r,i)=>{const [name,py,addr,T,C,Xk,m,p,dishes,notes,P,lat,lng,est]=r;
   const ar=(AREA_RE.find(a=>addr.startsWith(a[0]))||[0,'city'])[1];
-  return {id:i,name,py,addr,area:ar,full:(ar==='city'?'花蓮縣花蓮市':'花蓮縣')+addr,T,C,Xk,meals:m.split(''),prices:p,dishes,notes,P,est:!!est,lat,lng,...px(lat,lng)}});
+  return {id:i,name,py,addr,area:ar,full:(ar==='city'?'花蓮縣花蓮市':'花蓮縣')+addr,T,C,Xk,meals:m.split(''),prices:p,dishes,notes,P,est:est===1,hide:est===2,lat,lng,...px(lat,lng)}});
+const shops=ALLSHOPS.filter(s=>!s.hide);
+const byId=Object.fromEntries(shops.map(s=>[s.id,s]));
 const st={p:new Set(),m:new Set(),a:new Set(),q:'',sel:null};
 const svg=$('#svg'),pinsG=$('#pins'),info=$('#info'),listEl=$('#list'),wrap=$('#mapwrap');
 
@@ -817,17 +819,17 @@ function render(fitMap=true){
 function mark(){
   document.querySelectorAll('.card').forEach(c=>c.classList.toggle('sel',+c.dataset.id===st.sel));
   shops.forEach(s=>s.el.classList.toggle('sel',s.id===st.sel));
-  const s=shops[st.sel];if(s)pinsG.appendChild(s.el);
+  const s=byId[st.sel];if(s)pinsG.appendChild(s.el);
 }
 function fillInfo(){
-  const s=shops[st.sel];if(!s)return;const pl=priceText(s),dl=dishLine(s),nl=noteLine(s);
+  const s=byId[st.sel];if(!s)return;const pl=priceText(s),dl=dishLine(s),nl=noteLine(s);
   info.innerHTML=`<button class="x" aria-label="×">×</button><h3>${s.name} <span class="tier">${tierText(s)}</span></h3>${isZh()?'':`<p>${s.py}</p>`}${dl?`<p>${dl}</p>`:''}${nl?`<p>${nl}</p>`:''}<p>${hoursHTML(s)}</p><p>📍 ${s.full}${pl?'<br>💰 '+pl:''}</p><div class="acts"><a href="${gmap(s)}" target="_blank" rel="noopener">${t('gmaps')}</a></div>`;
 }
 function select(id,o={}){
   st.sel=id;mark();
   if(id==null){info.classList.remove('on');return}
   fillInfo();info.classList.add('on');
-  const s=shops[id];
+  const s=byId[id];
   if(o.fly!==false){const w=Math.min(view.w,340);go(box(s.x,s.y+w*asp()*0.2,w))}
   if(o.scroll){const c=listEl.querySelector(`.card[data-id="${id}"]`);if(c)c.scrollIntoView({behavior:'smooth',block:'nearest'})}
   if(o.mapView&&innerWidth<960)wrap.scrollIntoView({behavior:'smooth',block:'center'});
@@ -962,7 +964,7 @@ function renderReport(){
   $('#r-dish').placeholder=t('rDishPh');
   $('#r-demo').hidden=SB_ON;$('#r-demo').textContent=t('rDemo');
   const d=new Intl.DateTimeFormat(LANGS[li][2],{month:'numeric',day:'numeric'});
-  const rows=reports.slice(0,15).map(r=>{const s=shops[r.shop_id];if(!s)return '';
+  const rows=reports.slice(0,15).map(r=>{const s=byId[r.shop_id];if(!s)return '';
     return `<li><b>${esc(s.name)}</b> <span class="amt">NT$${+r.amount}</span><br><span class="sub2">${r.dish?esc(r.dish)+' · ':''}${r.meal&&MEALS[r.meal]?MEALS[r.meal].e+' ':''}${d.format(new Date(r.created_at))}</span></li>`}).join('');
   $('#r-list').innerHTML=rows?`<ul class="rlist">${rows}</ul>`:`<p class="lead">${t('rNone')}</p>`;
 }
@@ -1065,7 +1067,7 @@ function gameQuiz(){
     used.add(d.sid);used.add('k'+d.k);
     const has=new Set(shops.filter(s=>s.dishes.includes(d.k)).map(s=>s.id));
     const others=shuffle(shops.filter(s=>!has.has(s.id))).slice(0,3);
-    qs.push({k:d.k,sid:d.sid,ok:has,opts:shuffle([shops[d.sid],...others])});
+    qs.push({k:d.k,sid:d.sid,ok:has,opts:shuffle([byId[d.sid],...others])});
   }
   let i=0,score=0;
   const ask=()=>{
@@ -1077,7 +1079,7 @@ function gameQuiz(){
     GA.querySelectorAll('.qopt').forEach(b=>b.onclick=()=>{
       GA.querySelectorAll('.qopt').forEach(x=>{x.disabled=true;if(q.ok.has(+x.dataset.id))x.classList.add('ok')});
       const good=q.ok.has(+b.dataset.id);if(good)score++;else b.classList.add('no');
-      $('#qfb').innerHTML=`<p class="${good?'okmsg':'nomsg'}">${good?t('gRight'):t('gWrong')+' '+esc(shops[q.sid].name)}</p><button class="btn go" id="qnext">${i+1<N?t('gNext'):t('gEnd')}</button>`;
+      $('#qfb').innerHTML=`<p class="${good?'okmsg':'nomsg'}">${good?t('gRight'):t('gWrong')+' '+esc(byId[q.sid].name)}</p><button class="btn go" id="qnext">${i+1<N?t('gNext'):t('gEnd')}</button>`;
       $('#qnext').onclick=()=>{i++;if(i<N)ask();else end()};
     });
   };
