@@ -715,7 +715,8 @@ const closeDrawer=()=>{drawer.classList.remove('open');scrim.classList.remove('o
 $('#burger').onclick=()=>{drawer.classList.toggle('open');scrim.classList.toggle('on')};
 scrim.onclick=closeDrawer;
 drawer.addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(b)showPage(b.dataset.pg)});
-function showPage(p){
+function showPage(p,nopush){
+  if(!nopush&&p!==page)history.pushState({pg:p},'');
   page=p;
   PAGES.forEach(x=>{$('#pg-'+x).hidden=(x!==p)});
   drawer.querySelectorAll('[data-pg]').forEach(b=>b.classList.toggle('on',b.dataset.pg===p));
@@ -725,6 +726,14 @@ function showPage(p){
   if(p==='games')showGameMenu();
   window.scrollTo({top:0});
 }
+
+history.replaceState({pg:'home'},'');
+window.addEventListener('popstate',e=>{
+  const s=e.state||{pg:'home'};
+  if(gameStop){gameStop();gameStop=null}
+  closeDrawer();showPage(s.pg||'home',true);
+});
+const inSub=()=>!!(history.state&&history.state.sub);
 
 /* ---------- 回報 ---------- */
 let reports=[];
@@ -776,14 +785,14 @@ $('#r-form').addEventListener('submit',async e=>{
   try{
     if(SB_ON){
       const r=await fetch(`${SB_URL}/rest/v1/reports`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)});
-      if(!r.ok)throw new Error(r.status);
+      if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,140));
     }else{const a=lsGet('hl-reports',[]);a.unshift({...row,created_at:new Date().toISOString()});lsSet('hl-reports',a.slice(0,500))}
     reports.unshift({...row,created_at:new Date().toISOString()});
     last[sid]=Date.now();lsSet('hl-last',last);
     msg.textContent=t('rThanks');msg.className='msg ok';
     $('#r-amt').value='';$('#r-dish').value='';
     applyReports();
-  }catch(err){bad('rErr')}
+  }catch(err){bad('rErr');msg.textContent+=' ['+err.message+']'}
 });
 
 /* ---------- 小遊戲 ---------- */
@@ -793,7 +802,8 @@ const back=()=>`<button class="btn" data-g="menu">${t('gBack')}</button>`;
 GA.addEventListener('click',e=>{
   const b=e.target.closest('[data-g]');if(!b)return;
   const g=b.dataset.g;
-  if(g==='menu')showGameMenu();else if(g==='wheel')gameWheel();else if(g==='quiz')gameQuiz();else if(g==='mem')gameMemory();
+  const enter=f=>{if(!inSub())history.pushState({pg:'games',sub:1},'');f()};
+  if(g==='menu'){if(inSub())history.back();else showGameMenu()}else if(g==='wheel')enter(gameWheel);else if(g==='quiz')enter(gameQuiz);
   else if(g==='map'){const id=+b.dataset.id;showPage('home');select(id,{mapView:true})}
 });
 let gameStop=null;
@@ -803,16 +813,16 @@ function showGameMenu(){
   area(`<div class="gmenu">
    <button class="gcard" data-g="wheel"><b>${t('gWheel')}</b><span>${t('gWheelD')}</span></button>
    <button class="gcard" data-g="quiz"><b>${t('gQuiz')}</b><span>${t('gQuizD')}</span>${best.quiz!=null?`<em>${fmt(t('gBest'),{b:best.quiz+' / 5'})}</em>`:''}</button>
-   <button class="gcard" data-g="mem"><b>${t('gMem')}</b><span>${t('gMemD')}</span>${best.mem!=null?`<em>${fmt(t('gBest'),{b:best.mem})}</em>`:''}</button>
   </div>`);
 }
 /* 轉盤 */
 function gameWheel(){
   const pool=visible();
   if(!pool.length){area(`<p class="lead">${t('gNone')}</p>${back()}`);return}
-  const picks=shuffle(pool).slice(0,10),n=picks.length,seg=Math.PI*2/n;
+  const picks=shuffle(pool).slice(0,16),n=picks.length,seg=Math.PI*2/n;
   area(`<h3>${t('gWheel')}</h3><div class="wheelwrap"><canvas id="wheel" width="640" height="640"></canvas><div class="ptr">▼</div></div>
-   <div class="grow"><button class="btn go" id="spin">${t('gSpin')}</button></div><div id="wres"></div>${back()}`);
+   <div class="grow"><button class="btn go" id="spin">${t('gSpin')}</button><button class="btn" id="reshuf">🔀</button></div><div id="wres"></div>${back()}`);
+  $('#reshuf').onclick=()=>gameWheel();
   const cv=$('#wheel'),cx=cv.getContext('2d');
   let rot=0,spinning=false;
   const draw=()=>{
@@ -820,8 +830,8 @@ function gameWheel(){
     picks.forEach((s,i)=>{
       cx.beginPath();cx.moveTo(0,0);cx.arc(0,0,310,i*seg,(i+1)*seg);cx.closePath();
       cx.fillStyle=MEALS[s.meals[0]].c;cx.globalAlpha=i%2?0.82:1;cx.fill();cx.globalAlpha=1;cx.strokeStyle='#fff8ee';cx.lineWidth=4;cx.stroke();
-      cx.save();cx.rotate(i*seg+seg/2);cx.fillStyle='#fff';cx.font='700 30px "Noto Sans TC",sans-serif';cx.textAlign='right';cx.textBaseline='middle';
-      const nm=s.name.replace(/（.*?）/g,'');cx.fillText(nm.length>7?nm.slice(0,7)+'…':nm,290,0);cx.restore();
+      cx.save();cx.rotate(i*seg+seg/2);cx.fillStyle='#fff';cx.font='700 26px "Noto Sans TC",sans-serif';cx.textAlign='right';cx.textBaseline='middle';
+      const nm=s.name.replace(/（.*?）/g,'');cx.fillText(nm.length>6?nm.slice(0,6)+'…':nm,290,0);cx.restore();
     });
     cx.restore();
     cx.beginPath();cx.arc(320,320,34,0,7);cx.fillStyle='#fff8ee';cx.fill();cx.lineWidth=5;cx.strokeStyle='#2b2118';cx.stroke();
@@ -843,10 +853,16 @@ function gameWheel(){
 }
 /* 猜是哪間店 */
 function gameQuiz(){
-  const map={};shops.forEach(s=>s.dishes.forEach(k=>(map[k]=map[k]||[]).push(s.id)));
-  const uniq=Object.keys(map).filter(k=>map[k].length===1);
-  const N=5,qs=shuffle(uniq).slice(0,N).map(k=>{const sid=map[k][0];
-    return{k,sid,opts:shuffle([shops[sid],...shuffle(shops.filter(s=>s.id!==sid)).slice(0,3)])}});
+  const N=5,used=new Set(),qs=[];
+  const dl=shuffle(shops.flatMap(s=>s.dishes.map(k=>({k,sid:s.id}))));
+  for(const d of dl){
+    if(qs.length>=N)break;
+    if(used.has(d.sid)||used.has('k'+d.k))continue;
+    used.add(d.sid);used.add('k'+d.k);
+    const has=new Set(shops.filter(s=>s.dishes.includes(d.k)).map(s=>s.id));
+    const others=shuffle(shops.filter(s=>!has.has(s.id))).slice(0,3);
+    qs.push({k:d.k,sid:d.sid,ok:has,opts:shuffle([shops[d.sid],...others])});
+  }
   let i=0,score=0;
   const ask=()=>{
     const q=qs[i];
@@ -855,8 +871,8 @@ function gameQuiz(){
       <div class="qopts">${q.opts.map(s=>`<button class="qopt" data-id="${s.id}">${esc(s.name)}${isZh()?'':`<small>${esc(s.py)}</small>`}</button>`).join('')}</div>
       <div id="qfb"></div>`);
     GA.querySelectorAll('.qopt').forEach(b=>b.onclick=()=>{
-      GA.querySelectorAll('.qopt').forEach(x=>{x.disabled=true;if(+x.dataset.id===q.sid)x.classList.add('ok')});
-      const good=+b.dataset.id===q.sid;if(good)score++;else b.classList.add('no');
+      GA.querySelectorAll('.qopt').forEach(x=>{x.disabled=true;if(q.ok.has(+x.dataset.id))x.classList.add('ok')});
+      const good=q.ok.has(+b.dataset.id);if(good)score++;else b.classList.add('no');
       $('#qfb').innerHTML=`<p class="${good?'okmsg':'nomsg'}">${good?t('gRight'):t('gWrong')+' '+esc(shops[q.sid].name)}</p><button class="btn go" id="qnext">${i+1<N?t('gNext'):t('gEnd')}</button>`;
       $('#qnext').onclick=()=>{i++;if(i<N)ask();else end()};
     });
@@ -867,32 +883,6 @@ function gameQuiz(){
   };
   ask();
 }
-/* 翻牌配對 */
-const EM={xlb:'🥟',ramen:'🍜',sushi:'🍣',shavedice:'🍧',souffle:'🥞',corn:'🌽',redtea:'🍵',curry:'🍛',kbbq:'🥩',basque:'🍰',goose:'🍗',lobster:'🦞',donburi:'🍚',chaomian:'🍝',mochi:'🍡'};
-function gameMemory(){
-  const keys=shuffle(Object.keys(EM)).slice(0,6);
-  const cards=shuffle(keys.flatMap(k=>[{k,e:1},{k,e:0}]));
-  const short=k=>D[k][li].replace(/（.*?）|\(.*?\)/g,'').trim();
-  area(`<div class="qhead" id="mv"></div><div class="mgrid">${cards.map((c,i)=>`<button class="mcard" data-i="${i}"><span class="mf">?</span><span class="mb">${c.e?EM[c.k]:esc(short(c.k))}</span></button>`).join('')}</div><div id="mfb"></div>${back()}`);
-  let moves=0,open=[],done=0,lock=false;
-  const upd=()=>{$('#mv').textContent=fmt(t('gMoves'),{m:moves})};upd();
-  GA.querySelectorAll('.mcard').forEach(el=>el.onclick=()=>{
-    if(lock||el.classList.contains('up')||el.classList.contains('got'))return;
-    el.classList.add('up');open.push(el);
-    if(open.length===2){
-      moves++;upd();lock=true;
-      const [a,b]=open;
-      if(cards[a.dataset.i].k===cards[b.dataset.i].k){
-        a.classList.add('got');b.classList.add('got');open=[];lock=false;done++;
-        if(done===6){
-          const bs=lsGet('hl-best',{});if(bs.mem==null||moves<bs.mem){bs.mem=moves;lsSet('hl-best',bs)}
-          $('#mfb').innerHTML=`<p class="okmsg">${t('gWin')} ${fmt(t('gMoves'),{m:moves})}</p><button class="btn go" data-g="mem">${t('gAgain')}</button>`;
-        }
-      }else{const tm=setTimeout(()=>{a.classList.remove('up');b.classList.remove('up');open=[];lock=false},900);gameStop=()=>clearTimeout(tm)}
-    }
-  });
-}
-
 /* ---------- 3D 地圖（MapLibre，延遲載入） ---------- */
 let m3=null,is3d=false,m3ready=false,tourTok=0;
 const b3d=$('#b3d'),btour=$('#btour'),bstreet=$('#bstreet'),note=$('#mapnote');
