@@ -587,6 +587,9 @@ glasshouse:['門票可換手作飲料一杯，飲料無限續杯；最晚入園 
 Object.assign(N,{
 soldout:['賣完就打烊，時間僅供參考，出發前請看臉書','卖完就打烊，时间仅供参考，出发前请看脸书','Closes when sold out — hours are a guide only; check their Facebook before going','売り切れ次第閉店。営業時間は目安なので、行く前にFacebookを確認','재료 소진 시 마감, 영업시간은 참고용이니 방문 전 페이스북 확인','ปิดเมื่อของหมด เวลาเป็นเพียงแนวทาง โปรดเช็กเฟซบุ๊กก่อนไป','Hết hàng là đóng cửa, giờ chỉ mang tính tham khảo; hãy xem Facebook trước khi đi','Tutup jika habis; jam hanya perkiraan, cek Facebook sebelum datang','Cierra al agotarse; el horario es orientativo, mira su Facebook antes de ir','Ferme dès que tout est vendu ; horaires indicatifs, consultez leur Facebook avant d’y aller']
 });
+Object.assign(N,{
+cashonly:['只收現金','只收现金','Cash only','現金のみ','현금만 가능','รับเฉพาะเงินสด','Chỉ nhận tiền mặt','Hanya tunai','Solo efectivo','Espèces uniquement']
+});
 
 /* [店名, 拼音, 地址, 營業時間, 公休(0=日…6=六), 補充說明key, 餐別, 價位級, 菜名keys, 備註keys, 價格項, 緯度, 經度, 價位概估?]
    價格項：['d',菜名key,金額,單位key] / ['k',價格key,金額] */
@@ -680,8 +683,8 @@ const RAW=[
 ['張家の樹園','Zhangjia no Shuyuan','吉安鄉慶豐四街200-1號','09:30–18:00',[],'','S',[2],['coffeedessert'],[],[],23.9340,121.5670,1],
 ['松湖驛站','Songhu Yizhan','吉安鄉吉豐路五段15號','11:00–21:00',[1],'','LDS',[2],['leicha'],[],[],23.9300,121.5480,1],
 ['景觀玻璃屋（鹽寮）','Jingguan Boliwu (Yanliao)','壽豐鄉鹽寮山嶺9-6號','09:00–19:00',[],'','S',[2],['coffeedessert'],['glasshouse'],[['d','coffeedessert','200–400','']],23.8400,121.5450,1],
-['彭老爺香串燒（國聯總店）','Peng Laoye Xiang Chuanshao (Guolian)','國聯五路88號','18:00–02:00',[],'','D',[1],['chuanshao'],[],[['d','chuanshao','12–35','']],23.9860,121.6140,0],
-['彭老爺香串燒（中正店）','Peng Laoye Xiang Chuanshao (Zhongzheng)','中正路195號','18:00–02:00',[0],'','D',[1],['chuanshao'],[],[['d','chuanshao','12–35','']],23.9760,121.6090,0],
+['彭老爺香串燒（國聯總店）','Peng Laoye Xiang Chuanshao (Guolian)','國聯五路88號','18:00–02:30',[],'','D',[1],['chuanshao'],['cashonly'],[['d','chuanshao','12–35','']],23.9860,121.6140,0],
+['彭老爺香串燒（中正店）','Peng Laoye Xiang Chuanshao (Zhongzheng)','中正路195號','18:00–00:00',[0,4,6],'','D',[1],['chuanshao'],[],[['d','chuanshao','12–35','']],23.9760,121.6090,0],
 ['10分之1海鮮燒烤','Shi Fen Zhi Yi Haixian Shaokao','壽豐鄉鹽寮101號','17:30–21:30',[3],'','D',[2],['seafood'],[],[],23.8500,121.5520,1],
 ];
 
