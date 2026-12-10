@@ -584,6 +584,9 @@ weekdayres:['假日營業，平日需預約','假日营业，平日需预约','O
 Object.assign(N,{
 glasshouse:['門票可換手作飲料一杯，飲料無限續杯；最晚入園 18:00，可看海','门票可换手作饮料一杯，饮料无限续杯；最晚入园 18:00，可看海','Ticket includes one handmade drink, free refills; last entry 18:00; sea view','入場券でハンドメイドドリンク1杯、おかわり自由。最終入園18:00、海が見える','입장권으로 수제 음료 1잔, 무제한 리필. 마지막 입장 18:00, 바다 전망','ตั๋วแลกเครื่องดื่มทำมือ 1 แก้ว เติมได้ไม่อั้น เข้าได้ถึง 18:00 วิวทะเล','Vé đổi 1 ly thức uống thủ công, thêm không giới hạn; vào cổng muộn nhất 18:00; view biển','Tiket ditukar 1 minuman buatan tangan, isi ulang sepuasnya; masuk terakhir 18:00; pemandangan laut','La entrada incluye una bebida artesanal con recargas ilimitadas; última entrada 18:00; vistas al mar','Le billet donne droit à une boisson maison, resservie à volonté ; dernière entrée 18:00 ; vue sur la mer']
 });
+Object.assign(N,{
+soldout:['賣完就打烊，時間僅供參考，出發前請看臉書','卖完就打烊，时间仅供参考，出发前请看脸书','Closes when sold out — hours are a guide only; check their Facebook before going','売り切れ次第閉店。営業時間は目安なので、行く前にFacebookを確認','재료 소진 시 마감, 영업시간은 참고용이니 방문 전 페이스북 확인','ปิดเมื่อของหมด เวลาเป็นเพียงแนวทาง โปรดเช็กเฟซบุ๊กก่อนไป','Hết hàng là đóng cửa, giờ chỉ mang tính tham khảo; hãy xem Facebook trước khi đi','Tutup jika habis; jam hanya perkiraan, cek Facebook sebelum datang','Cierra al agotarse; el horario es orientativo, mira su Facebook antes de ir','Ferme dès que tout est vendu ; horaires indicatifs, consultez leur Facebook avant d’y aller']
+});
 
 /* [店名, 拼音, 地址, 營業時間, 公休(0=日…6=六), 補充說明key, 餐別, 價位級, 菜名keys, 備註keys, 價格項, 緯度, 經度, 價位概估?]
    價格項：['d',菜名key,金額,單位key] / ['k',價格key,金額] */
@@ -668,7 +671,7 @@ const RAW=[
 ['小好美 Hao-Mei 廚房','Xiao Haomei Chufang','秀林鄉景美村加灣17-51號','11:00–15:00',[1,2],'','L',[1],['makaorou'],['hwy9','lunchonly'],[],24.0520,121.6150,1],
 ['尚啦雅麵飯館','Shanglaya Mian Fan Guan','萬榮鄉明利村明利107之2','06:00–09:00, 10:30–20:00',[],'','BLD',[1],['noodlerice'],['resonly'],[],23.7270,121.3820,1],
 ['嗡嗡私廚','Wengweng Sichu','卓溪鄉卓溪村中正路43號','17:30–21:00',[],'','D',[3],['bunongmeal'],['resonly'],[['d','bunongmeal','600–800','']],23.3900,121.2450,1],
-['愛朱家（原無名乾麵）','Aizhujia (Wuming Ganmian)','和平路251號','11:00–15:00, 16:00–18:50',[],'','LD',[1],['ganmian','bianshi'],['fat60'],[['d','ganmian','55','']],23.9820,121.6060,0],
+['愛朱家（原無名乾麵）','Aizhujia (Wuming Ganmian)','和平路251號','11:00–15:00, 16:00–18:50',[],'','LD',[1],['ganmian','bianshi'],['fat60','soldout'],[['d','ganmian','55','']],23.9820,121.6060,0],
 ['源香飲食店（新港街無名麵店）','Yuanxiang Yinshidian','新港街65號','09:00–19:00',[0],'','BLD',[1],['ganmian'],['nosign'],[],23.9744,121.6052,1],
 ['米噹泰式碳烤','Midang Taishi Tankao','重慶路221-2號','18:00–01:00',[2],'','D',[2],['thaibbq'],[],[],23.9840,121.6130,1],
 ['歪歪歪甜點店','Waiwaiwai Tiandiandian','南京街328號','12:00–19:00',[2],'','S',[2],['madedessert'],['tue'],[],23.9805,121.6045,1],
