@@ -611,6 +611,9 @@ friedchicken:['炸雞、呱呱包、漢堡','炸鸡、呱呱包、汉堡','fried
 hotpot:['涮涮鍋、自助吧','涮涮锅、自助吧','shabu-shabu hotpot with self-serve bar','しゃぶしゃぶ鍋・セルフバー','샤브샤브 전골, 셀프바','ชาบูหม้อไฟ มีบาร์บริการตนเอง','lẩu shabu-shabu, quầy tự chọn','shabu-shabu hotpot, bar swalayan','shabu-shabu con barra libre','shabu-shabu avec bar en libre-service'],
 bentoport:['排骨便當、飯包','排骨便当、饭包','pork-chop bento, rice boxes','排骨弁当、ライスボックス','돈가스 도시락, 밥 도시락','ข้าวกล่องหมูทอด','cơm hộp sườn','bekal nasi iga babi','bento de chuleta de cerdo','bento au porc pané']
 });
+Object.assign(D,{
+pizza:['披薩、義大利麵','披萨、意大利面','pizza and pasta','ピザ・パスタ','피자, 파스타','พิซซ่า พาสต้า','pizza, mì Ý','pizza, pasta','pizza y pasta','pizza et pâtes']
+});
 
 /* [店名, 拼音, 地址, 營業時間, 公休(0=日…6=六), 補充說明key, 餐別, 價位級, 菜名keys, 備註keys, 價格項, 緯度, 經度, 價位概估?]
    價格項：['d',菜名key,金額,單位key] / ['k',價格key,金額] */
@@ -734,10 +737,24 @@ const RAW=[
 ['悟饕（吉安中山店）','Wutao (Ji\'an Zhongshan)','吉安鄉中山路二段71之1號','—',[],'hrsunk','LD',[1],['bentoport'],['chain'],[['d','bentoport','80–150','']],23.9680,121.5930,1],
 ['悟饕（吉安太昌店）','Wutao (Ji\'an Taichang)','吉安鄉吉安路一段55之21號','—',[],'hrsunk','LD',[1],['bentoport'],['chain'],[['d','bentoport','80–150','']],23.9570,121.5890,1],
 ['藏壽司（花蓮自由店）','Kura Sushi (Hualien Ziyou)','自由街20號','11:00–22:00（週末 10:30–22:00）',[],'','LD',[1,2],['sushi'],['chain'],[['d','sushi','250–450','']],23.9795,121.6075,1],
-['爭鮮GOGO（花蓮台鐵店）','Sushi Express GOGO (Hualien Station)','國聯一路100號2樓','—',[],'hrsunk','LD',[1],['sushi'],['chain'],[['d','sushi','100–250','']],23.9930,121.6012,1],
-['爭鮮GOGO（花蓮中正店）','Sushi Express GOGO (Zhongzheng)','中正路（門牌未查到）','—',[],'hrsunk','LD',[1],['sushi'],['chain'],[['d','sushi','100–250','']],23.9735,121.6065,1],
-['爭鮮PLUS（花蓮店）','Sushi Express PLUS (Hualien)','花蓮市（門牌未查到）','—',[],'hrsunk','LD',[1,2],['sushi'],['chain'],[['d','sushi','200–400','']],23.9790,121.6080,1],
-['爭鮮迴轉壽司（花蓮店）','Sushi Express (Hualien)','花蓮市（門牌未查到）','—',[],'hrsunk','LD',[1,2],['sushi'],['chain'],[['d','sushi','200–400','']],23.9800,121.6100,1],
+['爭鮮GOGO（花蓮中山店）','Sushi Express GOGO (Zhongshan)','中山路373號','10:00–20:00（週五、假日 10:00–21:00）',[],'','LD',[1],['sushi'],['chain'],[['d','sushi','100–200','']],23.984,121.611,1],
+['爭鮮GOGO（花蓮台鐵店）','Sushi Express GOGO (Hualien Station)','國聯一路100號3樓','09:00–21:00',[],'','LD',[1],['sushi'],['chain'],[['d','sushi','100–200','']],23.993,121.6012,1],
+['爭鮮PLUS（花蓮店）','Sushi Express PLUS (Hualien)','林森路207號','11:00–21:30',[],'','LD',[1,2],['sushi'],['chain'],[['d','sushi','200–600','']],23.977,121.612,1],
+['爭鮮迴轉壽司（花蓮店）','Sushi Express (Hualien)','中正路582號','11:00–21:30',[],'','LD',[1],['sushi'],['chain'],[['d','sushi','100–200','']],23.9755,121.6075,1],
+['八方雲集（花蓮府前店）','Bafang Dumpling (Fuqian)','府前路35號','10:30–13:30, 16:00–19:30（假日 10:30–19:30）',[],'','BLD',[1],['guotie'],['chain'],[['d','guotie','80–200','']],23.9945,121.6075,1],
+['八方雲集（花蓮中華店）','Bafang Dumpling (Zhonghua)','中華路264之5號','09:00–21:00',[],'','BLD',[1],['guotie'],['chain'],[['d','guotie','80–200','']],23.979,121.6075,1],
+['八方雲集（花蓮慈濟店）','Bafang Dumpling (Tzu Chi)','莊敬路358號','09:00–20:00',[],'','BLD',[1],['guotie'],['chain'],[['d','guotie','80–200','']],23.993,121.6,1],
+['八方雲集（花蓮慶豐店）','Bafang Dumpling (Qingfeng)','吉安鄉吉安路二段295號','09:00–20:00',[],'','BLD',[1],['guotie'],['chain'],[['d','guotie','80–200','']],23.968,121.59,1],
+['八方雲集（花蓮吉安店）','Bafang Dumpling (Ji\'an)','吉安鄉中華路二段286號','09:00–21:00',[],'','BLD',[1],['guotie'],['chain'],[['d','guotie','80–200','']],23.966,121.595,1],
+['八方雲集（花蓮東華店）','Bafang Dumpling (Donghua)','壽豐鄉志學村中正路171號','11:00–19:15',[],'','BLD',[1],['guotie'],['chain'],[['d','guotie','80–200','']],23.896,121.543,1],
+['摩斯漢堡（花蓮中山店）','MOS Burger (Zhongshan)','中山路549之1號','06:30–22:30（週三、五 06:00 開）',[],'','BLDS',[1,2],['burgermeal'],['chain'],[['d','burgermeal','100–250','']],23.9885,121.6095,1],
+['路易莎咖啡（花蓮太昌門市）','Louisa Coffee (Taichang)','吉安鄉建國路一段282號','08:00–21:00（假日 08:00–17:30）',[],'','BLS',[1,2],['coffeedessert'],['chain'],[['d','coffeedessert','100–250','']],23.957,121.589,1],
+['路易莎咖啡（東華大學門市）','Louisa Coffee (NDHU)','壽豐鄉大學路二段1號','08:00–21:00',[],'','BLS',[1,2],['coffeedessert'],['chain'],[['d','coffeedessert','100–250','']],23.896,121.543,1],
+['必勝客（花蓮中正店）','Pizza Hut (Zhongzheng)','中正路140號','11:00–21:00（假日 11:00–22:00）',[],'','LD',[2],['pizza'],['chain'],[['d','pizza','200–400','']],23.974,121.607,1],
+['必勝客（花蓮中山店）','Pizza Hut (Zhongshan)','中山路533之2號','11:00–21:00（假日 11:00–22:00）',[],'','LD',[2],['pizza'],['chain'],[['d','pizza','200–400','']],23.988,121.6095,1],
+['必勝客（花蓮美崙店）','Pizza Hut (Meilun)','中美路98號','11:00–21:00',[],'','LD',[2],['pizza'],['chain'],[['d','pizza','200–400','']],23.993,121.605,1],
+['必勝客（花蓮吉安店）','Pizza Hut (Ji\'an)','吉安鄉建國路一段138號','11:00–21:00（假日 11:00–22:00）',[],'','LD',[2],['pizza'],['chain'],[['d','pizza','200–400','']],23.96,121.588,1],
+['必勝客（花蓮玉里店）','Pizza Hut (Yuli)','玉里鎮光復路149號','11:00–21:00',[],'','LD',[2],['pizza'],['chain'],[['d','pizza','200–400','']],23.335,121.317,1],
 ];
 
 </script>
