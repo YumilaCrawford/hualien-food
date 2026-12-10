@@ -59,6 +59,7 @@ a{color:inherit}
 <section class="filters" aria-label="篩選">
   <div class="row"><span class="lab" data-i18n="budget"></span><span id="priceChips" class="row"></span></div>
   <div class="row"><span class="lab" data-i18n="meal"></span><span id="mealChips" class="row"></span></div>
+  <div class="row"><span class="lab" data-i18n="area"></span><span id="areaChips" class="row"></span></div>
   <div class="tools">
     <input id="q" type="search" placeholder="搜尋店名、品項、街名（例：蛋餅、中山路）" aria-label="搜尋">
     <button class="btn" id="clear" data-i18n="clear"></button>
@@ -106,9 +107,7 @@ a{color:inherit}
       <g id="lms"></g>
       <g id="pins"></g>
     </svg>
-    <div class="map3d" id="map3d" hidden><div id="m3c"></div></div>
-    <div class="mapnote" id="mapnote" hidden></div>
-    <div class="zoom"><button id="zin" aria-label="zoom in">+</button><button id="zout" aria-label="zoom out">−</button><button class="t" id="zall" data-i18n="showall"></button><button class="t" id="b3d">🏔️ 3D</button><button class="t" id="btour" hidden></button><button class="t" id="bstreet" hidden></button></div>
+    <div class="zoom"><button id="zin" aria-label="zoom in">+</button><button id="zout" aria-label="zoom out">−</button><button class="t" id="zall" data-i18n="showall"></button></div>
     <div class="maplab" data-i18n="maplab"></div>
     <div class="info" id="info" role="status"></div>
   </div>
@@ -260,6 +259,10 @@ footer p{margin:4px 0}
 @keyframes wob{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.12)}}
 @keyframes glow{to{box-shadow:0 0 0 10px rgba(240,140,0,.12)}}
 @media (prefers-reduced-motion:reduce){.confetti,.endcard .trophy{animation:none!important}}
+.lm.town{display:none}
+svg.wide .lm.town{display:block}
+svg.wide .lm.town text{font-size:15px;fill:#8a3a0a}
+svg.wide #lmStation,svg.wide #lmSea{display:none}
 
 </style>
 <script>
@@ -471,6 +474,61 @@ gGood:['不錯喔，再玩一次衝全對！','不错哦，再玩一次冲全对
 gTry:['完成囉！多逛逛花蓮的店再來挑戰～','完成啦！多逛逛花莲的店再来挑战～','Done! Explore more Hualien shops and try again.','完了！花蓮のお店をもっと見てまた挑戦してね。','완료! 화롄 가게를 더 둘러보고 다시 도전해요.','เสร็จแล้ว! ลองดูร้านในฮวาเหลียนเพิ่มแล้วมาท้าทายใหม่','Xong rồi! Khám phá thêm quán ở Hoa Liên rồi thử lại.','Selesai! Jelajahi lebih banyak toko Hualien lalu coba lagi.','¡Listo! Explora más tiendas de Hualien e inténtalo otra vez.','Terminé ! Explorez d’autres adresses de Hualien et réessayez.']
 });
 
+/* ===== 地區與新增店家用字 ===== */
+Object.assign(UI,{
+area:['地區','地区','Area','エリア','지역','พื้นที่','Khu vực','Wilayah','Zona','Zone']
+});
+const AR={
+city:['花蓮市','花莲市','Hualien City','花蓮市','화롄시','เมืองฮวาเหลียน','TP Hoa Liên','Kota Hualien','Ciudad de Hualien','Ville de Hualien'],
+jian:['吉安','吉安','Ji’an','吉安','지안','Ji’an','Ji’an','Ji’an','Ji’an','Ji’an'],
+xincheng:['新城','新城','Xincheng','新城','신청','Xincheng','Xincheng','Xincheng','Xincheng','Xincheng'],
+shoufeng:['壽豐','寿丰','Shoufeng','壽豐','서우펑','Shoufeng','Shoufeng','Shoufeng','Shoufeng','Shoufeng'],
+fenglin:['鳳林','凤林','Fenglin','鳳林','펑린','Fenglin','Fenglin','Fenglin','Fenglin','Fenglin'],
+guangfu:['光復','光复','Guangfu','光復','광푸','Guangfu','Guangfu','Guangfu','Guangfu','Guangfu'],
+ruisui:['瑞穗','瑞穗','Ruisui','瑞穂','루이수이','Ruisui','Ruisui','Ruisui','Ruisui','Ruisui'],
+yuli:['玉里','玉里','Yuli','玉里','위리','Yuli','Yuli','Yuli','Yuli','Yuli'],
+fuli:['富里','富里','Fuli','富里','푸리','Fuli','Fuli','Fuli','Fuli','Fuli'],
+fengbin:['豐濱','丰滨','Fengbin','豊濱','펑빈','Fengbin','Fengbin','Fengbin','Fengbin','Fengbin']
+};
+const AREA_RE=[['吉安鄉','jian'],['新城鄉','xincheng'],['壽豐鄉','shoufeng'],['鳳林鎮','fenglin'],['光復鄉','guangfu'],['瑞穗鄉','ruisui'],['玉里鎮','yuli'],['富里鄉','fuli'],['豐濱鄉','fengbin']];
+
+Object.assign(X,{
+hrsunk:['營業時間未查到，出發前請先確認','营业时间未查到，出发前请先确认','Opening hours not found; please check before you go','営業時間は確認できませんでした。事前にご確認ください','영업시간을 찾지 못했어요. 가기 전에 확인하세요','ไม่พบเวลาเปิด–ปิด โปรดตรวจสอบก่อนไป','Chưa tìm được giờ mở cửa, hãy kiểm tra trước khi đến','Jam buka tidak ditemukan; mohon cek sebelum pergi','No se encontró el horario; compruébalo antes de ir','Horaires introuvables ; vérifiez avant d’y aller'],
+hrsvary:['平日營業時間可能較短（約 09:00–17:00）','平日营业时间可能较短（约 09:00–17:00）','Weekday hours may be shorter (about 09:00–17:00)','平日は営業時間が短い場合あり（約09:00–17:00）','평일에는 영업시간이 짧을 수 있어요(약 09:00–17:00)','วันธรรมดาอาจเปิดสั้นกว่า (ราว 09:00–17:00)','Ngày thường có thể mở cửa ngắn hơn (khoảng 09:00–17:00)','Hari kerja mungkin lebih singkat (sekitar 09:00–17:00)','Entre semana el horario puede ser más corto (aprox. 09:00–17:00)','En semaine, les horaires peuvent être plus courts (env. 09:00–17:00)']
+});
+Object.assign(N,{
+early:['清晨 6:30 就開，可當早餐','清晨 6:30 就开，可当早餐','Opens at 6:30 am, good for breakfast','朝6:30から営業。朝食にも','오전 6:30부터 영업, 아침 식사로도 좋아요','เปิดตั้งแต่ 6:30 น. กินเป็นมื้อเช้าได้','Mở từ 6:30 sáng, ăn sáng được','Buka pukul 6:30 pagi, cocok untuk sarapan','Abre a las 6:30, ideal para desayunar','Ouvre à 6 h 30, idéal pour le petit-déjeuner'],
+ticket:['下午開賣，要先領號碼牌（每張限點 15 份）','下午开卖，要先领号码牌（每张限点 15 份）','Opens in the afternoon; take a number first (max 15 portions per ticket)','午後から販売。まず番号札を取る（1枚15人前まで）','오후에 판매 시작, 번호표를 먼저 받으세요(1장당 최대 15인분)','เปิดขายช่วงบ่าย ต้องรับบัตรคิวก่อน (บัตรละไม่เกิน 15 ที่)','Bán từ chiều, cần lấy số trước (tối đa 15 phần/số)','Buka sore hari; ambil nomor antrean dulu (maks. 15 porsi per nomor)','Abre por la tarde; coge número primero (máx. 15 raciones por número)','Ouvert l’après-midi ; prenez d’abord un numéro (15 portions max par ticket)'],
+millet:['太魯閣族青年用自家小米製作，有半糖、全糖、無糖','太鲁阁族青年用自家小米制作，有半糖、全糖、无糖','Made by a young Truku man from his own millet; half-sugar, full-sugar or no-sugar','タロコ族の若者が自家製の粟で作る。半糖・全糖・無糖あり','타로코족 청년이 직접 키운 조로 만들어요. 반당·전당·무당 선택','ชายหนุ่มชาวทรูกุทำจากข้าวฟ่างของตัวเอง มีหวานครึ่ง หวานเต็ม ไม่หวาน','Do thanh niên người Taroko làm từ kê tự trồng; có ít đường, đủ đường, không đường','Dibuat pemuda Truku dari millet sendiri; setengah gula, gula penuh atau tanpa gula','Hecho por un joven truku con su propio mijo; mitad de azúcar, azúcar normal o sin azúcar','Fait par un jeune Truku avec son propre millet ; demi-sucre, sucre ou sans sucre'],
+oldstreet:['新城老街上的老冰果室','新城老街上的老冰果室','Old-style fruit-ice parlour on Xincheng Old Street','新城老街の昔ながらのかき氷・フルーツ店','신청 옛 거리의 오래된 빙과점','ร้านน้ำแข็งใสผลไม้เก่าแก่บนถนนเมืองเก่าซินเฉิง','Quán chè–đá trái cây lâu đời trên phố cổ Xincheng','Kedai es buah lawas di Jalan Tua Xincheng','Heladería de fruta tradicional en la calle antigua de Xincheng','Vieux salon de glaces et fruits dans la vieille rue de Xincheng'],
+book:['生意很好，建議先預約','生意很好，建议先预约','Very popular; booking ahead is recommended','人気店。事前予約がおすすめ','인기가 많아 예약을 추천해요','ขายดีมาก แนะนำให้จองล่วงหน้า','Rất đông khách, nên đặt trước','Sangat ramai; disarankan reservasi','Muy popular; se recomienda reservar','Très fréquenté ; réservation conseillée'],
+snailnote:['用鳳林在地養殖的白玉蝸牛入菜','用凤林在地养殖的白玉蜗牛入菜','Uses locally farmed white escargot from Fenglin','鳳林で養殖された白いエスカルゴを使用','펑린에서 키운 흰 달팽이를 사용해요','ใช้หอยทากขาวที่เลี้ยงในเฟิงหลิน','Dùng ốc sên trắng nuôi tại Fenglin','Memakai siput putih budidaya lokal Fenglin','Usa caracol blanco criado en Fenglin','Utilise des escargots blancs élevés à Fenglin'],
+sugarfac:['位於花蓮觀光糖廠園區內（光復糖廠）','位于花莲观光糖厂园区内（光复糖厂）','Inside the Hualien Sugar Factory park (Guangfu)','花蓮観光糖廠（光復糖廠）の園内','화롄 관광 설탕공장(광푸) 안에 있어요','อยู่ในโรงน้ำตาลท่องเที่ยวฮวาเหลียน (กวางฟู่)','Trong khuôn viên nhà máy đường Hualien (Guangfu)','Di dalam kawasan Pabrik Gula Hualien (Guangfu)','Dentro del parque de la fábrica de azúcar de Hualien (Guangfu)','Dans le parc de la sucrerie de Hualien (Guangfu)'],
+ina:['石梯坪漁港旁，阿美族飛魚料理','石梯坪渔港旁，阿美族飞鱼料理','Near Shitiping fishing port; Amis flying-fish cooking','石梯坪漁港そば。アミ族のトビウオ料理','스티핑 어항 근처, 아미족 날치 요리','ใกล้ท่าเรือประมงสือถีผิง อาหารปลาบินแบบอามิส','Gần cảng cá Shitiping; món cá chuồn của người Amis','Dekat pelabuhan Shitiping; masakan ikan terbang suku Amis','Cerca del puerto de Shitiping; cocina amis de pez volador','Près du port de Shitiping ; cuisine amis au poisson volant'],
+nearstn:['壽豐車站步行約 2 分鐘','寿丰车站步行约 2 分钟','About 2 minutes’ walk from Shoufeng Station','寿豊駅から徒歩約2分','서우펑역에서 도보 약 2분','เดินจากสถานีโซ่วเฟิงราว 2 นาที','Cách ga Shoufeng khoảng 2 phút đi bộ','Sekitar 2 menit jalan kaki dari Stasiun Shoufeng','A unos 2 minutos a pie de la estación de Shoufeng','À environ 2 minutes à pied de la gare de Shoufeng'],
+yulinote:['玉里的招牌麵食，有湯、有乾','玉里的招牌面食，有汤、有干','Yuli’s signature noodles, served in soup or dry','玉里名物の麺。スープも汁なしも','위리의 대표 면 요리, 국물·비빔 모두 가능','เส้นขึ้นชื่อของยวี่หลี่ มีทั้งน้ำและแห้ง','Món mì đặc sản Yuli, có nước hoặc khô','Mi khas Yuli, berkuah atau kering','Fideos típicos de Yuli, con caldo o secos','Nouilles typiques de Yuli, en soupe ou sèches'],
+mudtofu:['羅山泥火山豆腐，口感綿密、帶天然鹹味','罗山泥火山豆腐，口感绵密、带天然咸味','Luoshan mud-volcano tofu: dense, with a natural saltiness','羅山の泥火山豆腐。きめ細かく天然の塩味','뤄산 진흙화산 두부, 촘촘하고 천연 짠맛','เต้าหู้ภูเขาไฟโคลนหลัวซาน เนื้อแน่น เค็มตามธรรมชาติ','Đậu phụ núi lửa bùn Luoshan, đặc mịn, mặn tự nhiên','Tahu gunung lumpur Luoshan, padat dan asin alami','Tofu de volcán de lodo de Luoshan: denso y salado natural','Tofu du volcan de boue de Luoshan : dense, salé naturellement']
+});
+Object.assign(D,{
+rougeng:['肉羹湯','肉羹汤','meat chowder soup (rougeng)','肉羹スープ','고기 걸쭉 수프(러우겅)','ซุปเนื้อข้น (โร่วเกิง)','súp thịt sánh (rougeng)','sup daging kental (rougeng)','sopa espesa de carne (rougeng)','soupe épaisse à la viande (rougeng)'],
+doujiang:['古早味豆漿','古早味豆浆','old-style soy milk','昔ながらの豆乳','옛날식 두유','น้ำเต้าหู้สูตรโบราณ','sữa đậu nành kiểu xưa','susu kedelai gaya lama','leche de soja tradicional','lait de soja à l’ancienne'],
+bianshi:['扁食（餛飩）','扁食（馄饨）','bianshi wontons','扁食（ワンタン）','편식(훈툰)','เกี๊ยวเปี่ยนสือ','hoành thánh bianshi','pangsit bianshi','wontons bianshi','raviolis bianshi'],
+mitaimu:['米苔目','米苔目','mi-tai-mu (short rice-flour noodles)','米苔目（米粉の短い麺）','미타이무(쌀국수)','หมี่ไถมู่ (เส้นแป้งข้าวเจ้าสั้น)','mi tai mu (bánh canh gạo)','mi tai mu (mi tepung beras)','mi-tai-mu (fideos cortos de arroz)','mi-tai-mu (nouilles courtes de riz)'],
+yulimian:['玉里麵','玉里面','Yuli noodles','玉里麺','위리 면','หมี่ยวี่หลี่','mì Yuli','mi Yuli','fideos de Yuli','nouilles de Yuli'],
+pidan:['皮蛋豆腐（淋魚鬆）','皮蛋豆腐（淋鱼松）','century-egg tofu with fish floss','ピータン豆腐（魚そぼろ）','피단 두부(생선 가루)','เต้าหู้ไข่เยี่ยวม้า โรยปลาฝอย','đậu phụ trứng bắc thảo với ruốc cá','tahu telur seribu tahun dengan abon ikan','tofu con huevo centenario y hebras de pescado','tofu à l’œuf de cent ans et floche de poisson'],
+niurou:['牛骨牛肉麵','牛骨牛肉面','beef-bone beef noodle soup','牛骨ビーフヌードル','소뼈 소고기 국수','ก๋วยเตี๋ยวเนื้อน้ำซุปกระดูกวัว','mì bò xương bò','mi sapi kuah tulang sapi','sopa de fideos de ternera con hueso','soupe de nouilles au bœuf et os de bœuf'],
+rouyuan:['綠茶肉圓','绿茶肉圆','green-tea-skin ba-wan (meat dumpling)','緑茶皮のバーワン（肉団子）','녹차 반죽 바완(고기 완자)','บะวานแป้งชาเขียว','bánh bột bao thịt vỏ trà xanh (ba-wan)','ba-wan kulit teh hijau','ba-wan con masa de té verde','ba-wan à la pâte au thé vert'],
+shijin:['什錦麵','什锦面','mixed seafood-and-egg noodle soup','五目麺（海鮮・卵入り）','모둠 해물 계란 국수','ก๋วยเตี๋ยวรวมมิตร (อาหารทะเล ไข่)','mì thập cẩm (hải sản, trứng)','mi campur (seafood dan telur)','sopa de fideos variada (marisco y huevo)','soupe de nouilles mixte (fruits de mer, œuf)'],
+milletdonut:['小米甜甜圈','小米甜甜圈','millet donut','粟ドーナツ','조 도넛','โดนัทข้าวฟ่าง','bánh donut kê','donat millet','dónut de mijo','beignet au millet'],
+fantuan:['飯糰','饭团','rice ball (fantuan)','おにぎり（飯糰）','주먹밥(판퇀)','ข้าวปั้น (ฟ่านถวน)','cơm nắm (fantuan)','nasi kepal (fantuan)','bola de arroz (fantuan)','boule de riz (fantuan)'],
+snail:['白玉蝸牛料理','白玉蜗牛料理','white-escargot dishes','白いエスカルゴ料理','흰 달팽이 요리','เมนูหอยทากขาว','món ốc sên trắng','hidangan siput putih','platos de caracol blanco','plats d’escargots blancs'],
+houshan:['後山家常菜','后山家常菜','eastern-Taiwan home-style dishes','後山（台湾東部）の家庭料理','후산(타이완 동부) 가정식','อาหารบ้านๆ แบบ “โฮ่วซาน” ฝั่งตะวันออก','món ăn gia đình miền Đông Đài Loan','masakan rumahan khas Taiwan timur','platos caseros del este de Taiwán','cuisine familiale de l’est de Taïwan'],
+ameal:['阿美族風味餐','阿美族风味餐','Amis indigenous-style meal','アミ族風の料理','아미족 전통풍 식사','อาหารสไตล์ชาวอามิส','bữa ăn kiểu người Amis','hidangan khas suku Amis','comida estilo amis','repas de style amis'],
+icecream:['糖廠冰淇淋','糖厂冰淇淋','sugar-factory ice cream','糖廠アイスクリーム','설탕공장 아이스크림','ไอศกรีมโรงน้ำตาล','kem nhà máy đường','es krim pabrik gula','helado de la fábrica de azúcar','glace de la sucrerie'],
+flyingfish:['飛魚料理（飛魚握飯、燻烤、酥炸）','飞鱼料理（飞鱼握饭、熏烤、酥炸）','flying-fish dishes (rice ball, smoked, fried)','トビウオ料理（握り飯・燻製・唐揚げ）','날치 요리(주먹밥·훈제·튀김)','เมนูปลาบิน (ข้าวปั้น รมควัน ทอด)','món cá chuồn (cơm nắm, hun khói, chiên)','hidangan ikan terbang (nasi kepal, asap, goreng)','platos de pez volador (bola de arroz, ahumado, frito)','plats de poisson volant (boule de riz, fumé, frit)'],
+mudtofu:['泥火山豆腐','泥火山豆腐','mud-volcano tofu','泥火山豆腐','진흙화산 두부','เต้าหู้ภูเขาไฟโคลน','đậu phụ núi lửa bùn','tahu gunung lumpur','tofu de volcán de lodo','tofu du volcan de boue']
+});
+
 /* [店名, 拼音, 地址, 營業時間, 公休(0=日…6=六), 補充說明key, 餐別, 價位級, 菜名keys, 備註keys, 價格項, 緯度, 經度, 價位概估?]
    價格項：['d',菜名key,金額,單位key] / ['k',價格key,金額] */
 const RAW=[
@@ -517,7 +575,25 @@ const RAW=[
 ['Giocare 義式手沖咖啡','Giocare (Yishi Shouchong Kafei)','樹人街7號','14:00–18:00',[3,4],'','S',[2],['handdrip'],['japhouse'],[['k','minOrder','100']],23.9848,121.6078,0],
 ['呷冰（茶雨天澄內）','Xia Bing (Chayutian Chengnei)','博愛街146號','10:30–21:30',[1],'','S',[1],['shavedice'],[],[],23.9797,121.6102,1],
 ['日本媽媽點心坊','Riben Mama Dianxinfang','延平街74巷內','14:00–19:00',[2,3],'','S',[1],['cakes'],[],[],23.9790,121.6122,1],
-['阿傳師手工麻糬','Achuanshi Shougong Mochi','林榮街116巷21號','07:30–12:00',[],'','SB',[1],['mochi'],[],[],23.9766,121.6008,1]
+['阿傳師手工麻糬','Achuanshi Shougong Mochi','林榮街116巷21號','07:30–12:00',[],'','SB',[1],['mochi'],[],[],23.9766,121.6008,1],
+['壽豐肉羹麵','Shoufeng Rougeng Mian','壽豐鄉壽豐路一段','—',[],'hrsunk','BLD',[1],['rougeng'],['nearstn'],[['d','rougeng','45–90','']],23.8725,121.5010,0],
+['壽豐早餐店','Shoufeng Zaocandian','壽豐鄉壽豐路一段63號','05:00–11:00',[3],'','B',[1],['danbing','doujiang'],[],[],23.8723,121.5013,1],
+['山姆先生咖啡店','Shanmu Xiansheng Kafeidian','壽豐鄉樹湖20號','11:00–17:00',[4],'','S',[2],['coffeedessert'],[],[],23.8930,121.5180,1],
+['慶豐麵店','Qingfeng Miandian','吉安鄉中山路三段388號','10:30–14:00, 16:30–19:00',[1,2],'','LD',[1],['bianshi','mitaimu'],[],[],23.9340,121.5640,1],
+['壽豐小吃（慶豐店）','Shoufeng Xiaochi (Qingfeng)','吉安鄉慶豐村中山路三段318號','11:00–21:00',[4],'','LD',[2],['goose'],[],[],23.9345,121.5645,1],
+['佳興冰果室','Jiaxing Bingguoshi','新城鄉博愛路22號','08:00–17:00',[],'','S',[1],['shavedice'],['oldstreet'],[],24.0278,121.6063,1],
+['阿莎小米甜甜圈','Asha Xiaomi Tiantianquan','新城鄉博愛路24號','10:00–17:00',[],'','S',[1],['milletdonut'],['millet'],[],24.0279,121.6061,1],
+['玉里橋頭臭豆腐','Yuli Qiaotou Choudoufu','玉里鎮民權路15號','16:00~',[],'hrsunk','DS',[1],['choudoufu'],['ticket'],[['d','choudoufu','60–90','']],23.3351,121.3128,0],
+['馬蓋先美食玉里麵','Magaixian Meishi Yulimian','玉里鎮光復路101號','08:00–21:30',[],'','BLD',[1],['yulimian','pidan'],['yulinote'],[],23.3330,121.3140,1],
+['孫叔叔牛骨牛肉麵','Sun Shushu Niugu Niurou Mian','鳳林鎮林榮路127號','06:30–18:00',[],'','BL',[2],['niurou'],['early'],[],23.7460,121.4500,1],
+['青輕慢食','Qingqing Manshi','鳳林鎮信義路255號','11:30–14:30, 17:30–19:30',[1],'','LD',[2],['fantuan','snail'],['snailnote'],[],23.7455,121.4520,1],
+['綠茶肉圓','Lücha Rouyuan','瑞穗鄉中正北路一段22號','10:30–14:00, 16:00–19:20',[],'','LD',[1],['rouyuan'],[],[],23.4975,121.3735,1],
+['老家後山菜','Laojia Houshancai','瑞穗鄉瑞美村中興路25號','11:00–13:45, 17:00–20:00',[],'','LD',[2],['houshan'],['book'],[],23.5020,121.3710,1],
+['糖呷春食堂（光復糖廠）','Tangxiachun Shitang (Guangfu Sugar Factory)','光復鄉糖廠街19號','08:00–20:00',[],'','BLD',[1],[],['sugarfac'],[],23.6480,121.4220,1],
+['阿嬤餐廳（光復糖廠）','Ama Canting (Guangfu Sugar Factory)','光復鄉糖廠街19號','11:30–14:00, 17:30–19:30',[],'','LD',[2],['ameal'],['sugarfac'],[],23.6482,121.4224,1],
+['花蓮觀光糖廠冰品部','Hualien Guanguang Tangchang Bingpin','光復鄉糖廠街19號','08:00–20:00',[],'hrsvary','S',[1],['icecream'],['sugarfac'],[],23.6478,121.4218,1],
+['伊娜飛魚餐廳','Yina Feiyu Canting','豐濱鄉港口村石梯灣118-2號','10:30–18:30',[3],'','LD',[2],['flyingfish'],['ina'],[],23.4900,121.5150,1],
+['生態驛站餐廳（溫媽媽泥火山豆腐）','Shengtai Yizhan Canting (Wen Mama)','富里鄉羅山村71號','—',[],'hrsunk','LD',[2],['mudtofu'],['mudtofu'],[],23.2150,121.2860,1],
 ];
 
 </script>
@@ -527,8 +603,9 @@ const MEALS={B:{k:'mB',e:'🍳',c:'#f08c00'},L:{k:'mL',e:'🍱',c:'#2f9e44'},D:{
 const TIERS={1:{k:'tLow',d:'≤ NT$150'},2:{k:'tMid',d:'NT$150–400'},3:{k:'tHigh',d:'NT$400+'}};
 const px=(lat,lng)=>({x:(lng-121.575)/0.06*1000,y:(23.998-lat)/0.048*876});
 const shops=RAW.map((r,i)=>{const [name,py,addr,T,C,Xk,m,p,dishes,notes,P,lat,lng,est]=r;
-  return {id:i,name,py,addr,full:(addr.startsWith('吉安')?'花蓮縣':'花蓮縣花蓮市')+addr,T,C,Xk,meals:m.split(''),prices:p,dishes,notes,P,est:!!est,lat,lng,...px(lat,lng)}});
-const st={p:new Set(),m:new Set(),q:'',sel:null};
+  const ar=(AREA_RE.find(a=>addr.startsWith(a[0]))||[0,'city'])[1];
+  return {id:i,name,py,addr,area:ar,full:(ar==='city'?'花蓮縣花蓮市':'花蓮縣')+addr,T,C,Xk,meals:m.split(''),prices:p,dishes,notes,P,est:!!est,lat,lng,...px(lat,lng)}});
+const st={p:new Set(),m:new Set(),a:new Set(),q:'',sel:null};
 const svg=$('#svg'),pinsG=$('#pins'),info=$('#info'),listEl=$('#list'),wrap=$('#mapwrap');
 
 /* ===== 語言 ===== */
@@ -560,15 +637,18 @@ const tierText=s=>{const P=effP(s),a=P[0],b=P[P.length-1];return a===b?'💰'.re
 const gmap=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name.replace(/（.*?）/g,'')+' '+s.full);
 
 /* ===== 底圖 ===== */
+const TOWNS=[['city',23.995,121.575],['xincheng',24.035,121.585],['jian',23.945,121.560],['shoufeng',23.872,121.480],['fenglin',23.745,121.432],['guangfu',23.668,121.398],['fengbin',23.598,121.50],['ruisui',23.497,121.350],['yuli',23.335,121.290],['fuli',23.18,121.235]];
 (function(){
   const pt=(lat,lng)=>{const p=px(lat,lng);return p.x.toFixed(0)+' '+p.y.toFixed(0)};
-  const coast=[[24.012,121.6305],[23.995,121.6285],[23.985,121.6250],[23.975,121.6232],[23.965,121.6242],[23.955,121.6215],[23.935,121.6200]];
-  $('#sea').setAttribute('d','M '+coast.map(c=>pt(c[0],c[1])).join(' L ')+' L 3000 3000 L 3000 -3000 Z');
-  const rail=[[24.012,121.6025],[23.9929,121.6013],[23.980,121.5995],[23.965,121.5950],[23.945,121.5890]];
+  const coast=[[24.20,121.70],[24.10,121.675],[24.06,121.655],[24.025,121.635],[24.012,121.6305],[23.995,121.6285],[23.985,121.6250],[23.975,121.6232],[23.965,121.6242],[23.955,121.6215],[23.935,121.6200],[23.90,121.615],[23.84,121.58],[23.78,121.54],[23.70,121.52],[23.60,121.52],[23.50,121.50],[23.40,121.47],[23.30,121.43],[23.15,121.36]];
+  const c0=pt(coast[0][0],coast[0][1]).split(' '),cn=pt(coast[coast.length-1][0],coast[coast.length-1][1]).split(' ');
+  $('#sea').setAttribute('d','M '+coast.map(c=>pt(c[0],c[1])).join(' L ')+' L 40000 '+cn[1]+' L 40000 '+c0[1]+' Z');
+  const rail=[[24.10,121.64],[24.05,121.615],[24.012,121.6025],[23.9929,121.6013],[23.980,121.5995],[23.965,121.5950],[23.945,121.5890],[23.90,121.55],[23.872,121.501],[23.80,121.47],[23.745,121.453],[23.67,121.42],[23.58,121.39],[23.497,121.372],[23.42,121.34],[23.336,121.313],[23.25,121.28],[23.176,121.256]];
   $('#rail').setAttribute('d','M '+rail.map(c=>pt(c[0],c[1])).join(' L '));
   const a=px(23.9929,121.6013),b=px(23.970,121.6275);
   $('#lms').innerHTML=`<g class="lm" data-x="${a.x}" data-y="${a.y}"><text id="lmStation" text-anchor="middle" y="4"></text></g>
-  <g class="lm" data-x="${b.x}" data-y="${b.y}"><text id="lmSea" text-anchor="middle" y="4" style="fill:#4b88a8"></text></g>`;
+  <g class="lm" data-x="${b.x}" data-y="${b.y}"><text id="lmSea" text-anchor="middle" y="4" style="fill:#4b88a8"></text></g>`+
+  TOWNS.map(([k,la,ln])=>{const q=px(la,ln);return `<g class="lm town" data-x="${q.x}" data-y="${q.y}"><text class="tw" data-town="${k}" text-anchor="end" x="-20" y="4"></text></g>`}).join('');
 })();
 const LM={station:['🚉 花蓮車站','🚉 花莲车站','🚉 Hualien Station','🚉 花蓮駅','🚉 화롄역','🚉 สถานีฮวาเหลียน','🚉 Ga Hoa Liên','🚉 Stasiun Hualien','🚉 Estación de Hualien','🚉 Gare de Hualien'],
  sea:['太平洋 🌊','太平洋 🌊','Pacific Ocean 🌊','太平洋 🌊','태평양 🌊','มหาสมุทรแปซิฟิก 🌊','Thái Bình Dương 🌊','Samudra Pasifik 🌊','Océano Pacífico 🌊','Océan Pacifique 🌊']};
@@ -584,6 +664,7 @@ const asp=()=>{const r=svg.getBoundingClientRect();return r.width?r.height/r.wid
 const box=(cx,cy,w)=>{const h=w*asp();return{x:cx-w/2,y:cy-h/2,w,h}};
 function apply(){
   svg.setAttribute('viewBox',`${view.x} ${view.y} ${view.w} ${view.h}`);
+  svg.classList.toggle('wide',view.w>2600);
   const m=svg.getScreenCTM();const k=m&&m.a?1/m.a:1;
   shops.forEach(s=>s.el.setAttribute('transform',`translate(${s.x} ${s.y}) scale(${k})`));
   svg.querySelectorAll('.lm').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${k})`));
@@ -594,11 +675,11 @@ function fit(list){
   if(!list.length)return go(box(520,380,560));
   const xs=list.map(s=>s.x),ys=list.map(s=>s.y);
   const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
-  const a=asp()||.876;const w=Math.max(x1-x0+170,(y1-y0+170)/a,230);
-  go(box((x0+x1)/2,(y0+y1)/2,Math.min(w,1100)));
+  const a=asp()||.876;const pad=Math.max(170,(x1-x0)*0.14,(y1-y0)*0.14);const w=Math.max(x1-x0+pad,(y1-y0+pad)/a,230);
+  go(box((x0+x1)/2,(y0+y1)/2,Math.min(w,16000)));
 }
 const toSvg=(cx,cy)=>{const r=svg.getBoundingClientRect();return{x:view.x+(cx-r.left)/r.width*view.w,y:view.y+(cy-r.top)/r.height*view.h}};
-function zoomAt(p,f){const nw=Math.min(1400,Math.max(110,view.w*f));f=nw/view.w;view.x=p.x-(p.x-view.x)*f;view.y=p.y-(p.y-view.y)*f;view.w=nw;view.h*=f;apply()}
+function zoomAt(p,f){const nw=Math.min(16000,Math.max(110,view.w*f));f=nw/view.w;view.x=p.x-(p.x-view.x)*f;view.y=p.y-(p.y-view.y)*f;view.w=nw;view.h*=f;apply()}
 svg.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(raf);zoomAt(toSvg(e.clientX,e.clientY),e.deltaY>0?1.15:1/1.15)},{passive:false});
 const ptrs=new Map();let moved=0,pd=0;
 svg.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;cancelAnimationFrame(raf);if(ptrs.size===2){const [a,b]=[...ptrs.values()];pd=Math.hypot(a.x-b.x,a.y-b.y)}});
@@ -611,7 +692,7 @@ window.addEventListener('pointerup',up);window.addEventListener('pointercancel',
 svg.addEventListener('click',e=>{const p=e.target.closest('.pin');if(p&&moved<6)select(+p.dataset.id,{fly:false,scroll:true})});
 svg.addEventListener('mouseover',e=>{const p=e.target.closest('.pin');hover(p?+p.dataset.id:null)});
 svg.addEventListener('mouseleave',()=>hover(null));
-const zoomBox=f=>{const w=Math.min(1400,Math.max(110,view.w*f));return box(view.x+view.w/2,view.y+view.h/2,w)};
+const zoomBox=f=>{const w=Math.min(16000,Math.max(110,view.w*f));return box(view.x+view.w/2,view.y+view.h/2,w)};
 $('#zin').onclick=()=>go(zoomBox(1/1.5),300);
 $('#zout').onclick=()=>go(zoomBox(1.5),300);
 $('#zall').onclick=()=>fit(visible());
@@ -619,7 +700,7 @@ new ResizeObserver(()=>{view.h=view.w*asp();apply()}).observe(wrap);
 
 /* ===== 篩選與列表 ===== */
 const hay=s=>(s.name+' '+s.py+' '+s.addr+' '+s.dishes.map(k=>D[k][0]+' '+D[k][li]).join(' ')+' '+s.notes.map(k=>N[k][0]+' '+N[k][li]).join(' ')).toLowerCase();
-const visible=()=>shops.filter(s=>(!st.p.size||effP(s).some(x=>st.p.has(x)))&&(!st.m.size||s.meals.some(x=>st.m.has(x)))&&(!st.q||hay(s).includes(st.q)));
+const visible=()=>shops.filter(s=>(!st.p.size||effP(s).some(x=>st.p.has(x)))&&(!st.m.size||s.meals.some(x=>st.m.has(x)))&&(!st.a.size||st.a.has(s.area))&&(!st.q||hay(s).includes(st.q)));
 function dishLine(s){return s.dishes.map(dishName).join(sep())}
 function noteLine(s){return s.notes.map(k=>N[k][li]).join('；')}
 function cardHTML(s,i){
@@ -676,8 +757,9 @@ function chips(host,items,set){
     host.appendChild(b);chipEls.push({b,lab})})}
 chips($('#priceChips'),[[1,()=>`💰 ${t('tLow')}<small>${TIERS[1].d}</small>`],[2,()=>`💰💰 ${t('tMid')}<small>${TIERS[2].d}</small>`],[3,()=>`💰💰💰 ${t('tHigh')}<small>${TIERS[3].d}</small>`]],st.p);
 chips($('#mealChips'),Object.entries(MEALS).map(([k,m])=>[k,()=>`${m.e} ${t(m.k)}`]),st.m);
+chips($('#areaChips'),Object.keys(AR).map(k=>[k,()=>AR[k][li]]),st.a);
 $('#q').addEventListener('input',e=>{st.q=e.target.value.trim().toLowerCase();render()});
-$('#clear').onclick=()=>{st.p.clear();st.m.clear();st.q='';$('#q').value='';document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed','false'));select(null);render()};
+$('#clear').onclick=()=>{st.p.clear();st.m.clear();st.a.clear();st.q='';$('#q').value='';document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed','false'));select(null);render()};
 $('#dice').onclick=()=>{const v=visible();if(!v.length)return;let n=0;const fin=v[Math.floor(Math.random()*v.length)];
   const tm=setInterval(()=>{n++;const s=n>=12?fin:v[Math.floor(Math.random()*v.length)];select(s.id,{fly:false});
     if(n>=12){clearInterval(tm);select(fin.id,{scroll:true,mapView:true})}},75)};
@@ -695,6 +777,7 @@ function applyLang(code,fitMap){
   $('#lang').setAttribute('aria-label',t('lang'));
   $('#lmStation').textContent=LM.station[li];$('#lmSea').textContent=LM.sea[li];
   chipEls.forEach(c=>c.b.innerHTML=c.lab());
+  document.querySelectorAll('.tw').forEach(el=>el.textContent=AR[el.dataset.town][li]);
   document.title=UI.h1a[li]+UI.h1b[li];
   render(fitMap);
   if(window.onLang)window.onLang();
@@ -742,7 +825,7 @@ function showPage(p,nopush){
   PAGES.forEach(x=>{$('#pg-'+x).hidden=(x!==p)});
   drawer.querySelectorAll('[data-pg]').forEach(b=>b.classList.toggle('on',b.dataset.pg===p));
   closeDrawer();
-  if(p==='home'){apply();if(m3)m3.resize();if(!is3d)fit(visible())}
+  if(p==='home'){apply();fit(visible())}
   if(p==='report')renderReport();
   if(p==='games')showGameMenu();
   window.scrollTo({top:0});
@@ -919,105 +1002,13 @@ function gameQuiz(){
   };
   ask();
 }
-/* ---------- 3D 地圖（MapLibre，延遲載入） ---------- */
-let m3=null,is3d=false,m3ready=false,tourTok=0;
-const b3d=$('#b3d'),btour=$('#btour'),bstreet=$('#bstreet'),note=$('#mapnote');
-const loadLib=()=>new Promise((res,rej)=>{
-  if(window.maplibregl)return res();
-  const l=document.createElement('link');l.rel='stylesheet';l.href='https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css';document.head.appendChild(l);
-  const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js';s.onload=()=>res();s.onerror=()=>rej(new Error('lib'));document.head.appendChild(s);
-});
-function setBtns(){
-  b3d.textContent=is3d?'2D':'🏔️ 3D';
-  btour.hidden=bstreet.hidden=!is3d;
-  btour.textContent=t('mapTour');bstreet.textContent=t('mapStreet');
-  ['zin','zout','zall'].forEach(id=>$('#'+id).hidden=is3d);
-}
-function fail3D(){
-  try{if(m3)m3.remove()}catch(e){}
-  m3=null;m3ready=false;exit3D();
-  note.textContent=t('mapFail');note.hidden=false;setTimeout(()=>{note.hidden=true},5000);
-}
-function exit3D(){
-  is3d=false;tourTok++;
-  $('#map3d').hidden=true;svg.style.visibility='';setBtns();
-}
-async function enter3D(){
-  note.textContent=t('mapLoading');note.hidden=false;
-  try{await loadLib()}catch(e){return fail3D()}
-  try{
-    is3d=true;$('#map3d').hidden=false;svg.style.visibility='hidden';setBtns();
-    if(m3){m3.resize();note.hidden=true;return}
-    m3=new maplibregl.Map({container:'m3c',style:'https://tiles.openfreemap.org/styles/liberty',center:[121.595,23.975],zoom:11.4,pitch:62,bearing:-30,maxPitch:85,attributionControl:{compact:true}});
-    m3.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'bottom-right');
-    const guard=setTimeout(()=>{if(!m3ready)fail3D()},15000);
-    m3.on('load',()=>{
-      m3ready=true;clearTimeout(guard);note.hidden=true;
-      try{addTerrain()}catch(e){}
-      addMarkers3D();sync3D();
-      if(st.sel!=null)fly3d(st.sel);
-    });
-    m3.on('error',ev=>{if(!m3ready&&/style|fetch|network/i.test(String((ev&&ev.error&&ev.error.message)||ev))){clearTimeout(guard);fail3D()}});
-  }catch(e){fail3D()}
-}
-function addTerrain(){
-  m3.addSource('dem',{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:14,attribution:'Terrain: Mapzen / AWS'});
-  const first=(m3.getStyle().layers.find(l=>l.type==='symbol')||{}).id;
-  m3.addLayer({id:'hills',type:'hillshade',source:'dem',paint:{'hillshade-exaggeration':0.6,'hillshade-shadow-color':'#4a3b2c','hillshade-highlight-color':'#ffffff'}},first);
-  m3.setTerrain({source:'dem',exaggeration:1.5});
-}
-function addMarkers3D(){
-  shops.forEach(s=>{
-    if(s.m3el)return;
-    const el=document.createElement('div');el.className='pin3d';
-    const M=MEALS[s.meals[0]];el.innerHTML=`<div class="dot3" style="background:${M.c}">${M.e}</div>`;
-    el.addEventListener('click',ev=>{ev.stopPropagation();select(s.id,{scroll:true})});
-    s.m3el=el;new maplibregl.Marker({element:el}).setLngLat([s.lng,s.lat]).addTo(m3);
-  });
-}
-function sync3D(){
-  const ids=new Set(visible().map(s=>s.id));
-  shops.forEach(s=>{if(s.m3el){s.m3el.classList.toggle('off',!ids.has(s.id));s.m3el.classList.toggle('sel',s.id===st.sel)}});
-}
-function fly3d(id){
-  if(!is3d||!m3ready)return;const s=shops[id];tourTok++;
-  m3.flyTo({center:[s.lng,s.lat],zoom:16.4,pitch:68,bearing:(m3.getBearing()+35)%360,duration:1800,essential:true});
-}
-async function tour(){
-  if(!is3d||!m3ready)return;
-  if(tourRunning){tourTok++;tourRunning=false;m3.stop();return}
-  const tok=++tourTok;tourRunning=true;
-  const pts=[{c:[121.64,23.99],z:11.6,p:72,b:265,d:2500},{c:[121.60,23.99],z:14.8,p:68,b:215,d:6000},{c:[121.607,23.977],z:16.2,p:72,b:120,d:6000},{c:[121.6135,23.9745],z:16.4,p:70,b:25,d:6000},{c:[121.622,23.985],z:13.6,p:62,b:285,d:6000},{c:[121.595,23.975],z:11.4,p:62,b:-30,d:5000}];
-  for(const p of pts){
-    if(tok!==tourTok){tourRunning=false;return}
-    await new Promise(res=>{m3.once('moveend',res);m3.flyTo({center:p.c,zoom:p.z,pitch:p.p,bearing:p.b,duration:p.d,essential:true,curve:1.3})});
-  }
-  tourRunning=false;
-}
-let tourRunning=false;
-function street(){
-  if(!is3d||!m3ready)return;tourTok++;
-  const s=st.sel!=null?shops[st.sel]:(visible()[0]||shops[0]);
-  m3.flyTo({center:[s.lng,s.lat],zoom:17.6,pitch:78,bearing:m3.getBearing(),duration:2500,essential:true});
-  m3.once('moveend',()=>{m3.easeTo({bearing:m3.getBearing()+90,duration:14000,easing:x=>x})});
-}
-b3d.onclick=()=>{is3d?exit3D():enter3D()};
-btour.onclick=tour;bstreet.onclick=street;
-new ResizeObserver(()=>{if(m3)m3.resize()}).observe(wrap);
-
-/* 讓既有函式也同步 3D 與標記 */
-const _render=render;render=function(f){_render(f);if(is3d&&m3ready)sync3D()};
-const _select=select;select=function(id,o){_select(id,o);if(is3d&&id!=null&&(o||{}).fly!==false)fly3d(id);if(is3d&&m3ready)sync3D()};
-
 /* 語言切換時更新各頁 */
 window.onLang=()=>{
-  setBtns();
   if(page==='report')renderReport();
   if(page==='games')showGameMenu();
 };
 
 /* 啟動 */
-setBtns();
 loadReports();
 if(SB_ON)setInterval(loadReports,60000);
 
