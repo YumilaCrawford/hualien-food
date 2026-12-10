@@ -598,6 +598,14 @@ pigfeet:['滷豬腳','卤猪脚','braised pork knuckle','豚足の煮込み','�
 fishball:['魚丸湯','鱼丸汤','fish ball soup','魚団子スープ','어묵볼 수프','ซุปลูกชิ้นปลา','canh cá viên','sup bakso ikan','sopa de bolas de pescado','soupe de boulettes de poisson'],
 croissant:['可頌','可颂','croissants','クロワッサン','크루아상','ครัวซองต์','bánh sừng bò','croissant','cruasanes','croissants']
 });
+Object.assign(D,{
+burgermeal:['漢堡、薯條、炸雞套餐','汉堡、薯条、炸鸡套餐','burgers, fries & fried chicken meals','バーガー・フライドポテト・チキンのセット','버거·감자튀김·치킨 세트','เบอร์เกอร์ เฟรนช์ฟรายส์ ไก่ทอด','burger, khoai tây chiên, gà rán','burger, kentang goreng, ayam goreng','hamburguesas, patatas y pollo frito','burgers, frites et poulet frit'],
+kfcmeal:['咔啦雞腿堡、炸雞、蛋撻','咔啦鸡腿堡、炸鸡、蛋挞','crispy chicken burgers, fried chicken, egg tarts','チキンバーガー・フライドチキン・エッグタルト','치킨버거·프라이드치킨·에그타르트','เบอร์เกอร์ไก่กรอบ ไก่ทอด ทาร์ตไข่','burger gà giòn, gà rán, bánh tart trứng','burger ayam krispi, ayam goreng, tart telur','hamburguesa de pollo crujiente, pollo frito, tartaletas de huevo','burger au poulet croustillant, poulet frit, tartelettes à l’œuf']
+});
+Object.assign(N,{
+chain24:['連鎖店，24 小時營業','连锁店，24 小时营业','Chain restaurant, open 24 hours','チェーン店・24時間営業','체인점, 24시간 영업','ร้านเชน เปิด 24 ชั่วโมง','Chuỗi cửa hàng, mở cửa 24 giờ','Restoran berantai, buka 24 jam','Cadena de restaurantes, abierto 24 horas','Chaîne de restauration, ouvert 24 h/24'],
+chain:['連鎖店','连锁店','Chain restaurant','チェーン店','체인점','ร้านเชน','Chuỗi cửa hàng','Restoran berantai','Cadena de restaurantes','Chaîne de restauration']
+});
 
 /* [店名, 拼音, 地址, 營業時間, 公休(0=日…6=六), 補充說明key, 餐別, 價位級, 菜名keys, 備註keys, 價格項, 緯度, 經度, 價位概估?]
    價格項：['d',菜名key,金額,單位key] / ['k',價格key,金額] */
@@ -606,20 +614,20 @@ const RAW=[
 ['中福早餐店','Zhongfu Zaocandian','中福路198號','06:00–11:00',[],'sun24','B',[1],['jiaosu','peanutsoup'],[],[],23.9838,121.6060,1],
 ['怡味餐店','Yiwei Canting','南京街182號','05:30–11:00',[4],'','B',[1],['houpi','garlic','jianbao','shaomai'],[],[],23.9797,121.6032,1],
 ['美崙紅茶','Meilun Hongcha','化道路8號','06:00–11:00',[4],'uncertain34','B',[1],['gaoli','rousong','redtea'],['tea3'],[['d','redtea','20–30','']],23.9892,121.6148,0],
-['廟口紅茶','Miaokou Hongcha','成功街216號','06:00–18:00',[3],'','B',[1],['redtea','danbing'],['tea3'],[],23.9763,121.6027,1],
+['廟口紅茶','Miaokou Hongcha','成功街218號','06:00–17:00',[3],'','B',[1],['redtea','danbing'],['tea3'],[],23.9763,121.6027,1],
 ['黎明紅茶','Liming Hongcha','南京街185號','06:00–19:00',[],'','B',[1],['redtea','danbing'],['tea3'],[],23.9798,121.6030,1],
 ['張瑋烤肉蛋吐司（信義創始店）','Zhang Wei Kaorou Dan Tusi (Xinyi)','信義街97號','06:30–11:00',[1],'','B',[1],['kaorou'],[],[],23.9827,121.6040,1],
 ['北昌黃金鍋貼早餐店','Beichang Huangjin Guotie','吉安鄉自強路512號','06:00–11:00',[5],'','B',[1],['guotie'],[],[],23.9655,121.5900,1],
 ['大同市場 楊媽媽米粉羹','Datong Shichang Yang Mama Mifengeng','大同街35號','07:00–13:00',[],'','BL',[1],['mifengeng','sucongzhou'],['yangmama'],[],23.9792,121.6040,1],
 ['慈惠堂炒米粉（春龍福）','Cihuitang Chaomifen (Chunlongfu)','吉安鄉自強路31號','06:30–14:00',[1],'','BL',[1],['chaomifen','chaomian','zhuxue','lacaipu'],[],[],23.9690,121.5995,1],
-['廟口水煎包','Miaokou Shuijianbao','重慶路255號','06:30–08:30, 15:00–18:30',[],'hol','B',[1],['shuijian'],[],[],23.9760,121.6105,1],
+['廟口水煎包','Miaokou Shuijianbao','重慶路255號','05:00–08:00, 14:30–17:30',[0,6],'','B',[1],['shuijian'],[],[],23.9760,121.6105,1],
 ['公正包子','Gongzheng Baozi','仁愛街46號','09:20–21:20',[],'','BLD',[1],['xlb','zhengjiao'],[],[['d','xlb','7','pc'],['d','zhengjiao','40','ten']],23.9778,121.6062,0],
 ['周家蒸餃小籠包','Zhoujia Zhengjiao Xiaolongbao','公正街4-20號','09:00–22:00',[3],'h24','BLD',[1],['xlb'],['zhoujia'],[['d','xlb','70','ten']],23.9776,121.6066,0],
 ['液香扁食','Yexiang Biandou','信義街42號','09:30–14:00',[0],'','BL',[1],['biandou'],['yexiang'],[['d','biandou','80','bowl']],23.9832,121.6030,0],
 ['戴記扁食','Dai Ji Biandou','中華路120號','10:00–20:00',[3],'','LD',[1],['biandou'],[],[],23.9795,121.6058,1],
 ['田村壽司','Tiancun Shousi','德安一街225號','11:00–14:00, 16:30–20:00',[2,3],'','LD',[1],['sushitw','paigu','lurou'],[],[['k','tian']],23.9895,121.6055,0],
 ['阿嬤麵店','Ama Mian Dian','新港街56號','12:00–19:00',[],'','LD',[1],[],['noodleshop'],[],23.9742,121.6052,1],
-['新港街米粉湯','Xingang Jie Mifentang','新港街42號','17:00–03:30',[1],'','D',[1],['mifentang','jisi'],['latenight'],[],23.9744,121.6050,1],
+['新港街米粉湯','Xingang Jie Mifentang','新港街42號','11:00–20:30',[1,2],'','D',[1],['mifentang','jisi'],['latenight'],[],23.9744,121.6050,1],
 ['燕銘黑輪紅輪','Yanming Heilun Honglun','自由街126號','11:00–22:00',[],'','LD',[1],['heilun'],[],[],23.9772,121.6075,1],
 ['南華大陸麵店','Nanhua Dalu Mian Dian','吉安鄉吉安路六段31號','10:30–20:00',[4],'','LD',[1],['nanhua','zhujiao'],[],[],23.9580,121.5880,1],
 ['成康飲食店','Chengkang Yinshi Dian','信義街99巷2號','11:30–14:30, 17:00–20:00',[4],'','LD',[1],[],['oldhouse'],[],23.9824,121.6035,1],
@@ -639,7 +647,7 @@ const RAW=[
 ['耕壽司（花蓮總店）','Geng Shousi (Hualien Main)','節約街16-1號','12:00–22:00',[],'','LD',[3],['sashimi','sushi'],['geng'],[['k','pp','400–800']],23.9768,121.6098,0],
 ['欣欣麵館','Xinxin Mianguan','民國路125號','12:00–14:00, 16:30–20:00',[1],'','LD',[3],['seafood','lobster'],[],[['k','pp','500–1,000']],23.9738,121.6078,0],
 ['老時光燒肉酒肴','Laoshiguang Shaorou Jiuyao','民國路88-1號','17:00–00:00',[],'','D',[3],['izakaya','bitter'],[],[['k','pp','800–1,000']],23.9746,121.6068,0],
-['小巷茉莉 MÔLi Café','Xiaoxiang Moli (MÔLi Café)','三民街62號','11:00–19:00',[4],'','LS',[2],['souffle','dapao'],['souffle_note'],[['k','pp','300–500']],23.9768,121.6052,0],
+['小巷茉莉 MÔLi Café','Xiaoxiang Moli (MÔLi Café)','三民街62號','11:00–19:30',[4],'','LS',[2],['souffle','dapao'],['souffle_note'],[['k','pp','300–500']],23.9768,121.6052,0],
 ['浮室咖啡 soave plan','Fushi Kafei (soave plan)','成功街280號1樓','09:00–18:30',[],'','S',[2],['coffeelemon','basque'],['fushi'],[['k','coffeeFrom','140']],23.9748,121.6035,0],
 ['Aqua Cafe 水色咖啡','Aqua Cafe (Shuise Kafei)','吉安鄉吉祥七街13號','10:00–18:00',[2],'resHoliday','S',[2],['coffeedessert'],['checkpage'],[],23.9650,121.5950,1],
 ['Giocare 義式手沖咖啡','Giocare (Yishi Shouchong Kafei)','樹人街7號','14:00–18:00',[3,4],'','S',[2],['handdrip'],['japhouse'],[['k','minOrder','100']],23.9848,121.6078,0],
@@ -708,6 +716,9 @@ const RAW=[
 ['永和藥燉排骨','Yonghe Yaodun Paigu','中興路257號','11:00–23:00',[1],'','LD',[1,2],['paigu'],[],[],23.9850,121.6150,1],
 ['找到了可頌小売所','Zhaodaole Keson Xiaomaisuo','菁華街35巷1弄18號','14:00–17:30',[0,1],'','S',[2],['croissant'],[],[],23.9890,121.6000,1],
 ['弘宇蛋糕','Hongyu Dangao','中華路330號','08:00–21:00',[],'','S',[1,2],['cakes'],[],[],23.9755,121.6080,1],
+['麥當勞（花蓮中正店）','McDonald\'s (Zhongzheng)','中正路625號','00:00–24:00',[],'','BLDS',[1,2],['burgermeal'],['chain24'],[['d','burgermeal','80–200','']],23.9728,121.6068,1],
+['麥當勞（花蓮中山二店）','McDonald\'s (Zhongshan 2)','中山路549之6號','00:00–24:00',[],'','BLDS',[1,2],['burgermeal'],['chain24'],[['d','burgermeal','80–200','']],23.9885,121.6095,1],
+['肯德基（花蓮中正店）','KFC (Zhongzheng)','中正路637之1號','07:00–00:00',[],'','LDS',[1,2],['kfcmeal'],['chain'],[['d','kfcmeal','80–250','']],23.9730,121.6062,1],
 ];
 
 </script>
