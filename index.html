@@ -700,7 +700,7 @@ applyLang(detect(),false);
 
 /* ================= 第二部分：選單分頁・回報・小遊戲・3D 地圖 ================= */
 /* 設定：填入 Supabase 後，回報會共享給所有人；留空則是「示範模式」（只存在本機） */
-const SB_URL='', SB_KEY='';
+const SB_URL='https://dwpkblikpjtkstjzgbjt.supabase.co', SB_KEY='sb_publishable_wN7C1Q23dczMq6QAUHUX1w_R10y8xMn';
 const SB_ON=!!(SB_URL&&SB_KEY);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
