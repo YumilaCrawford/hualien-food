@@ -392,7 +392,7 @@ function priceText(s){
   if(s.est)out.push(t('est'));
   return out.join('　・　');
 }
-const tierText=s=>{const a=t(TIERS[s.prices[0]].k),b=t(TIERS[s.prices[s.prices.length-1]].k);return a===b?a:a+'–'+b};
+const tierText=s=>{const a=s.prices[0],b=s.prices[s.prices.length-1];return a===b?'💰'.repeat(a):'💰'.repeat(a)+'–'+'💰'.repeat(b)};
 const gmap=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name.replace(/（.*?）/g,'')+' '+s.full);
 
 /* ===== 底圖 ===== */
