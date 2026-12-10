@@ -246,6 +246,20 @@ footer p{margin:4px 0}
 .mcard.up .mb,.mcard.got .mb{transform:none}
 .mcard.got{border-color:#2f9e44;box-shadow:0 0 0 3px rgba(47,158,68,.3)}
 .maplab{top:auto!important;right:auto!important;left:10px;bottom:10px;max-width:52%;z-index:4;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13.5px;margin:8px 0}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block;border:1.5px solid #fff8ee;box-shadow:0 0 0 1px rgba(43,33,24,.3)}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.confetti i{position:absolute;top:-24px;border-radius:2px;animation:cf linear forwards}
+@keyframes cf{to{transform:translate(var(--dx),110vh) rotate(var(--r));opacity:.9}}
+.endcard{text-align:center;padding:18px 10px;border-radius:20px;background:var(--card);border:2px solid var(--ink)}
+.endcard .trophy{font-size:72px;animation:pop .7s cubic-bezier(.3,1.8,.5,1) both}
+.endcard.perfect{background:linear-gradient(135deg,#fff3bf,#ffe8cc);border-color:#e8590c;box-shadow:0 0 0 5px rgba(240,140,0,.25);animation:glow 1.4s ease-in-out infinite alternate}
+.endcard.perfect .trophy{font-size:96px;animation:pop .7s cubic-bezier(.3,1.8,.5,1) both,wob 1.6s .7s ease-in-out infinite}
+@keyframes pop{from{transform:scale(0) rotate(-40deg)}to{transform:none}}
+@keyframes wob{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.12)}}
+@keyframes glow{to{box-shadow:0 0 0 10px rgba(240,140,0,.12)}}
+@media (prefers-reduced-motion:reduce){.confetti,.endcard .trophy{animation:none!important}}
 
 </style>
 <script>
@@ -448,6 +462,13 @@ gMoves:['步數：#m#','步数：#m#','Moves: #m#','手数：#m#','횟수: #m#',
 gWin:['全部配對成功！','全部配对成功！','All matched!','全部そろった！','모두 맞혔어요!','จับคู่ครบแล้ว!','Đã ghép hết!','Semua cocok!','¡Todo emparejado!','Toutes les paires trouvées !'],
 gBest:['最佳：#b#','最佳：#b#','Best: #b#','ベスト：#b#','최고: #b#','ดีที่สุด: #b#','Tốt nhất: #b#','Terbaik: #b#','Mejor: #b#','Meilleur : #b#'],
 gNone:['目前篩選條件下沒有店家，先按「清除」。','目前筛选条件下没有店家，先按“清除”。','No places match your filters — clear them first.','絞り込みに合う店がありません。先にクリアしてください。','필터에 맞는 가게가 없어요. 먼저 초기화하세요.','ไม่มีร้านตามตัวกรอง ลองล้างตัวกรองก่อน','Không có quán phù hợp bộ lọc — hãy xóa bộ lọc.','Tidak ada tempat sesuai filter — hapus filter dulu.','Ningún local coincide con tus filtros: bórralos primero.','Aucune adresse ne correspond à vos filtres : effacez-les d’abord.']
+});
+
+Object.assign(UI,{
+gLegend:['顏色＝價位','颜色＝价位','Color = price level','色＝価格帯','색상 = 가격대','สี = ระดับราคา','Màu = mức giá','Warna = tingkat harga','Color = nivel de precio','Couleur = niveau de prix'],
+gPerfect:['全對！你是花蓮美食王 👑','全对！你是花莲美食王 👑','Perfect! You’re the Hualien food king 👑','全問正解！花蓮グルメ王です 👑','전부 정답! 화롄 미식 왕이에요 👑','ถูกหมด! คุณคือราชาอาหารฮวาเหลียน 👑','Tuyệt đối! Bạn là vua ẩm thực Hoa Liên 👑','Sempurna! Kamu raja kuliner Hualien 👑','¡Perfecto! Eres el rey de la comida de Hualien 👑','Parfait ! Vous êtes le roi de la cuisine de Hualien 👑'],
+gGood:['不錯喔，再玩一次衝全對！','不错哦，再玩一次冲全对！','Nice! Play again for a perfect score.','いい調子！もう一度全問正解を狙おう。','잘했어요! 다시 도전해 전부 맞혀 보세요.','เยี่ยม! เล่นอีกครั้งเพื่อให้ถูกหมด','Khá lắm! Chơi lại để được điểm tuyệt đối.','Bagus! Main lagi untuk nilai sempurna.','¡Bien! Juega otra vez para el puntaje perfecto.','Bien joué ! Rejouez pour un sans-faute.'],
+gTry:['完成囉！多逛逛花蓮的店再來挑戰～','完成啦！多逛逛花莲的店再来挑战～','Done! Explore more Hualien shops and try again.','完了！花蓮のお店をもっと見てまた挑戦してね。','완료! 화롄 가게를 더 둘러보고 다시 도전해요.','เสร็จแล้ว! ลองดูร้านในฮวาเหลียนเพิ่มแล้วมาท้าทายใหม่','Xong rồi! Khám phá thêm quán ở Hoa Liên rồi thử lại.','Selesai! Jelajahi lebih banyak toko Hualien lalu coba lagi.','¡Listo! Explora más tiendas de Hualien e inténtalo otra vez.','Terminé ! Explorez d’autres adresses de Hualien et réessayez.']
 });
 
 /* [店名, 拼音, 地址, 營業時間, 公休(0=日…6=六), 補充說明key, 餐別, 價位級, 菜名keys, 備註keys, 價格項, 緯度, 經度, 價位概估?]
@@ -816,11 +837,22 @@ function showGameMenu(){
   </div>`);
 }
 /* 轉盤 */
+const TC={1:'#2f9e44',2:'#f08c00',3:'#e03131'};
+const tierOf=s=>{const P=effP(s);return Math.min(3,Math.max(1,Math.round((P[0]+P[P.length-1])/2)))};
+const legend=()=>`<div class="legend"><b>${t('gLegend')}</b> <span><i style="background:${TC[1]}"></i>💰</span><span><i style="background:${TC[2]}"></i>💰💰</span><span><i style="background:${TC[3]}"></i>💰💰💰</span></div>`;
+function confetti(n){
+  const box=document.createElement('div');box.className='confetti';
+  const cs=['#e8590c','#2f9e44','#f08c00','#e03131','#1c7ed6','#ae3ec9','#fcc419'];
+  for(let i=0;i<n;i++){const p=document.createElement('i');
+    p.style.cssText=`left:${Math.random()*100}%;background:${cs[i%cs.length]};animation-duration:${2.2+Math.random()*2.2}s;animation-delay:${Math.random()*0.9}s;width:${6+Math.random()*7}px;height:${9+Math.random()*9}px;--dx:${(Math.random()*160-80)|0}px;--r:${(Math.random()*900-450)|0}deg`;
+    box.appendChild(p)}
+  document.body.appendChild(box);setTimeout(()=>box.remove(),6000);
+}
 function gameWheel(){
   const pool=visible();
   if(!pool.length){area(`<p class="lead">${t('gNone')}</p>${back()}`);return}
   const picks=shuffle(pool).slice(0,16),n=picks.length,seg=Math.PI*2/n;
-  area(`<h3>${t('gWheel')}</h3><div class="wheelwrap"><canvas id="wheel" width="640" height="640"></canvas><div class="ptr">▼</div></div>
+  area(`<h3>${t('gWheel')}</h3>${legend()}<div class="wheelwrap"><canvas id="wheel" width="640" height="640"></canvas><div class="ptr">▼</div></div>
    <div class="grow"><button class="btn go" id="spin">${t('gSpin')}</button><button class="btn" id="reshuf">🔀</button></div><div id="wres"></div>${back()}`);
   $('#reshuf').onclick=()=>gameWheel();
   const cv=$('#wheel'),cx=cv.getContext('2d');
@@ -829,7 +861,7 @@ function gameWheel(){
     cx.clearRect(0,0,640,640);cx.save();cx.translate(320,320);cx.rotate(rot);
     picks.forEach((s,i)=>{
       cx.beginPath();cx.moveTo(0,0);cx.arc(0,0,310,i*seg,(i+1)*seg);cx.closePath();
-      cx.fillStyle=MEALS[s.meals[0]].c;cx.globalAlpha=i%2?0.82:1;cx.fill();cx.globalAlpha=1;cx.strokeStyle='#fff8ee';cx.lineWidth=4;cx.stroke();
+      cx.fillStyle=TC[tierOf(s)];cx.globalAlpha=i%2?0.88:1;cx.fill();cx.globalAlpha=1;cx.strokeStyle='#fff8ee';cx.lineWidth=4;cx.stroke();
       cx.save();cx.rotate(i*seg+seg/2);cx.fillStyle='#fff';cx.font='700 26px "Noto Sans TC",sans-serif';cx.textAlign='right';cx.textBaseline='middle';
       const nm=s.name.replace(/（.*?）/g,'');cx.fillText(nm.length>6?nm.slice(0,6)+'…':nm,290,0);cx.restore();
     });
@@ -879,7 +911,11 @@ function gameQuiz(){
   };
   const end=()=>{
     const b=lsGet('hl-best',{});if(b.quiz==null||score>b.quiz){b.quiz=score;lsSet('hl-best',b)}
-    area(`<h3>${t('gEnd')}</h3><p class="bigscore">${fmt(t('gScore'),{s:score,n:N})}</p><div class="grow"><button class="btn go" data-g="quiz">${t('gAgain')}</button> ${back()}</div>`);
+    const perfect=score===N;
+    const em=perfect?'🏆':score>=3?'🎉':'🍜';
+    area(`<div class="endcard ${perfect?'perfect':''}"><div class="trophy">${em}</div><h3>${perfect?t('gPerfect'):score>=3?t('gGood'):t('gTry')}</h3><p class="bigscore">${fmt(t('gScore'),{s:score,n:N})}</p></div><div class="grow"><button class="btn go" data-g="quiz">${t('gAgain')}</button> ${back()}</div>`);
+    confetti(perfect?150:score>=3?50:18);
+    if(perfect)setTimeout(()=>confetti(100),900);
   };
   ask();
 }
