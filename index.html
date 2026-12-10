@@ -559,6 +559,22 @@ noodlerice:['麵飯小吃（早餐到晚餐）','面饭小吃（早餐到晚餐�
 bunongmeal:['布農族風味料理（布農豆豆）','布农族风味料理（布农豆豆）','Bunun-style meal (with Bunun beans)','ブヌン族料理（ブヌン豆）','부눈족 요리(부눈 콩)','อาหารสไตล์ชาวบูนุน (ถั่วบูนุน)','món ăn kiểu người Bunun (đậu Bunun)','masakan khas suku Bunun (kacang Bunun)','comida estilo bunun (con frijoles bunun)','repas de style bunun (avec haricots bunun)']
 });
 
+/* ===== 第四批：麵店、烤肉、甜點 ===== */
+Object.assign(D,{
+ganmian:['乾麵','干面','dry noodles (tossed with meat sauce)','汁なし麺（肉そぼろ和え）','간면(고기소스 비빔면)','บะหมี่แห้งราดหมูสับ','mì trộn khô sốt thịt','mi kering saus daging','fideos secos con salsa de carne','nouilles sèches à la sauce de viande'],
+thaibbq:['泰式烤肉','泰式烤肉','Thai-style grilled pork','タイ風焼き肉','태국식 구이','หมูย่างสไตล์ไทย','thịt nướng kiểu Thái','daging panggang ala Thai','cerdo a la parrilla estilo tailandés','porc grillé à la thaïlandaise'],
+matchacake:['抹茶戚風蛋糕','抹茶戚风蛋糕','matcha chiffon cake','抹茶シフォンケーキ','말차 시폰케이크','ชิฟฟอนเค้กมัทฉะ','bánh chiffon matcha','kue chiffon matcha','bizcocho chiffon de matcha','chiffon au matcha'],
+madedessert:['現點現做甜點','现点现做甜点','made-to-order desserts','注文後に作るデザート','주문 즉시 만드는 디저트','ของหวานทำสดตามสั่ง','món tráng miệng làm tại chỗ','dessert dibuat saat dipesan','postres hechos al momento','desserts préparés à la commande'],
+youwanzhou:['有碗粥（早午餐）','有碗粥（早午餐）','“You Wan Zhou” congee set (brunch)','「有碗粥」（ブランチ）','‘유완저우’ 죽 세트(브런치)','ชุดข้าวต้ม “โหยวหวานโจว” (บรันช์)','cháo set “You Wan Zhou” (brunch)','set bubur “You Wan Zhou” (brunch)','congee “You Wan Zhou” (brunch)','congee « You Wan Zhou » (brunch)'],
+leicha:['擂茶拿鐵','擂茶拿铁','lei-cha (ground tea) latte','擂茶ラテ','레이차 라테','ลาเต้ชาบด (เหล่ยฉา)','latte lôi trà','latte lei-cha','latte de lei-cha (té molido)','latte au lei-cha (thé moulu)']
+});
+Object.assign(N,{
+glasshouse:['門票 100 元，內含咖啡、餅乾無限暢飲，可看海','门票 100 元，内含咖啡、饼干无限畅饮，可看海','NT$100 entry includes unlimited coffee & cookies, sea view','入場料NT$100でコーヒーとクッキー飲み放題、海も見える','입장료 NT$100에 커피·쿠키 무제한, 바다 전망','ค่าเข้า NT$100 ดื่มกาแฟและกินคุกกี้ไม่อั้น วิวทะเล','Vé NT$100 gồm cà phê & bánh quy không giới hạn, view biển','Tiket NT$100 termasuk kopi & kue sepuasnya, pemandangan laut','Entrada NT$100 con café y galletas ilimitados, vistas al mar','Entrée NT$100 : café et biscuits à volonté, vue sur la mer'],
+nosign:['沒有招牌的老麵店，在地人才知道','没有招牌的老面店，本地人才知道','Old noodle shop with no sign — locals know it','看板のない老舗麺店。地元の人が通う','간판 없는 노포 국숫집, 현지인이 아는 곳','ร้านก๋วยเตี๋ยวเก่าไม่มีป้าย คนท้องถิ่นรู้จัก','Quán mì lâu đời không bảng hiệu, người địa phương mới biết','Kedai mi lawas tanpa papan nama, hanya warga lokal yang tahu','Fideería antigua sin letrero; la conocen los locales','Vieille échoppe de nouilles sans enseigne, connue des habitants'],
+fat60:['傳承三代、超過 60 年的老麵攤','传承三代、超过 60 年的老面摊','Three-generation noodle stall, over 60 years old','三代続く60年以上の麺屋台','3대째 60년 넘은 국수 노점','ร้านก๋วยเตี๋ยวสามรุ่น เก่าแก่กว่า 60 ปี','Quán mì ba thế hệ, hơn 60 năm','Warung mi tiga generasi, lebih dari 60 tahun','Puesto de fideos de tres generaciones, más de 60 años','Stand de nouilles sur trois générations, plus de 60 ans'],
+tue:['週二公休','周二公休','Closed Tuesdays','火曜定休','화요일 휴무','หยุดวันอังคาร','Nghỉ thứ Ba','Tutup hari Selasa','Cierra los martes','Fermé le mardi']
+});
+
 /* [店名, 拼音, 地址, 營業時間, 公休(0=日…6=六), 補充說明key, 餐別, 價位級, 菜名keys, 備註keys, 價格項, 緯度, 經度, 價位概估?]
    價格項：['d',菜名key,金額,單位key] / ['k',價格key,金額] */
 const RAW=[
@@ -642,6 +658,15 @@ const RAW=[
 ['小好美 Hao-Mei 廚房','Xiao Haomei Chufang','秀林鄉台9線178.8公里處','11:00–14:00',[2,3,4],'','L',[1],['makaorou'],['hwy9','lunchonly'],[],24.0520,121.6150,1],
 ['尚啦雅麵飯館','Shanglaya Mian Fan Guan','萬榮鄉明利村明利107之2','06:00–09:00, 10:30–20:00',[],'','BLD',[1],['noodlerice'],[],[],23.7270,121.3820,1],
 ['嗡嗡私廚','Wengweng Sichu','卓溪鄉卓溪村中正路43號','—',[],'hrsunk','LD',[2],['bunongmeal'],['resonly'],[],23.3900,121.2450,1],
+['愛朱家（原無名乾麵）','Aizhujia (Wuming Ganmian)','和平路251號','10:30–15:00, 16:00–20:00',[],'','LD',[1],['ganmian','bianshi'],['fat60'],[['d','ganmian','55','']],23.9820,121.6060,0],
+['源香飲食店（新港街無名麵店）','Yuanxiang Yinshidian','新港街','09:00–19:00',[],'','BLD',[1],['ganmian'],['nosign'],[],23.9744,121.6052,1],
+['米噹泰式碳烤','Midang Taishi Tankao','重慶路221-2號','18:00–01:00',[2],'','D',[2],['thaibbq'],[],[],23.9840,121.6130,1],
+['歪歪歪甜點店','Waiwaiwai Tiandiandian','南京街328號','12:00–19:00',[2],'','S',[2],['madedessert'],['tue'],[],23.9805,121.6045,1],
+['半寓咖啡','Banyu Kafei','成功街316號','14:00–20:00',[],'','S',[2],['matchacake'],[],[],23.9755,121.6035,1],
+['阿秀奶奶','Axiu Nainai','新港街79之4號','09:00–16:00',[3],'','BL',[2],['youwanzhou'],[],[],23.9748,121.6048,1],
+['張家の樹園','Zhangjia no Shuyuan','吉安鄉慶豐四街200-1號','09:30–18:00',[],'','S',[2],['coffeedessert'],[],[],23.9340,121.5670,1],
+['松湖驛站','Songhu Yizhan','吉安鄉吉豐路五段15號','11:00–21:00',[1],'','LDS',[2],['leicha'],[],[],23.9300,121.5480,1],
+['景觀玻璃屋（鹽寮）','Jingguan Boliwu (Yanliao)','壽豐鄉鹽寮山嶺9-6號','09:00–20:00',[],'','S',[1],['coffeedessert'],['glasshouse'],[['d','coffeedessert','100','']],23.8400,121.5450,1],
 ];
 
 </script>
