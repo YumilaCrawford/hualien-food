@@ -590,6 +590,14 @@ soldout:['賣完就打烊，時間僅供參考，出發前請看臉書','卖完�
 Object.assign(N,{
 cashonly:['只收現金','只收现金','Cash only','現金のみ','현금만 가능','รับเฉพาะเงินสด','Chỉ nhận tiền mặt','Hanya tunai','Solo efectivo','Espèces uniquement']
 });
+Object.assign(D,{
+oyster:['蚵仔煎','蚵仔煎','oyster omelette','牡蠣オムレツ（蚵仔煎）','굴전(오아젠)','หอยทอดไข่','bánh trứng hàu','telur dadar tiram','tortilla de ostras','omelette aux huîtres'],
+chickencutlet:['沾醬雞排','沾酱鸡排','crispy chicken cutlet with dipping sauce','タレ付きチキンカツ','소스 찍어 먹는 치킨커틀릿','ไก่ทอดชุบแป้งจิ้มซอส','gà chiên giòn chấm sốt','ayam goreng tepung dengan saus celup','filete de pollo crujiente con salsa','escalope de poulet croustillant sauce à tremper'],
+nanyangnoodle:['南洋麵食','南洋面食','Southeast Asian-style noodles','南洋風麺料理','동남아식 면요리','ก๋วยเตี๋ยวสไตล์เอเชียตะวันออกเฉียงใต้','mì kiểu Đông Nam Á','mi gaya Asia Tenggara','fideos al estilo del sudeste asiático','nouilles d’Asie du Sud-Est'],
+pigfeet:['滷豬腳','卤猪脚','braised pork knuckle','豚足の煮込み','족발 조림','ขาหมูตุ๋น','chân giò kho','kaki babi rebus','codillo de cerdo estofado','jarret de porc braisé'],
+fishball:['魚丸湯','鱼丸汤','fish ball soup','魚団子スープ','어묵볼 수프','ซุปลูกชิ้นปลา','canh cá viên','sup bakso ikan','sopa de bolas de pescado','soupe de boulettes de poisson'],
+croissant:['可頌','可颂','croissants','クロワッサン','크루아상','ครัวซองต์','bánh sừng bò','croissant','cruasanes','croissants']
+});
 
 /* [店名, 拼音, 地址, 營業時間, 公休(0=日…6=六), 補充說明key, 餐別, 價位級, 菜名keys, 備註keys, 價格項, 緯度, 經度, 價位概估?]
    價格項：['d',菜名key,金額,單位key] / ['k',價格key,金額] */
@@ -686,6 +694,20 @@ const RAW=[
 ['彭老爺香串燒（國聯總店）','Peng Laoye Xiang Chuanshao (Guolian)','國聯五路88號','18:00–02:30',[],'','D',[1],['chuanshao'],['cashonly'],[['d','chuanshao','12–35','']],23.9860,121.6140,0],
 ['彭老爺香串燒（中正店）','Peng Laoye Xiang Chuanshao (Zhongzheng)','中正路195號','18:00–00:00',[0,4,6],'','D',[1],['chuanshao'],[],[['d','chuanshao','12–35','']],23.9760,121.6090,0],
 ['10分之1海鮮燒烤','Shi Fen Zhi Yi Haixian Shaokao','壽豐鄉鹽寮101號','17:30–21:30',[3],'','D',[2],['seafood'],[],[],23.8500,121.5520,1],
+['海埔蚵仔煎','Haipu Ezai Jian','民國路8號','16:30–22:30',[2],'','D',[1],['oyster'],[],[],23.9795,121.6030,1],
+['國聲沾醬雞排','Guosheng Zhanjiang Jipai','林森路226號','15:30–23:30',[0],'','D',[1],['chickencutlet'],[],[],23.9840,121.6075,1],
+['歐桑米粉湯','Ousang Mifentang','公正街15號','11:00–00:00',[2],'','LD',[1],['mifentang'],[],[],23.9783,121.6065,1],
+['福源海鮮','Fuyuan Haixian','中福路208號','17:00–23:00',[3],'','D',[2],['seafood'],['bookahead'],[],23.9735,121.6070,1],
+['小檳城特色南洋麵食（花蓮總店）','Xiao Binchen Nanyang Mianshi','仁愛街94-1號','10:45–14:00, 16:45–20:00',[2],'','LD',[1],['nanyangnoodle'],[],[],23.9770,121.6085,1],
+['隆江豬腳（壽豐小吃壽豐店）','Longjiang Zhujiao (Shoufeng)','壽豐鄉壽豐路一段116號','10:30–14:00, 17:00–20:00',[2],'','LD',[1],['pigfeet'],['nearstn'],[],23.8723,121.5012,1],
+['常紅蛋糕','Changhong Dangao','壽豐鄉壽豐路一段84號','11:00–19:00',[],'','S',[2],['cakes'],[],[],23.8726,121.5008,1],
+['豐春冰菓室','Fengchun Bingguoshi','壽豐鄉壽豐路一段79號','10:30–16:00',[2],'','S',[1],['shavedice'],['nearstn'],[],23.8726,121.5011,1],
+['林記魚丸','Linji Yuwan','港濱路37號','10:00–18:00',[],'','LS',[1],['fishball'],[],[],23.9810,121.6245,1],
+['慕然五十冰店','Muran Wushi Bingdian','節約街23號','13:30–21:00',[3],'','S',[1],['shavedice'],[],[],23.9760,121.6090,1],
+['馬哈哈串燒屋','Mahaha Chuanshao Wu','明智街13號','18:00–01:00',[],'','D',[1],['chuanshao'],[],[],23.9770,121.6120,1],
+['永和藥燉排骨','Yonghe Yaodun Paigu','中興路257號','11:00–23:00',[1],'','LD',[1,2],['paigu'],[],[],23.9850,121.6150,1],
+['找到了可頌小売所','Zhaodaole Keson Xiaomaisuo','菁華街35巷1弄18號','14:00–17:30',[0,1],'','S',[2],['croissant'],[],[],23.9890,121.6000,1],
+['弘宇蛋糕','Hongyu Dangao','中華路330號','08:00–21:00',[],'','S',[1,2],['cakes'],[],[],23.9755,121.6080,1],
 ];
 
 </script>
