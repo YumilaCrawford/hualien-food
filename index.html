@@ -29,7 +29,10 @@ a{color:inherit}
 .float span:nth-child(2){animation-delay:.5s}.float span:nth-child(3){animation-delay:1s}.float span:nth-child(4){animation-delay:1.5s}
 @keyframes bob{50%{transform:translateY(-8px) rotate(6deg)}}
 </style>
-<div class="langbar"><label for="lang" aria-hidden="true">🌐</label><select id="lang"></select></div>
+<div class="langbar"><button id="burger" aria-label="menu">☰</button><span class="sp"></span><label for="lang" aria-hidden="true">🌐</label><select id="lang"></select></div>
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer"><button data-pg="home" class="on" data-i18n="pHome"></button><button data-pg="report" data-i18n="pReport"></button><button data-pg="games" data-i18n="pGames"></button></nav>
+<div id="pg-home">
 <header class="hero">
   <div class="float" aria-hidden="true"><span>🍳</span><span>🍜</span><span>🍰</span><span>🧋</span></div>
   <h1><span data-i18n="h1a"></span><em data-i18n="h1b"></em></h1>
@@ -103,12 +106,36 @@ a{color:inherit}
       <g id="lms"></g>
       <g id="pins"></g>
     </svg>
-    <div class="zoom"><button id="zin" aria-label="放大">+</button><button id="zout" aria-label="縮小">−</button><button class="t" id="zall" data-i18n="showall"></button></div>
+    <div class="map3d" id="map3d" hidden><div id="m3c"></div></div>
+    <div class="mapnote" id="mapnote" hidden></div>
+    <div class="zoom"><button id="zin" aria-label="zoom in">+</button><button id="zout" aria-label="zoom out">−</button><button class="t" id="zall" data-i18n="showall"></button><button class="t" id="b3d">🏔️ 3D</button><button class="t" id="btour" hidden></button><button class="t" id="bstreet" hidden></button></div>
     <div class="maplab" data-i18n="maplab"></div>
     <div class="info" id="info" role="status"></div>
   </div>
   <div id="list" class="list" aria-label="店家列表"></div>
 </main>
+</div>
+
+<div id="pg-report" class="page" hidden>
+  <h2 data-i18n="rTitle"></h2>
+  <p class="lead" data-i18n="rSub"></p>
+  <div class="demo" id="r-demo"></div>
+  <form id="r-form" class="rform">
+    <label><span data-i18n="rShop"></span><select id="r-shop"></select></label>
+    <label><span data-i18n="rDish"></span><input id="r-dish" maxlength="60"></label>
+    <label><span data-i18n="meal"></span><select id="r-meal"></select></label>
+    <label><span data-i18n="rAmount"></span><input id="r-amt" type="number" inputmode="numeric" min="10" max="5000"></label>
+    <button class="btn go" type="submit" data-i18n="rSubmit"></button>
+    <div id="r-msg" class="msg"></div>
+  </form>
+  <p class="lead small" data-i18n="rHow"></p>
+  <h3 data-i18n="rRecent"></h3>
+  <div id="r-list"></div>
+</div>
+<div id="pg-games" class="page" hidden>
+  <h2 data-i18n="gTitle"></h2>
+  <div id="game-area"></div>
+</div>
 
 <style>
 .list{display:grid;gap:12px;align-content:start}
@@ -147,8 +174,17 @@ footer p{margin:4px 0}
 
 
 <style>
-.langbar{max-width:1280px;margin:0 auto;padding:12px 18px 0;display:flex;justify-content:flex-end;align-items:center;gap:6px;position:relative;z-index:2}
+[hidden]{display:none!important}
+.langbar{max-width:1280px;margin:0 auto;padding:12px 18px 0;display:flex;align-items:center;gap:8px;position:relative;z-index:2}
+.langbar .sp{flex:1}
 .langbar select{font:inherit;border:1.5px solid var(--ink);background:var(--card);border-radius:10px;padding:6px 10px;color:var(--ink)}
+#burger{border:1.5px solid var(--ink);background:var(--card);border-radius:10px;width:42px;height:38px;font-size:20px;line-height:1}
+.scrim{position:fixed;inset:0;background:rgba(43,33,24,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(280px,80vw);background:var(--card);border-right:2px solid var(--ink);padding:70px 14px 14px;display:grid;gap:8px;align-content:start;transform:translateX(-105%);transition:transform .3s cubic-bezier(.3,1,.4,1);z-index:50}
+.drawer.open{transform:none}
+.drawer button{text-align:left;font-size:17px;font-weight:700;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px}
+.drawer button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .float{top:56px}
 @media (min-width:701px){.hero h1,.hero p{padding-right:190px}}
 @media (max-width:700px){.float{position:static;font-size:26px;margin:0 0 6px;gap:4px}.hero{padding-top:14px}}
@@ -156,6 +192,61 @@ footer p{margin:4px 0}
 .meta.note{color:#5b4a3a;font-style:italic}
 .sub{color:#b0541a;font-size:12.5px}
 .chip small{margin-left:5px}
+.zoom button[hidden]{display:none}
+.zoom{max-height:calc(100% - 20px);overflow:auto}
+.map3d{position:absolute;inset:0}
+#m3c{width:100%;height:100%}
+.mapnote{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:6px 14px;font-size:13px;z-index:5;max-width:90%}
+.pin3d{cursor:pointer}
+.pin3d .dot3{width:30px;height:30px;border-radius:50%;border:2.5px solid #fff;display:grid;place-items:center;font-size:15px;box-shadow:0 2px 6px rgba(0,0,0,.4);transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.pin3d.off{display:none}
+.pin3d.sel .dot3{transform:scale(1.4);box-shadow:0 0 0 4px rgba(232,89,12,.45),0 2px 6px rgba(0,0,0,.4)}
+.page{max-width:720px;margin:0 auto;padding:18px 18px 30px}
+.page h2{font-family:"Noto Serif TC",serif;font-size:30px;margin:6px 0}
+.page h3{margin:18px 0 8px}
+.lead{color:var(--mute);margin:4px 0 12px}.lead.small{font-size:13px}
+.demo{background:var(--acc2);color:#b0541a;border-radius:12px;padding:8px 12px;font-size:13.5px;margin-bottom:12px}
+.rform{display:grid;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px}
+.rform label{display:grid;gap:4px;font-weight:700;font-size:14px}
+.rform input,.rform select{font:inherit;font-weight:400;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;min-width:0}
+.rform input:focus,.rform select:focus{outline:2px solid var(--acc);border-color:transparent}
+.msg{font-size:14px;min-height:1.2em}.msg.ok{color:#2f9e44}.msg.bad{color:#c92a2a}
+.rlist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.rlist li{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px}
+.rlist .amt{font-weight:700;color:var(--acc);margin-left:6px}
+.sub2{font-size:12.5px;color:var(--mute)}
+.gmenu{display:grid;gap:12px}
+.gcard{text-align:left;border:2px solid var(--ink);background:var(--card);border-radius:18px;padding:14px 16px;display:grid;gap:4px;box-shadow:0 5px 0 rgba(43,33,24,.15);transition:transform .15s,box-shadow .15s}
+.gcard:hover{transform:translateY(-3px);box-shadow:0 8px 0 rgba(43,33,24,.15)}
+.gcard b{font-size:19px}.gcard span{color:var(--mute);font-size:14px}.gcard em{font-style:normal;font-size:12.5px;color:var(--acc);font-weight:700}
+.grow{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.wheelwrap{position:relative;width:min(320px,86vw);margin:10px auto}
+.wheelwrap canvas{width:100%;height:auto;display:block}
+.ptr{position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-size:30px;color:var(--ink);text-shadow:0 2px 0 #fff}
+#spin{margin:0 auto}
+.wres{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:12px 14px;margin:12px 0;animation:up .45s cubic-bezier(.2,.8,.3,1) both}
+.wres h3{margin:0 0 4px}
+.qhead{color:var(--mute);font-weight:700;margin:6px 0}
+.qdish{font-size:22px;margin:8px 0 12px}
+.qopts{display:grid;gap:9px}
+.qopt{text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:11px 13px;font-size:16px;font-weight:700;display:grid}
+.qopt small{font-weight:400;color:var(--mute);font-size:12px}
+.qopt:disabled{cursor:default}
+.qopt.ok{background:#e6f6ea;border-color:#2f9e44}.qopt.no{background:#fde8e8;border-color:#c92a2a}
+.okmsg{color:#2f9e44;font-weight:700}.nomsg{color:#c92a2a;font-weight:700}
+.bigscore{font-size:34px;font-weight:900;margin:8px 0}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:10px 0}
+@media (min-width:520px){.mgrid{grid-template-columns:repeat(4,1fr)}}
+.mcard{position:relative;aspect-ratio:1/1.05;border:2px solid var(--ink);border-radius:14px;background:var(--acc);color:#fff;font-size:15px;font-weight:700;padding:4px;overflow:hidden;perspective:600px}
+.mcard .mf,.mcard .mb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:4px;backface-visibility:hidden;transition:transform .4s;line-height:1.2}
+.mcard .mf{font-size:30px}
+.mcard .mb{background:#fff;color:var(--ink);transform:rotateY(180deg);font-size:13px}
+.mcard .mb{font-size:clamp(12px,3.4vw,15px)}
+.mcard.up .mf,.mcard.got .mf{transform:rotateY(180deg)}
+.mcard.up .mb,.mcard.got .mb{transform:none}
+.mcard.got{border-color:#2f9e44;box-shadow:0 0 0 3px rgba(47,158,68,.3)}
+.maplab{top:auto!important;right:auto!important;left:10px;bottom:10px;max-width:52%;z-index:4;pointer-events:none}
+
 </style>
 <script>
 /* 語言順序：zh-Hant, zh-Hans, en, ja, ko, th, vi, id, es, fr */
@@ -309,6 +400,56 @@ shavedice:['雪花冰','雪花冰','snowflake shaved ice','雪花かき氷','눈
 cakes:['蛋糕、奶酪、布丁','蛋糕、奶酪、布丁','cakes, panna cotta, pudding','ケーキ・パンナコッタ・プリン','케이크·판나코타·푸딩','เค้ก พานาคอตต้า พุดดิ้ง','bánh ngọt, panna cotta, pudding','kue, panna cotta, puding','pasteles, panna cotta, flan','gâteaux, panna cotta, flan']
 };
 
+/* 新增介面文字（順序同 LANGS） */
+Object.assign(UI,{
+menu:['選單','菜单','Menu','メニュー','메뉴','เมนู','Menu','Menu','Menú','Menu'],
+pHome:['🗺️ 美食地圖','🗺️ 美食地图','🗺️ Food map','🗺️ グルメマップ','🗺️ 맛집 지도','🗺️ แผนที่อาหาร','🗺️ Bản đồ ẩm thực','🗺️ Peta kuliner','🗺️ Mapa gastronómico','🗺️ Carte gourmande'],
+pReport:['💬 回報價格','💬 回报价格','💬 Report a price','💬 価格を報告','💬 가격 제보','💬 รายงานราคา','💬 Báo giá','💬 Laporkan harga','💬 Informar un precio','💬 Signaler un prix'],
+pGames:['🎮 小遊戲','🎮 小游戏','🎮 Mini games','🎮 ミニゲーム','🎮 미니 게임','🎮 มินิเกม','🎮 Trò chơi nhỏ','🎮 Gim mini','🎮 Minijuegos','🎮 Mini-jeux'],
+mapTour:['🎬 飛越花蓮','🎬 飞越花莲','🎬 Fly over Hualien','🎬 花蓮を飛ぶ','🎬 화롄 위를 날다','🎬 บินชมฮวาเหลียน','🎬 Bay qua Hoa Liên','🎬 Terbang di atas Hualien','🎬 Sobrevolar Hualien','🎬 Survoler Hualien'],
+mapStreet:['🚶 街景視角','🚶 街景视角','🚶 Street view','🚶 ストリート視点','🚶 거리 시점','🚶 มุมมองถนน','🚶 Góc nhìn đường phố','🚶 Tampilan jalan','🚶 Vista de calle','🚶 Vue de la rue'],
+mapFail:['3D 地圖載入失敗，已改回示意地圖。','3D 地图加载失败，已改回示意地图。','3D map failed to load — back to the schematic map.','3Dマップを読み込めませんでした。概略図に戻します。','3D 지도를 불러오지 못해 약식 지도로 돌아갑니다.','โหลดแผนที่ 3D ไม่สำเร็จ กลับไปใช้แผนที่โดยย่อ','Không tải được bản đồ 3D — quay lại bản đồ minh họa.','Peta 3D gagal dimuat — kembali ke peta ilustrasi.','No se pudo cargar el mapa 3D: volvemos al mapa esquemático.','La carte 3D n’a pas pu se charger : retour à la carte schématique.'],
+mapLoading:['3D 地圖載入中…','3D 地图加载中…','Loading 3D map…','3Dマップを読み込み中…','3D 지도 불러오는 중…','กำลังโหลดแผนที่ 3D…','Đang tải bản đồ 3D…','Memuat peta 3D…','Cargando mapa 3D…','Chargement de la carte 3D…'],
+rTitle:['回報你吃的','回报你吃的','Share what you ate','食べたものを報告','먹은 것 제보하기','แชร์สิ่งที่คุณกิน','Chia sẻ món bạn đã ăn','Bagikan apa yang kamu makan','Cuenta qué comiste','Dites ce que vous avez mangé'],
+rSub:['吃完回來報一下花了多少，大家的回報會自動更新價位。','吃完回来报一下花了多少，大家的回报会自动更新价位。','Tell us what you ordered and what you paid. Everyone’s reports update the price level automatically.','注文したものと金額を教えてください。みんなの報告で価格帯が自動的に更新されます。','주문한 메뉴와 낸 금액을 알려 주세요. 모두의 제보로 가격대가 자동으로 업데이트돼요.','บอกเมนูที่สั่งและราคาที่จ่าย ข้อมูลของทุกคนจะอัปเดตระดับราคาโดยอัตโนมัติ','Cho biết bạn gọi gì và trả bao nhiêu. Báo cáo của mọi người sẽ tự cập nhật mức giá.','Ceritakan pesananmu dan harganya. Laporan semua orang memperbarui tingkat harga secara otomatis.','Cuéntanos qué pediste y cuánto pagaste. Los informes de todos actualizan el nivel de precio automáticamente.','Dites-nous ce que vous avez pris et combien vous avez payé. Les signalements de tous mettent le niveau de prix à jour automatiquement.'],
+rShop:['店家','店家','Place','店','가게','ร้าน','Quán','Tempat','Local','Adresse'],
+rPick:['請選擇店家','请选择店家','Choose a place','店を選択','가게 선택','เลือกร้าน','Chọn quán','Pilih tempat','Elige un local','Choisir une adresse'],
+rDish:['吃了什麼','吃了什么','What you ate','食べたもの','먹은 것','เมนูที่กิน','Món đã ăn','Yang dimakan','Lo que comiste','Ce que vous avez mangé'],
+rDishPh:['例：粉漿蛋餅＋紅茶','例：粉浆蛋饼＋红茶','e.g. egg crepe + black tea','例：蛋餅＋紅茶','예: 단빙 + 홍차','เช่น แป้งไข่ + ชาดำ','vd: bánh trứng + hồng trà','mis. dadar telur + teh hitam','p. ej. crepe de huevo + té negro','ex. crêpe à l’œuf + thé noir'],
+rAmount:['每人花費（NT$）','每人花费（NT$）','Spent per person (NT$)','1人あたりの金額（NT$）','1인당 지출 (NT$)','จ่ายต่อคน (NT$)','Chi phí mỗi người (NT$)','Biaya per orang (NT$)','Gasto por persona (NT$)','Dépense par personne (NT$)'],
+rSubmit:['送出回報','送出回报','Submit','送信','제출','ส่ง','Gửi','Kirim','Enviar','Envoyer'],
+rThanks:['謝謝你的回報！價位已更新。','谢谢你的回报！价位已更新。','Thanks for your report! Prices updated.','ご報告ありがとうございます！価格を更新しました。','제보해 주셔서 감사합니다! 가격이 업데이트되었어요.','ขอบคุณที่รายงาน! อัปเดตราคาแล้ว','Cảm ơn bạn đã báo! Giá đã được cập nhật.','Terima kasih atas laporannya! Harga diperbarui.','¡Gracias por tu informe! Precios actualizados.','Merci pour votre signalement ! Les prix sont mis à jour.'],
+rCheck:['請選店家，並填入 10–5000 的金額。','请选店家，并填入 10–5000 的金额。','Please choose a place and enter an amount between 10 and 5000.','店を選び、10〜5000の金額を入力してください。','가게를 선택하고 10~5000 사이 금액을 입력하세요.','กรุณาเลือกร้านและใส่จำนวนเงิน 10–5000','Vui lòng chọn quán và nhập số tiền từ 10 đến 5000.','Pilih tempat dan isi jumlah antara 10–5000.','Elige un local e introduce un importe entre 10 y 5000.','Choisissez une adresse et saisissez un montant entre 10 et 5000.'],
+rWait:['這間店你剛回報過，請一分鐘後再試。','这间店你刚回报过，请一分钟后再试。','You just reported this place — try again in a minute.','この店は先ほど報告済みです。1分後にもう一度どうぞ。','방금 이 가게를 제보하셨어요. 1분 후에 다시 시도하세요.','คุณเพิ่งรายงานร้านนี้ ลองใหม่อีกครั้งใน 1 นาที','Bạn vừa báo quán này — hãy thử lại sau 1 phút.','Kamu baru saja melapor tempat ini — coba lagi 1 menit lagi.','Acabas de informar sobre este local: inténtalo en un minuto.','Vous venez de signaler cette adresse : réessayez dans une minute.'],
+rErr:['送出失敗，請稍後再試。','送出失败，请稍后再试。','Couldn’t send — please try again later.','送信できませんでした。しばらくしてからお試しください。','전송하지 못했어요. 잠시 후 다시 시도하세요.','ส่งไม่สำเร็จ โปรดลองใหม่ภายหลัง','Không gửi được — vui lòng thử lại sau.','Gagal terkirim — coba lagi nanti.','No se pudo enviar: inténtalo más tarde.','Envoi impossible : réessayez plus tard.'],
+rDemo:['目前是示範模式：回報只存在這支手機，還不會分享給別人。','目前是示范模式：回报只存在这支手机，还不会分享给别人。','Demo mode: reports are stored on this device only and are not shared yet.','デモモード：報告はこの端末にのみ保存され、まだ共有されません。','데모 모드: 제보는 이 기기에만 저장되며 아직 공유되지 않아요.','โหมดตัวอย่าง: รายงานเก็บไว้ในเครื่องนี้เท่านั้น ยังไม่แชร์ให้คนอื่น','Chế độ demo: báo cáo chỉ lưu trên thiết bị này, chưa chia sẻ.','Mode demo: laporan hanya tersimpan di perangkat ini dan belum dibagikan.','Modo demo: los informes se guardan solo en este dispositivo y aún no se comparten.','Mode démo : les signalements restent sur cet appareil et ne sont pas encore partagés.'],
+rRecent:['最新回報','最新回报','Latest reports','最新の報告','최근 제보','รายงานล่าสุด','Báo cáo mới nhất','Laporan terbaru','Últimos informes','Derniers signalements'],
+rNone:['還沒有人回報，當第一個吧！','还没有人回报，当第一个吧！','No reports yet — be the first!','まだ報告がありません。最初の1人になりましょう！','아직 제보가 없어요. 첫 번째가 되어 보세요!','ยังไม่มีรายงาน เป็นคนแรกเลย!','Chưa có báo cáo nào — hãy là người đầu tiên!','Belum ada laporan — jadilah yang pertama!','Aún no hay informes: ¡sé el primero!','Aucun signalement — soyez le premier !'],
+rBadge:['依 #n# 筆回報・中位數 NT$#m#','依 #n# 笔回报・中位数 NT$#m#','from #n# reports · median NT$#m#','#n#件の報告・中央値 NT$#m#','제보 #n#건 · 중앙값 NT$#m#','จาก #n# รายงาน · ค่ากลาง NT$#m#','từ #n# báo cáo · trung vị NT$#m#','dari #n# laporan · median NT$#m#','de #n# informes · mediana NT$#m#','sur #n# signalements · médiane NT$#m#'],
+rHow:['價位怎麼算：每間店滿 3 筆回報後，用「每人花費的中位數」換算成 💰（150 以下＝💰，150–400＝💰💰，400 以上＝💰💰💰）。未滿 3 筆先用估計值。','价位怎么算：每间店满 3 笔回报后，用“每人花费的中位数”换算成 💰（150 以下＝💰，150–400＝💰💰，400 以上＝💰💰💰）。未满 3 笔先用估计值。','How prices are computed: once a place has 3+ reports, the median spend per person sets its 💰 level (under 150 = 💰, 150–400 = 💰💰, 400+ = 💰💰💰). With fewer reports we show our estimate.','価格の決め方：1店につき3件以上の報告が集まると、1人あたり金額の中央値で💰を決めます（150未満＝💰、150〜400＝💰💰、400以上＝💰💰💰）。3件未満は推定値を表示します。','가격 산정 방법: 한 가게에 제보가 3건 이상 모이면 1인당 지출 중앙값으로 💰를 정합니다(150 미만=💰, 150–400=💰💰, 400 이상=💰💰💰). 3건 미만이면 추정치를 보여 줍니다.','วิธีคำนวณราคา: เมื่อร้านมีรายงานครบ 3 รายการขึ้นไป จะใช้ค่ากลางของเงินที่จ่ายต่อคนกำหนดระดับ 💰 (ต่ำกว่า 150 = 💰, 150–400 = 💰💰, 400 ขึ้นไป = 💰💰💰) ถ้าน้อยกว่า 3 จะแสดงค่าประมาณ','Cách tính giá: khi một quán có từ 3 báo cáo, trung vị chi phí mỗi người sẽ quyết định mức 💰 (dưới 150 = 💰, 150–400 = 💰💰, từ 400 = 💰💰💰). Ít hơn 3 báo cáo thì hiển thị giá ước tính.','Cara menghitung harga: jika sebuah tempat punya 3+ laporan, median pengeluaran per orang menentukan level 💰 (di bawah 150 = 💰, 150–400 = 💰💰, 400+ = 💰💰💰). Kurang dari 3 laporan, kami tampilkan perkiraan.','Cómo se calcula el precio: cuando un local tiene 3 o más informes, la mediana del gasto por persona fija su nivel 💰 (menos de 150 = 💰, 150–400 = 💰💰, más de 400 = 💰💰💰). Con menos informes mostramos nuestra estimación.','Calcul du prix : dès qu’une adresse compte 3 signalements ou plus, la médiane des dépenses par personne détermine son niveau 💰 (moins de 150 = 💰, 150–400 = 💰💰, plus de 400 = 💰💰💰). En dessous, nous affichons notre estimation.'],
+gTitle:['小遊戲','小游戏','Mini games','ミニゲーム','미니 게임','มินิเกม','Trò chơi nhỏ','Gim mini','Minijuegos','Mini-jeux'],
+gWheel:['🎡 今天吃什麼轉盤','🎡 今天吃什么转盘','🎡 Lunch wheel','🎡 今日のごはんルーレット','🎡 오늘 뭐 먹지 룰렛','🎡 วงล้อเลือกร้าน','🎡 Vòng quay chọn quán','🎡 Roda pilih makan','🎡 Ruleta de comida','🎡 Roue du repas'],
+gWheelD:['轉一下，讓命運決定吃哪間（會用你目前的篩選條件）。','转一下，让命运决定吃哪间（会用你目前的筛选条件）。','Spin and let fate pick (uses your current filters).','回して運命に任せよう（現在の絞り込み条件を使います）。','돌려서 운명에 맡겨 보세요(현재 필터 기준).','หมุนให้โชคชะตาเลือก (ใช้ตัวกรองปัจจุบัน)','Quay để số phận chọn (dùng bộ lọc hiện tại).','Putar dan biarkan takdir memilih (memakai filter saat ini).','Gira y deja que el destino elija (usa tus filtros actuales).','Tournez et laissez le destin choisir (selon vos filtres actuels).'],
+gQuiz:['🧐 這道菜哪間賣？','🧐 这道菜哪间卖？','🧐 Which shop sells it?','🧐 どの店の料理？','🧐 어느 가게 메뉴일까?','🧐 ร้านไหนขายเมนูนี้?','🧐 Quán nào bán món này?','🧐 Toko mana yang menjualnya?','🧐 ¿Qué local lo vende?','🧐 Quelle adresse le sert ?'],
+gQuizD:['看菜名，猜是花蓮哪間店的招牌，共 5 題。','看菜名，猜是花莲哪间店的招牌，共 5 题。','Guess which Hualien shop serves the dish. 5 questions.','料理名から花蓮のどの店か当てよう。全5問。','메뉴를 보고 화롄의 어느 가게인지 맞혀 보세요. 총 5문제.','ทายว่าเมนูนี้เป็นของร้านไหนในฮวาเหลียน รวม 5 ข้อ','Đoán quán nào ở Hoa Liên bán món này. 5 câu.','Tebak toko mana di Hualien yang menjual hidangan ini. 5 soal.','Adivina qué local de Hualien sirve el plato. 5 preguntas.','Devinez quelle adresse de Hualien sert ce plat. 5 questions.'],
+gMem:['🃏 翻牌配對','🃏 翻牌配对','🃏 Memory match','🃏 神経衰弱','🃏 짝 맞추기','🃏 เกมจับคู่','🃏 Lật thẻ ghép đôi','🃏 Cocokkan kartu','🃏 Parejas de memoria','🃏 Jeu de paires'],
+gMemD:['把美食圖案和名稱配成一對，越少步越好。','把美食图案和名称配成一对，越少步越好。','Match each food picture with its name — fewer moves is better.','料理の絵と名前をペアにしよう。少ない手数ほど高得点。','음식 그림과 이름을 짝지어 보세요. 적은 횟수일수록 좋아요.','จับคู่รูปอาหารกับชื่อ ยิ่งใช้ครั้งน้อยยิ่งดี','Ghép hình món ăn với tên — càng ít lượt càng tốt.','Cocokkan gambar makanan dengan namanya — makin sedikit langkah makin bagus.','Empareja cada imagen con su nombre: cuantos menos movimientos, mejor.','Associez chaque image à son nom : moins il y a de coups, mieux c’est.'],
+gSpin:['轉！','转！','SPIN!','回す！','돌려!','หมุน!','Quay!','Putar!','¡Girar!','Tourner !'],
+gAgain:['再玩一次','再玩一次','Play again','もう一度','다시 하기','เล่นอีกครั้ง','Chơi lại','Main lagi','Jugar otra vez','Rejouer'],
+gBack:['← 返回','← 返回','← Back','← 戻る','← 뒤로','← กลับ','← Quay lại','← Kembali','← Volver','← Retour'],
+gGo:['在地圖上看','在地图上看','Show on map','地図で見る','지도에서 보기','ดูบนแผนที่','Xem trên bản đồ','Lihat di peta','Ver en el mapa','Voir sur la carte'],
+gScore:['得分 #s# / #n#','得分 #s# / #n#','Score #s# / #n#','スコア #s# / #n#','점수 #s# / #n#','คะแนน #s# / #n#','Điểm #s# / #n#','Skor #s# / #n#','Puntos #s# / #n#','Score #s# / #n#'],
+gQn:['第 #i# / #n# 題','第 #i# / #n# 题','Question #i# / #n#','第#i#問 / 全#n#問','#i# / #n# 문제','ข้อ #i# / #n#','Câu #i# / #n#','Soal #i# / #n#','Pregunta #i# / #n#','Question #i# / #n#'],
+gRight:['答對了！','答对了！','Correct!','正解！','정답!','ถูกต้อง!','Chính xác!','Benar!','¡Correcto!','Bravo !'],
+gWrong:['不是喔，答案是：','不是哦，答案是：','Nope — it’s:','残念、正解は：','아쉬워요, 정답은:','ไม่ใช่นะ คำตอบคือ:','Chưa đúng — đáp án là:','Salah — jawabannya:','No: la respuesta es:','Raté — la réponse est :'],
+gNext:['下一題','下一题','Next','次へ','다음','ถัดไป','Tiếp','Berikutnya','Siguiente','Suivant'],
+gEnd:['結束！','结束！','Finished!','おわり！','끝!','จบแล้ว!','Xong!','Selesai!','¡Terminado!','Terminé !'],
+gMoves:['步數：#m#','步数：#m#','Moves: #m#','手数：#m#','횟수: #m#','จำนวนครั้ง: #m#','Số lượt: #m#','Langkah: #m#','Movimientos: #m#','Coups : #m#'],
+gWin:['全部配對成功！','全部配对成功！','All matched!','全部そろった！','모두 맞혔어요!','จับคู่ครบแล้ว!','Đã ghép hết!','Semua cocok!','¡Todo emparejado!','Toutes les paires trouvées !'],
+gBest:['最佳：#b#','最佳：#b#','Best: #b#','ベスト：#b#','최고: #b#','ดีที่สุด: #b#','Tốt nhất: #b#','Terbaik: #b#','Mejor: #b#','Meilleur : #b#'],
+gNone:['目前篩選條件下沒有店家，先按「清除」。','目前筛选条件下没有店家，先按“清除”。','No places match your filters — clear them first.','絞り込みに合う店がありません。先にクリアしてください。','필터에 맞는 가게가 없어요. 먼저 초기화하세요.','ไม่มีร้านตามตัวกรอง ลองล้างตัวกรองก่อน','Không có quán phù hợp bộ lọc — hãy xóa bộ lọc.','Tidak ada tempat sesuai filter — hapus filter dulu.','Ningún local coincide con tus filtros: bórralos primero.','Aucune adresse ne correspond à vos filtres : effacez-les d’abord.']
+});
+
 /* [店名, 拼音, 地址, 營業時間, 公休(0=日…6=六), 補充說明key, 餐別, 價位級, 菜名keys, 備註keys, 價格項, 緯度, 經度, 價位概估?]
    價格項：['d',菜名key,金額,單位key] / ['k',價格key,金額] */
 const RAW=[
@@ -365,7 +506,7 @@ const MEALS={B:{k:'mB',e:'🍳',c:'#f08c00'},L:{k:'mL',e:'🍱',c:'#2f9e44'},D:{
 const TIERS={1:{k:'tLow',d:'≤ NT$150'},2:{k:'tMid',d:'NT$150–400'},3:{k:'tHigh',d:'NT$400+'}};
 const px=(lat,lng)=>({x:(lng-121.575)/0.06*1000,y:(23.998-lat)/0.048*876});
 const shops=RAW.map((r,i)=>{const [name,py,addr,T,C,Xk,m,p,dishes,notes,P,lat,lng,est]=r;
-  return {id:i,name,py,addr,full:(addr.startsWith('吉安')?'花蓮縣':'花蓮縣花蓮市')+addr,T,C,Xk,meals:m.split(''),prices:p,dishes,notes,P,est:!!est,...px(lat,lng)}});
+  return {id:i,name,py,addr,full:(addr.startsWith('吉安')?'花蓮縣':'花蓮縣花蓮市')+addr,T,C,Xk,meals:m.split(''),prices:p,dishes,notes,P,est:!!est,lat,lng,...px(lat,lng)}});
 const st={p:new Set(),m:new Set(),q:'',sel:null};
 const svg=$('#svg'),pinsG=$('#pins'),info=$('#info'),listEl=$('#list'),wrap=$('#mapwrap');
 
@@ -384,15 +525,17 @@ function hoursHTML(s){
   return `🕐 ${s.T.replace(', ',isZh()||li===3?'、':', ')}${closed?'　'+closed:''}${x?`<br><span class="sub">⚠ ${x}</span>`:''}`;
 }
 function priceText(s){
-  const out=s.P.map(p=>{
+  const rb=(s.rep&&s.rep.n>=3)?fmt(t('rBadge'),{n:s.rep.n,m:s.rep.m}):'';
+  const out=(rb?[rb]:[]).concat(s.P.map(p=>{
     if(p[0]==='d')return `${dishShort(p[1])} NT$${p[2]}${p[3]?UNITS[p[3]][li]:''}`;
     if(p[1]==='tian'||p[1]==='nazip')return PS[p[1]][li];
     return PS[p[1]][li].replace('#n#',p[2]||'');
-  });
-  if(s.est)out.push(t('est'));
+  }));
+  if(s.est&&!rb)out.push(t('est'));
   return out.join('　・　');
 }
-const tierText=s=>{const a=s.prices[0],b=s.prices[s.prices.length-1];return a===b?'💰'.repeat(a):'💰'.repeat(a)+'–'+'💰'.repeat(b)};
+const effP=s=>(s.rep&&s.rep.n>=3)?[s.rep.t]:s.prices;
+const tierText=s=>{const P=effP(s),a=P[0],b=P[P.length-1];return a===b?'💰'.repeat(a):'💰'.repeat(a)+'–'+'💰'.repeat(b)};
 const gmap=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name.replace(/（.*?）/g,'')+' '+s.full);
 
 /* ===== 底圖 ===== */
@@ -455,7 +598,7 @@ new ResizeObserver(()=>{view.h=view.w*asp();apply()}).observe(wrap);
 
 /* ===== 篩選與列表 ===== */
 const hay=s=>(s.name+' '+s.py+' '+s.addr+' '+s.dishes.map(k=>D[k][0]+' '+D[k][li]).join(' ')+' '+s.notes.map(k=>N[k][0]+' '+N[k][li]).join(' ')).toLowerCase();
-const visible=()=>shops.filter(s=>(!st.p.size||s.prices.some(x=>st.p.has(x)))&&(!st.m.size||s.meals.some(x=>st.m.has(x)))&&(!st.q||hay(s).includes(st.q)));
+const visible=()=>shops.filter(s=>(!st.p.size||effP(s).some(x=>st.p.has(x)))&&(!st.m.size||s.meals.some(x=>st.m.has(x)))&&(!st.q||hay(s).includes(st.q)));
 function dishLine(s){return s.dishes.map(dishName).join(sep())}
 function noteLine(s){return s.notes.map(k=>N[k][li]).join('；')}
 function cardHTML(s,i){
@@ -533,6 +676,7 @@ function applyLang(code,fitMap){
   chipEls.forEach(c=>c.b.innerHTML=c.lab());
   document.title=UI.h1a[li]+UI.h1b[li];
   render(fitMap);
+  if(window.onLang)window.onLang();
 }
 function detect(){
   const h=location.hash.slice(1);if(LANGS.some(l=>l[0]===h))return h;
@@ -553,6 +697,303 @@ window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(LANG
 apply();
 const c0=px(23.978,121.607);view=box(c0.x,c0.y,520);apply();
 applyLang(detect(),false);
+
+/* ================= 第二部分：選單分頁・回報・小遊戲・3D 地圖 ================= */
+/* 設定：填入 Supabase 後，回報會共享給所有人；留空則是「示範模式」（只存在本機） */
+const SB_URL='', SB_KEY='';
+const SB_ON=!!(SB_URL&&SB_KEY);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+/* ---------- 分頁與選單 ---------- */
+let page='home';
+const PAGES=['home','report','games'];
+const drawer=$('#drawer'),scrim=$('#scrim');
+const closeDrawer=()=>{drawer.classList.remove('open');scrim.classList.remove('on')};
+$('#burger').onclick=()=>{drawer.classList.toggle('open');scrim.classList.toggle('on')};
+scrim.onclick=closeDrawer;
+drawer.addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(b)showPage(b.dataset.pg)});
+function showPage(p){
+  page=p;
+  PAGES.forEach(x=>{$('#pg-'+x).hidden=(x!==p)});
+  drawer.querySelectorAll('[data-pg]').forEach(b=>b.classList.toggle('on',b.dataset.pg===p));
+  closeDrawer();
+  if(p==='home'){apply();if(m3)m3.resize();if(!is3d)fit(visible())}
+  if(p==='report')renderReport();
+  if(p==='games')showGameMenu();
+  window.scrollTo({top:0});
+}
+
+/* ---------- 回報 ---------- */
+let reports=[];
+async function loadReports(){
+  try{
+    if(SB_ON){
+      const r=await fetch(`${SB_URL}/rest/v1/reports?select=shop_id,dish,meal,amount,created_at&order=created_at.desc&limit=1000`,{headers:{apikey:SB_KEY}});
+      if(!r.ok)throw new Error(r.status);
+      reports=await r.json();
+    }else reports=lsGet('hl-reports',[]);
+  }catch(e){}
+  applyReports();
+}
+function applyReports(){
+  const by={};reports.forEach(r=>{(by[r.shop_id]=by[r.shop_id]||[]).push(+r.amount)});
+  shops.forEach(s=>{
+    const a=by[s.id];
+    if(a&&a.length){const b=[...a].sort((x,y)=>x-y),n=b.length;
+      const m=Math.round(n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2);
+      s.rep={n,m,t:m<=150?1:m<=400?2:3};
+    }else s.rep=null;
+  });
+  render(false);
+  if(page==='report')renderReport();
+}
+function renderReport(){
+  const sel=$('#r-shop'),cur=sel.value;
+  sel.innerHTML=`<option value="">${t('rPick')}</option>`+shops.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');
+  sel.value=cur;
+  const ms=$('#r-meal'),cm=ms.value;
+  ms.innerHTML='<option value=""></option>'+Object.entries(MEALS).map(([k,m])=>`<option value="${k}">${m.e} ${t(m.k)}</option>`).join('');
+  ms.value=cm;
+  $('#r-dish').placeholder=t('rDishPh');
+  $('#r-demo').hidden=SB_ON;$('#r-demo').textContent=t('rDemo');
+  const d=new Intl.DateTimeFormat(LANGS[li][2],{month:'numeric',day:'numeric'});
+  const rows=reports.slice(0,15).map(r=>{const s=shops[r.shop_id];if(!s)return '';
+    return `<li><b>${esc(s.name)}</b> <span class="amt">NT$${+r.amount}</span><br><span class="sub2">${r.dish?esc(r.dish)+' · ':''}${r.meal&&MEALS[r.meal]?MEALS[r.meal].e+' ':''}${d.format(new Date(r.created_at))}</span></li>`}).join('');
+  $('#r-list').innerHTML=rows?`<ul class="rlist">${rows}</ul>`:`<p class="lead">${t('rNone')}</p>`;
+}
+$('#r-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const msg=$('#r-msg'),sv=$('#r-shop').value,sid=+sv,amt=Math.round(+$('#r-amt').value);
+  const dish=$('#r-dish').value.trim().slice(0,60),meal=$('#r-meal').value||null;
+  const bad=k=>{msg.textContent=t(k);msg.className='msg bad'};
+  if(sv===''||!(amt>=10&&amt<=5000))return bad('rCheck');
+  const last=lsGet('hl-last',{});
+  if(Date.now()-(last[sid]||0)<60000)return bad('rWait');
+  const row={shop_id:sid,dish,meal,amount:amt};
+  try{
+    if(SB_ON){
+      const r=await fetch(`${SB_URL}/rest/v1/reports`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)});
+      if(!r.ok)throw new Error(r.status);
+    }else{const a=lsGet('hl-reports',[]);a.unshift({...row,created_at:new Date().toISOString()});lsSet('hl-reports',a.slice(0,500))}
+    reports.unshift({...row,created_at:new Date().toISOString()});
+    last[sid]=Date.now();lsSet('hl-last',last);
+    msg.textContent=t('rThanks');msg.className='msg ok';
+    $('#r-amt').value='';$('#r-dish').value='';
+    applyReports();
+  }catch(err){bad('rErr')}
+});
+
+/* ---------- 小遊戲 ---------- */
+const GA=$('#game-area');
+const area=h=>{GA.innerHTML=h};
+const back=()=>`<button class="btn" data-g="menu">${t('gBack')}</button>`;
+GA.addEventListener('click',e=>{
+  const b=e.target.closest('[data-g]');if(!b)return;
+  const g=b.dataset.g;
+  if(g==='menu')showGameMenu();else if(g==='wheel')gameWheel();else if(g==='quiz')gameQuiz();else if(g==='mem')gameMemory();
+  else if(g==='map'){const id=+b.dataset.id;showPage('home');select(id,{mapView:true})}
+});
+let gameStop=null;
+function showGameMenu(){
+  if(gameStop){gameStop();gameStop=null}
+  const best=lsGet('hl-best',{});
+  area(`<div class="gmenu">
+   <button class="gcard" data-g="wheel"><b>${t('gWheel')}</b><span>${t('gWheelD')}</span></button>
+   <button class="gcard" data-g="quiz"><b>${t('gQuiz')}</b><span>${t('gQuizD')}</span>${best.quiz!=null?`<em>${fmt(t('gBest'),{b:best.quiz+' / 5'})}</em>`:''}</button>
+   <button class="gcard" data-g="mem"><b>${t('gMem')}</b><span>${t('gMemD')}</span>${best.mem!=null?`<em>${fmt(t('gBest'),{b:best.mem})}</em>`:''}</button>
+  </div>`);
+}
+/* 轉盤 */
+function gameWheel(){
+  const pool=visible();
+  if(!pool.length){area(`<p class="lead">${t('gNone')}</p>${back()}`);return}
+  const picks=shuffle(pool).slice(0,10),n=picks.length,seg=Math.PI*2/n;
+  area(`<h3>${t('gWheel')}</h3><div class="wheelwrap"><canvas id="wheel" width="640" height="640"></canvas><div class="ptr">▼</div></div>
+   <div class="grow"><button class="btn go" id="spin">${t('gSpin')}</button></div><div id="wres"></div>${back()}`);
+  const cv=$('#wheel'),cx=cv.getContext('2d');
+  let rot=0,spinning=false;
+  const draw=()=>{
+    cx.clearRect(0,0,640,640);cx.save();cx.translate(320,320);cx.rotate(rot);
+    picks.forEach((s,i)=>{
+      cx.beginPath();cx.moveTo(0,0);cx.arc(0,0,310,i*seg,(i+1)*seg);cx.closePath();
+      cx.fillStyle=MEALS[s.meals[0]].c;cx.globalAlpha=i%2?0.82:1;cx.fill();cx.globalAlpha=1;cx.strokeStyle='#fff8ee';cx.lineWidth=4;cx.stroke();
+      cx.save();cx.rotate(i*seg+seg/2);cx.fillStyle='#fff';cx.font='700 30px "Noto Sans TC",sans-serif';cx.textAlign='right';cx.textBaseline='middle';
+      const nm=s.name.replace(/（.*?）/g,'');cx.fillText(nm.length>7?nm.slice(0,7)+'…':nm,290,0);cx.restore();
+    });
+    cx.restore();
+    cx.beginPath();cx.arc(320,320,34,0,7);cx.fillStyle='#fff8ee';cx.fill();cx.lineWidth=5;cx.strokeStyle='#2b2118';cx.stroke();
+  };
+  draw();
+  $('#spin').onclick=()=>{
+    if(spinning)return;spinning=true;$('#wres').innerHTML='';
+    const start=rot,delta=Math.PI*2*(5+Math.random()*2)+Math.random()*Math.PI*2,t0=performance.now(),dur=4200;
+    const f=tm=>{
+      const k=Math.min(1,(tm-t0)/dur),e=1-Math.pow(1-k,3);rot=start+delta*e;draw();
+      if(k<1){raf2=requestAnimationFrame(f);return}
+      spinning=false;
+      const ang=((-Math.PI/2-rot)%(Math.PI*2)+Math.PI*2)%(Math.PI*2),s=picks[Math.floor(ang/seg)%n];
+      $('#wres').innerHTML=`<div class="wres"><h3>${esc(s.name)} ${tierText(s)}</h3>${isZh()?'':`<div class="py">${esc(s.py)}</div>`}<p>${dishLine(s)||noteLine(s)}</p><button class="btn go" data-g="map" data-id="${s.id}">${t('gGo')}</button></div>`;
+    };
+    raf2=requestAnimationFrame(f);
+  };
+  let raf2=0;gameStop=()=>cancelAnimationFrame(raf2);
+}
+/* 猜是哪間店 */
+function gameQuiz(){
+  const map={};shops.forEach(s=>s.dishes.forEach(k=>(map[k]=map[k]||[]).push(s.id)));
+  const uniq=Object.keys(map).filter(k=>map[k].length===1);
+  const N=5,qs=shuffle(uniq).slice(0,N).map(k=>{const sid=map[k][0];
+    return{k,sid,opts:shuffle([shops[sid],...shuffle(shops.filter(s=>s.id!==sid)).slice(0,3)])}});
+  let i=0,score=0;
+  const ask=()=>{
+    const q=qs[i];
+    area(`<div class="qhead">${fmt(t('gQn'),{i:i+1,n:N})} · ${fmt(t('gScore'),{s:score,n:N})}</div>
+      <h3 class="qdish">${dishName(q.k)}</h3>
+      <div class="qopts">${q.opts.map(s=>`<button class="qopt" data-id="${s.id}">${esc(s.name)}${isZh()?'':`<small>${esc(s.py)}</small>`}</button>`).join('')}</div>
+      <div id="qfb"></div>`);
+    GA.querySelectorAll('.qopt').forEach(b=>b.onclick=()=>{
+      GA.querySelectorAll('.qopt').forEach(x=>{x.disabled=true;if(+x.dataset.id===q.sid)x.classList.add('ok')});
+      const good=+b.dataset.id===q.sid;if(good)score++;else b.classList.add('no');
+      $('#qfb').innerHTML=`<p class="${good?'okmsg':'nomsg'}">${good?t('gRight'):t('gWrong')+' '+esc(shops[q.sid].name)}</p><button class="btn go" id="qnext">${i+1<N?t('gNext'):t('gEnd')}</button>`;
+      $('#qnext').onclick=()=>{i++;if(i<N)ask();else end()};
+    });
+  };
+  const end=()=>{
+    const b=lsGet('hl-best',{});if(b.quiz==null||score>b.quiz){b.quiz=score;lsSet('hl-best',b)}
+    area(`<h3>${t('gEnd')}</h3><p class="bigscore">${fmt(t('gScore'),{s:score,n:N})}</p><div class="grow"><button class="btn go" data-g="quiz">${t('gAgain')}</button> ${back()}</div>`);
+  };
+  ask();
+}
+/* 翻牌配對 */
+const EM={xlb:'🥟',ramen:'🍜',sushi:'🍣',shavedice:'🍧',souffle:'🥞',corn:'🌽',redtea:'🍵',curry:'🍛',kbbq:'🥩',basque:'🍰',goose:'🍗',lobster:'🦞',donburi:'🍚',chaomian:'🍝',mochi:'🍡'};
+function gameMemory(){
+  const keys=shuffle(Object.keys(EM)).slice(0,6);
+  const cards=shuffle(keys.flatMap(k=>[{k,e:1},{k,e:0}]));
+  const short=k=>D[k][li].replace(/（.*?）|\(.*?\)/g,'').trim();
+  area(`<div class="qhead" id="mv"></div><div class="mgrid">${cards.map((c,i)=>`<button class="mcard" data-i="${i}"><span class="mf">?</span><span class="mb">${c.e?EM[c.k]:esc(short(c.k))}</span></button>`).join('')}</div><div id="mfb"></div>${back()}`);
+  let moves=0,open=[],done=0,lock=false;
+  const upd=()=>{$('#mv').textContent=fmt(t('gMoves'),{m:moves})};upd();
+  GA.querySelectorAll('.mcard').forEach(el=>el.onclick=()=>{
+    if(lock||el.classList.contains('up')||el.classList.contains('got'))return;
+    el.classList.add('up');open.push(el);
+    if(open.length===2){
+      moves++;upd();lock=true;
+      const [a,b]=open;
+      if(cards[a.dataset.i].k===cards[b.dataset.i].k){
+        a.classList.add('got');b.classList.add('got');open=[];lock=false;done++;
+        if(done===6){
+          const bs=lsGet('hl-best',{});if(bs.mem==null||moves<bs.mem){bs.mem=moves;lsSet('hl-best',bs)}
+          $('#mfb').innerHTML=`<p class="okmsg">${t('gWin')} ${fmt(t('gMoves'),{m:moves})}</p><button class="btn go" data-g="mem">${t('gAgain')}</button>`;
+        }
+      }else{const tm=setTimeout(()=>{a.classList.remove('up');b.classList.remove('up');open=[];lock=false},900);gameStop=()=>clearTimeout(tm)}
+    }
+  });
+}
+
+/* ---------- 3D 地圖（MapLibre，延遲載入） ---------- */
+let m3=null,is3d=false,m3ready=false,tourTok=0;
+const b3d=$('#b3d'),btour=$('#btour'),bstreet=$('#bstreet'),note=$('#mapnote');
+const loadLib=()=>new Promise((res,rej)=>{
+  if(window.maplibregl)return res();
+  const l=document.createElement('link');l.rel='stylesheet';l.href='https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css';document.head.appendChild(l);
+  const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js';s.onload=()=>res();s.onerror=()=>rej(new Error('lib'));document.head.appendChild(s);
+});
+function setBtns(){
+  b3d.textContent=is3d?'2D':'🏔️ 3D';
+  btour.hidden=bstreet.hidden=!is3d;
+  btour.textContent=t('mapTour');bstreet.textContent=t('mapStreet');
+  ['zin','zout','zall'].forEach(id=>$('#'+id).hidden=is3d);
+}
+function fail3D(){
+  try{if(m3)m3.remove()}catch(e){}
+  m3=null;m3ready=false;exit3D();
+  note.textContent=t('mapFail');note.hidden=false;setTimeout(()=>{note.hidden=true},5000);
+}
+function exit3D(){
+  is3d=false;tourTok++;
+  $('#map3d').hidden=true;svg.style.visibility='';setBtns();
+}
+async function enter3D(){
+  note.textContent=t('mapLoading');note.hidden=false;
+  try{await loadLib()}catch(e){return fail3D()}
+  try{
+    is3d=true;$('#map3d').hidden=false;svg.style.visibility='hidden';setBtns();
+    if(m3){m3.resize();note.hidden=true;return}
+    m3=new maplibregl.Map({container:'m3c',style:'https://tiles.openfreemap.org/styles/liberty',center:[121.595,23.975],zoom:11.4,pitch:62,bearing:-30,maxPitch:85,attributionControl:{compact:true}});
+    m3.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'bottom-right');
+    const guard=setTimeout(()=>{if(!m3ready)fail3D()},15000);
+    m3.on('load',()=>{
+      m3ready=true;clearTimeout(guard);note.hidden=true;
+      try{addTerrain()}catch(e){}
+      addMarkers3D();sync3D();
+      if(st.sel!=null)fly3d(st.sel);
+    });
+    m3.on('error',ev=>{if(!m3ready&&/style|fetch|network/i.test(String((ev&&ev.error&&ev.error.message)||ev))){clearTimeout(guard);fail3D()}});
+  }catch(e){fail3D()}
+}
+function addTerrain(){
+  m3.addSource('dem',{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:14,attribution:'Terrain: Mapzen / AWS'});
+  const first=(m3.getStyle().layers.find(l=>l.type==='symbol')||{}).id;
+  m3.addLayer({id:'hills',type:'hillshade',source:'dem',paint:{'hillshade-exaggeration':0.6,'hillshade-shadow-color':'#4a3b2c','hillshade-highlight-color':'#ffffff'}},first);
+  m3.setTerrain({source:'dem',exaggeration:1.5});
+}
+function addMarkers3D(){
+  shops.forEach(s=>{
+    if(s.m3el)return;
+    const el=document.createElement('div');el.className='pin3d';
+    const M=MEALS[s.meals[0]];el.innerHTML=`<div class="dot3" style="background:${M.c}">${M.e}</div>`;
+    el.addEventListener('click',ev=>{ev.stopPropagation();select(s.id,{scroll:true})});
+    s.m3el=el;new maplibregl.Marker({element:el}).setLngLat([s.lng,s.lat]).addTo(m3);
+  });
+}
+function sync3D(){
+  const ids=new Set(visible().map(s=>s.id));
+  shops.forEach(s=>{if(s.m3el){s.m3el.classList.toggle('off',!ids.has(s.id));s.m3el.classList.toggle('sel',s.id===st.sel)}});
+}
+function fly3d(id){
+  if(!is3d||!m3ready)return;const s=shops[id];tourTok++;
+  m3.flyTo({center:[s.lng,s.lat],zoom:16.4,pitch:68,bearing:(m3.getBearing()+35)%360,duration:1800,essential:true});
+}
+async function tour(){
+  if(!is3d||!m3ready)return;
+  if(tourRunning){tourTok++;tourRunning=false;m3.stop();return}
+  const tok=++tourTok;tourRunning=true;
+  const pts=[{c:[121.64,23.99],z:11.6,p:72,b:265,d:2500},{c:[121.60,23.99],z:14.8,p:68,b:215,d:6000},{c:[121.607,23.977],z:16.2,p:72,b:120,d:6000},{c:[121.6135,23.9745],z:16.4,p:70,b:25,d:6000},{c:[121.622,23.985],z:13.6,p:62,b:285,d:6000},{c:[121.595,23.975],z:11.4,p:62,b:-30,d:5000}];
+  for(const p of pts){
+    if(tok!==tourTok){tourRunning=false;return}
+    await new Promise(res=>{m3.once('moveend',res);m3.flyTo({center:p.c,zoom:p.z,pitch:p.p,bearing:p.b,duration:p.d,essential:true,curve:1.3})});
+  }
+  tourRunning=false;
+}
+let tourRunning=false;
+function street(){
+  if(!is3d||!m3ready)return;tourTok++;
+  const s=st.sel!=null?shops[st.sel]:(visible()[0]||shops[0]);
+  m3.flyTo({center:[s.lng,s.lat],zoom:17.6,pitch:78,bearing:m3.getBearing(),duration:2500,essential:true});
+  m3.once('moveend',()=>{m3.easeTo({bearing:m3.getBearing()+90,duration:14000,easing:x=>x})});
+}
+b3d.onclick=()=>{is3d?exit3D():enter3D()};
+btour.onclick=tour;bstreet.onclick=street;
+new ResizeObserver(()=>{if(m3)m3.resize()}).observe(wrap);
+
+/* 讓既有函式也同步 3D 與標記 */
+const _render=render;render=function(f){_render(f);if(is3d&&m3ready)sync3D()};
+const _select=select;select=function(id,o){_select(id,o);if(is3d&&id!=null&&(o||{}).fly!==false)fly3d(id);if(is3d&&m3ready)sync3D()};
+
+/* 語言切換時更新各頁 */
+window.onLang=()=>{
+  setBtns();
+  if(page==='report')renderReport();
+  if(page==='games')showGameMenu();
+};
+
+/* 啟動 */
+setBtns();
+loadReports();
+if(SB_ON)setInterval(loadReports,60000);
 
 </script>
 </body>
