@@ -574,6 +574,9 @@ nosign:['沒有招牌的老麵店，在地人才知道','没有招牌的老面�
 fat60:['傳承三代、超過 60 年的老麵攤','传承三代、超过 60 年的老面摊','Three-generation noodle stall, over 60 years old','三代続く60年以上の麺屋台','3대째 60년 넘은 국수 노점','ร้านก๋วยเตี๋ยวสามรุ่น เก่าแก่กว่า 60 ปี','Quán mì ba thế hệ, hơn 60 năm','Warung mi tiga generasi, lebih dari 60 tahun','Puesto de fideos de tres generaciones, más de 60 años','Stand de nouilles sur trois générations, plus de 60 ans'],
 tue:['週二公休','周二公休','Closed Tuesdays','火曜定休','화요일 휴무','หยุดวันอังคาร','Nghỉ thứ Ba','Tutup hari Selasa','Cierra los martes','Fermé le mardi']
 });
+Object.assign(D,{
+chuanshao:['串燒（每串約 12 元起）','串烧（每串约 12 元起）','grilled skewers (from ~NT$12 each)','串焼き（1本約NT$12〜）','꼬치구이(1꼬치 약 NT$12~)','เนื้อเสียบไม้ย่าง (ไม้ละประมาณ NT$12)','xiên nướng (từ khoảng NT$12/xiên)','sate panggang (mulai sekitar NT$12/tusuk)','brochetas a la parrilla (desde ~NT$12 cada una)','brochettes grillées (à partir d’env. NT$12 pièce)']
+});
 
 /* [店名, 拼音, 地址, 營業時間, 公休(0=日…6=六), 補充說明key, 餐別, 價位級, 菜名keys, 備註keys, 價格項, 緯度, 經度, 價位概估?]
    價格項：['d',菜名key,金額,單位key] / ['k',價格key,金額] */
@@ -667,6 +670,9 @@ const RAW=[
 ['張家の樹園','Zhangjia no Shuyuan','吉安鄉慶豐四街200-1號','09:30–18:00',[],'','S',[2],['coffeedessert'],[],[],23.9340,121.5670,1],
 ['松湖驛站','Songhu Yizhan','吉安鄉吉豐路五段15號','11:00–21:00',[1],'','LDS',[2],['leicha'],[],[],23.9300,121.5480,1],
 ['景觀玻璃屋（鹽寮）','Jingguan Boliwu (Yanliao)','壽豐鄉鹽寮山嶺9-6號','09:00–20:00',[],'','S',[1],['coffeedessert'],['glasshouse'],[['d','coffeedessert','100','']],23.8400,121.5450,1],
+['彭老爺香串燒（國聯總店）','Peng Laoye Xiang Chuanshao (Guolian)','國聯五路88號','18:00–02:00',[],'','D',[1],['chuanshao'],[],[['d','chuanshao','12–35','']],23.9860,121.6140,0],
+['彭老爺香串燒（中正店）','Peng Laoye Xiang Chuanshao (Zhongzheng)','中正路195號','18:00–02:00',[0],'','D',[1],['chuanshao'],[],[['d','chuanshao','12–35','']],23.9760,121.6090,0],
+['10分之1海鮮燒烤','Shi Fen Zhi Yi Haixian Shaokao','壽豐鄉鹽寮101號','—',[],'hrsunk','LD',[2],['seafood'],[],[],23.8500,121.5520,1],
 ];
 
 </script>
