@@ -577,6 +577,10 @@ tue:['週二公休','周二公休','Closed Tuesdays','火曜定休','화요일 �
 Object.assign(D,{
 chuanshao:['串燒（每串約 12 元起）','串烧（每串约 12 元起）','grilled skewers (from ~NT$12 each)','串焼き（1本約NT$12〜）','꼬치구이(1꼬치 약 NT$12~)','เนื้อเสียบไม้ย่าง (ไม้ละประมาณ NT$12)','xiên nướng (từ khoảng NT$12/xiên)','sate panggang (mulai sekitar NT$12/tusuk)','brochetas a la parrilla (desde ~NT$12 cada una)','brochettes grillées (à partir d’env. NT$12 pièce)']
 });
+Object.assign(N,{
+glasshouse:['門票 100 元，飲料無限續杯（餅乾可兌換一包），可看海','门票 100 元，饮料无限续杯（饼干可兑换一包），可看海','NT$100 entry: unlimited drink refills (one pack of cookies), sea view','入場料NT$100。ドリンクおかわり自由（クッキー1袋引換）、海が見える','입장료 NT$100, 음료 무제한 리필(쿠키 1봉지 교환), 바다 전망','ค่าเข้า NT$100 เติมเครื่องดื่มไม่อั้น (แลกคุกกี้ 1 ห่อ) วิวทะเล','Vé NT$100: nước uống thêm không giới hạn (đổi 1 gói bánh quy), view biển','Tiket NT$100: minuman isi ulang sepuasnya (tukar 1 bungkus kue), pemandangan laut','Entrada NT$100: bebidas ilimitadas (un paquete de galletas), vistas al mar','Entrée NT$100 : boissons à volonté (un paquet de biscuits), vue sur la mer'],
+weekdayres:['假日營業，平日需預約','假日营业，平日需预约','Open on weekends/holidays; weekdays by reservation','土日祝のみ営業、平日は予約制','주말·공휴일 영업, 평일은 예약제','เปิดวันหยุด วันธรรมดาต้องจอง','Mở cuối tuần/ngày lễ; ngày thường cần đặt trước','Buka akhir pekan/libur; hari kerja perlu reservasi','Abre fines de semana y festivos; entre semana con reserva','Ouvert week-ends et jours fériés ; en semaine sur réservation']
+});
 
 /* [店名, 拼音, 地址, 營業時間, 公休(0=日…6=六), 補充說明key, 餐別, 價位級, 菜名keys, 備註keys, 價格項, 緯度, 經度, 價位概估?]
    價格項：['d',菜名key,金額,單位key] / ['k',價格key,金額] */
@@ -602,7 +606,7 @@ const RAW=[
 ['燕銘黑輪紅輪','Yanming Heilun Honglun','自由街126號','11:00–22:00',[],'','LD',[1],['heilun'],[],[],23.9772,121.6075,1],
 ['南華大陸麵店','Nanhua Dalu Mian Dian','吉安鄉吉安路六段31號','10:30–20:00',[4],'','LD',[1],['nanhua','zhujiao'],[],[],23.9580,121.5880,1],
 ['成康飲食店','Chengkang Yinshi Dian','信義街99巷2號','11:30–14:30, 17:00–20:00',[4],'','LD',[1],[],['oldhouse'],[],23.9824,121.6035,1],
-['黃車炸彈蔥油餅','Huangche Zhadan Congyoubing','復興街102號','12:20–18:30',[],'','L',[1],['conyou'],[],[],23.9746,121.6040,1],
+['黃車炸彈蔥油餅','Huangche Zhadan Congyoubing','復興街102號','12:30–19:00',[],'','L',[1],['conyou'],[],[],23.9746,121.6040,1],
 ['福建街香腸','Fujian Jie Xiangchang','福建街205號','13:30–18:00',[2],'','L',[1],['xiangchang'],[],[],23.9738,121.6042,1],
 ['胖嘟嘟臭豆腐','Pangdudu Choudoufu','中山路392號','16:30–23:00',[],'fri01','D',[1],['choudoufu'],['latenight'],[],23.9818,121.6078,1],
 ['東大門夜市','Dongdamen Yeshi (Night Market)','重慶路572號','17:30–22:30',[],'stalls','D',[1,2],['jiucai','corn','qiang'],['nm'],[['k','pp','100–300']],23.9745,121.6135,1],
@@ -625,12 +629,12 @@ const RAW=[
 ['呷冰（茶雨天澄內）','Xia Bing (Chayutian Chengnei)','博愛街146號','10:30–21:30',[1],'','S',[1],['shavedice'],[],[],23.9797,121.6102,1],
 ['日本媽媽點心坊','Riben Mama Dianxinfang','延平街74巷內','14:00–19:00',[2,3],'','S',[1],['cakes'],[],[],23.9790,121.6122,1],
 ['阿傳師手工麻糬','Achuanshi Shougong Mochi','林榮街116巷21號','07:30–12:00',[],'','SB',[1],['mochi'],[],[],23.9766,121.6008,1],
-['壽豐肉羹麵','Shoufeng Rougeng Mian','壽豐鄉壽豐路一段','—',[],'hrsunk','BLD',[1],['rougeng'],['nearstn'],[['d','rougeng','45–90','']],23.8725,121.5010,0],
+['壽豐肉羹麵','Shoufeng Rougeng Mian','壽豐鄉壽豐路一段108號','05:30–14:00',[6],'','BLD',[1],['rougeng'],['nearstn'],[['d','rougeng','45–90','']],23.8725,121.5010,0],
 ['壽豐早餐店','Shoufeng Zaocandian','壽豐鄉壽豐路一段63號','05:00–11:00',[3],'','B',[1],['danbing','doujiang'],[],[],23.8723,121.5013,1],
 ['山姆先生咖啡店','Shanmu Xiansheng Kafeidian','壽豐鄉樹湖20號','11:00–17:00',[4],'','S',[2],['coffeedessert'],[],[],23.8930,121.5180,1],
 ['慶豐麵店','Qingfeng Miandian','吉安鄉中山路三段388號','10:30–14:00, 16:30–19:00',[1,2],'','LD',[1],['bianshi','mitaimu'],[],[],23.9340,121.5640,1],
 ['壽豐小吃（慶豐店）','Shoufeng Xiaochi (Qingfeng)','吉安鄉慶豐村中山路三段318號','11:00–21:00',[4],'','LD',[2],['goose'],[],[],23.9345,121.5645,1],
-['佳興冰果室','Jiaxing Bingguoshi','新城鄉博愛路22號','08:00–17:00',[],'','S',[1],['shavedice'],['oldstreet'],[],24.0278,121.6063,1],
+['佳興冰果室','Jiaxing Bingguoshi','新城鄉博愛路22號','08:00–16:00',[3],'','S',[1],['shavedice'],['oldstreet'],[],24.0278,121.6063,1],
 ['阿莎小米甜甜圈','Asha Xiaomi Tiantianquan','新城鄉博愛路24號','10:00–17:00',[],'','S',[1],['milletdonut'],['millet'],[],24.0279,121.6061,1],
 ['玉里橋頭臭豆腐','Yuli Qiaotou Choudoufu','玉里鎮民權路15號','16:00~',[],'hrsunk','DS',[1],['choudoufu'],['ticket'],[['d','choudoufu','60–90','']],23.3351,121.3128,0],
 ['馬蓋先美食玉里麵','Magaixian Meishi Yulimian','玉里鎮光復路101號','08:00–21:30',[],'','BLD',[1],['yulimian','pidan'],['yulinote'],[],23.3330,121.3140,1],
@@ -642,9 +646,9 @@ const RAW=[
 ['阿嬤餐廳（光復糖廠）','Ama Canting (Guangfu Sugar Factory)','光復鄉糖廠街19號','11:30–14:00, 17:30–19:30',[],'','LD',[2],['ameal'],['sugarfac'],[],23.6482,121.4224,1],
 ['花蓮觀光糖廠冰品部','Hualien Guanguang Tangchang Bingpin','光復鄉糖廠街19號','08:00–20:00',[],'hrsvary','S',[1],['icecream'],['sugarfac'],[],23.6478,121.4218,1],
 ['伊娜飛魚餐廳','Yina Feiyu Canting','豐濱鄉港口村石梯灣118-2號','10:30–18:30',[3],'','LD',[2],['flyingfish'],['ina'],[],23.4900,121.5150,1],
-['生態驛站餐廳（溫媽媽泥火山豆腐）','Shengtai Yizhan Canting (Wen Mama)','富里鄉羅山村71號','—',[],'hrsunk','LD',[2],['mudtofu'],['mudtofu'],[],23.2150,121.2860,1],
+['生態驛站餐廳（溫媽媽泥火山豆腐）','Shengtai Yizhan Canting (Wen Mama)','富里鄉羅山村71號','09:00–18:00',[],'','LD',[2],['mudtofu'],['mudtofu','weekdayres'],[],23.2150,121.2860,1],
 ['美崙小籠包','Meilun Xiaolongbao','中興路99號','10:00–18:30',[6,0],'','BL',[1],['xlb','doujiang'],[],[],23.9875,121.6120,1],
-['玉里臭豆腐（花蓮店）','Yuli Choudoufu (Hualien)','和平路55號','10:30–18:30',[],'','LS',[1],['choudoufu'],[],[],23.9850,121.6090,1],
+['玉里臭豆腐（花蓮店）','Yuli Choudoufu (Hualien)','和平路55號','11:00–15:30, 17:00–20:30',[2],'','LS',[1],['choudoufu'],[],[],23.9850,121.6090,1],
 ['中一豆花店','Zhongyi Douhua','民權五街2號','10:00–22:00',[],'','S',[1],['douhua'],[],[['d','douhua','40','']],23.9780,121.6100,0],
 ['單一純雞湯小卷米粉','Danyi Chun Jitang Xiaojuan Mifen','中美路67-2號','11:00–14:00, 17:00–20:00',[],'','LD',[1],['mifenjuan'],[],[['d','mifenjuan','100','']],23.9705,121.6055,0],
 ['養鍋（花蓮中山店）','Yang Guo (Zhongshan)','中山路549-1號','11:00–14:30, 17:00–22:30',[],'','LD',[3],['lobster'],[],[['d','lobster','699','']],23.9795,121.6125,0],
@@ -658,9 +662,9 @@ const RAW=[
 ['曾記麻糬','Zeng Ji Mochi','新城鄉順安村10鄰草林56-11號','08:00–18:30',[],'','S',[1],['mochi'],[],[],24.0130,121.6120,1],
 ['原野牧場','Yuanye Muchang','新城鄉七星街9號','10:00–17:30',[],'','S',[2],['goatlatte'],[],[],24.0050,121.6200,1],
 ['Truku 的屋頂','Truku de Wuding','秀林鄉270號','11:00–14:00, 17:30–19:00',[3],'','LD',[2],['hunter','wildegg','makaosalad','saltporkrice'],['bookahead','minorder'],[['d','hunter','350',''],['d','wildegg','180',''],['d','makaosalad','100','']],24.1500,121.6200,0],
-['小好美 Hao-Mei 廚房','Xiao Haomei Chufang','秀林鄉台9線178.8公里處','11:00–14:00',[2,3,4],'','L',[1],['makaorou'],['hwy9','lunchonly'],[],24.0520,121.6150,1],
+['小好美 Hao-Mei 廚房','Xiao Haomei Chufang','秀林鄉景美村加灣17-51號','11:00–15:00',[1,2],'','L',[1],['makaorou'],['hwy9','lunchonly'],[],24.0520,121.6150,1],
 ['尚啦雅麵飯館','Shanglaya Mian Fan Guan','萬榮鄉明利村明利107之2','06:00–09:00, 10:30–20:00',[],'','BLD',[1],['noodlerice'],[],[],23.7270,121.3820,1],
-['嗡嗡私廚','Wengweng Sichu','卓溪鄉卓溪村中正路43號','—',[],'hrsunk','LD',[2],['bunongmeal'],['resonly'],[],23.3900,121.2450,1],
+['嗡嗡私廚','Wengweng Sichu','卓溪鄉卓溪村中正路43號','—',[],'hrsunk','LD',[2],['bunongmeal'],['resonly'],[['d','bunongmeal','400','']],23.3900,121.2450,1],
 ['愛朱家（原無名乾麵）','Aizhujia (Wuming Ganmian)','和平路251號','10:30–15:00, 16:00–20:00',[],'','LD',[1],['ganmian','bianshi'],['fat60'],[['d','ganmian','55','']],23.9820,121.6060,0],
 ['源香飲食店（新港街無名麵店）','Yuanxiang Yinshidian','新港街','09:00–19:00',[],'','BLD',[1],['ganmian'],['nosign'],[],23.9744,121.6052,1],
 ['米噹泰式碳烤','Midang Taishi Tankao','重慶路221-2號','18:00–01:00',[2],'','D',[2],['thaibbq'],[],[],23.9840,121.6130,1],
@@ -669,7 +673,7 @@ const RAW=[
 ['阿秀奶奶','Axiu Nainai','新港街79之4號','09:00–16:00',[3],'','BL',[2],['youwanzhou'],[],[],23.9748,121.6048,1],
 ['張家の樹園','Zhangjia no Shuyuan','吉安鄉慶豐四街200-1號','09:30–18:00',[],'','S',[2],['coffeedessert'],[],[],23.9340,121.5670,1],
 ['松湖驛站','Songhu Yizhan','吉安鄉吉豐路五段15號','11:00–21:00',[1],'','LDS',[2],['leicha'],[],[],23.9300,121.5480,1],
-['景觀玻璃屋（鹽寮）','Jingguan Boliwu (Yanliao)','壽豐鄉鹽寮山嶺9-6號','09:00–20:00',[],'','S',[1],['coffeedessert'],['glasshouse'],[['d','coffeedessert','100','']],23.8400,121.5450,1],
+['景觀玻璃屋（鹽寮）','Jingguan Boliwu (Yanliao)','壽豐鄉鹽寮山嶺9-6號','09:00–20:00（週六至23:00）',[],'','S',[1],['coffeedessert'],['glasshouse'],[['d','coffeedessert','100','']],23.8400,121.5450,1],
 ['彭老爺香串燒（國聯總店）','Peng Laoye Xiang Chuanshao (Guolian)','國聯五路88號','18:00–02:00',[],'','D',[1],['chuanshao'],[],[['d','chuanshao','12–35','']],23.9860,121.6140,0],
 ['彭老爺香串燒（中正店）','Peng Laoye Xiang Chuanshao (Zhongzheng)','中正路195號','18:00–02:00',[0],'','D',[1],['chuanshao'],[],[['d','chuanshao','12–35','']],23.9760,121.6090,0],
 ['10分之1海鮮燒烤','Shi Fen Zhi Yi Haixian Shaokao','壽豐鄉鹽寮101號','17:30–21:30',[3],'','D',[2],['seafood'],[],[],23.8500,121.5520,1],
