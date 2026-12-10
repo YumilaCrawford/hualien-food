@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>花蓮今天吃什麼</title>
+<meta name="claude:search" content="花蓮美食互動網頁。依預算（低、中、高）與餐別（早餐、午餐、晚餐、甜點）篩選花蓮市與吉安的真實店家，結果同步顯示在可拖曳縮放的示意地圖上，還有「幫我決定」隨機挑店按鈕。暖色系、卡片與地圖標記有動畫。類似美食地圖或餐廳推薦工具。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8ee;--card:#fffdf8;--ink:#2b2118;--mute:#7a6a5a;--line:#eadfce;--acc:#e8590c;--acc2:#fff0e3;
+--b:#f08c00;--l:#2f9e44;--d:#c92a2a;--s:#d6336c;--land:#f3ead8;--sea:#cfe6f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.55;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.langbar{max-width:1280px;margin:0 auto;padding:12px 18px 0;display:flex;justify-content:flex-end;align-items:center;gap:6px;position:relative;z-index:2}
+.langbar select{font:inherit;border:1.5px solid var(--ink);background:var(--card);border-radius:10px;padding:6px 10px;color:var(--ink)}
+.float{top:56px}
+@media (max-width:700px){.float{display:none}}
+.py{font-size:12.5px;color:var(--mute);margin:-2px 0 2px;letter-spacing:.01em}
+.meta.note{color:#5b4a3a;font-style:italic}
+.sub{color:#b0541a;font-size:12.5px}
+.chip small{margin-left:5px}
+</style>
+
+
+<style>
+.hero{padding:28px 18px 18px;max-width:1280px;margin:0 auto;position:relative}
+.hero h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(30px,6vw,52px);margin:0;letter-spacing:.02em;line-height:1.15}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{margin:8px 0 0;color:var(--mute);max-width:34em}
+.float{position:absolute;right:18px;top:14px;font-size:34px;display:flex;gap:6px}
+.float span{animation:bob 3s ease-in-out infinite}
+.float span:nth-child(2){animation-delay:.5s}.float span:nth-child(3){animation-delay:1s}.float span:nth-child(4){animation-delay:1.5s}
+@keyframes bob{50%{transform:translateY(-8px) rotate(6deg)}}
+</style>
+<div class="langbar"><label for="lang" aria-hidden="true">🌐</label><select id="lang"></select></div>
+<header class="hero">
+  <div class="float" aria-hidden="true"><span>🍳</span><span>🍜</span><span>🍰</span><span>🧋</span></div>
+  <h1><span data-i18n="h1a"></span><em data-i18n="h1b"></em></h1>
+  <p data-i18n="sub"></p>
+</header>
+
+<style>
+.filters{max-width:1280px;margin:0 auto;padding:0 18px 14px;display:grid;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lab{font-weight:700;font-size:14px;min-width:3.2em}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:15px;transition:transform .15s,background .2s,border-color .2s,box-shadow .2s}
+.chip small{color:var(--mute);font-size:12px;margin-left:4px}
+.chip:hover{transform:translateY(-2px)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.chip[aria-pressed=true] small{color:#ddd}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools input{flex:1;min-width:150px;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:9px 12px;font:inherit}
+.tools input:focus{outline:2px solid var(--acc);border-color:transparent}
+.btn{border:0;border-radius:12px;padding:9px 16px;font-weight:700;background:var(--line)}
+.btn.go{background:var(--acc);color:#fff;box-shadow:0 4px 0 #b84308;transition:transform .1s,box-shadow .1s}
+.btn.go:active{transform:translateY(3px);box-shadow:0 1px 0 #b84308}
+.count{font-size:14px;color:var(--mute)}
+</style>
+<section class="filters" aria-label="篩選">
+  <div class="row"><span class="lab" data-i18n="budget"></span><span id="priceChips" class="row"></span></div>
+  <div class="row"><span class="lab" data-i18n="meal"></span><span id="mealChips" class="row"></span></div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="搜尋店名、品項、街名（例：蛋餅、中山路）" aria-label="搜尋">
+    <button class="btn" id="clear" data-i18n="clear"></button>
+    <button class="btn go" id="dice" data-i18n="dice"></button>
+  </div>
+  <div class="count" id="count" aria-live="polite"></div>
+</section>
+
+<style>
+.main{max-width:1280px;margin:0 auto;padding:0 18px 30px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.mapwrap{position:relative;height:56vh;min-height:340px;border-radius:20px;overflow:hidden;border:2px solid var(--ink);background:var(--land);box-shadow:0 6px 0 rgba(43,33,24,.12)}
+#svg{width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none}
+#svg:active{cursor:grabbing}
+.zoom{position:absolute;left:10px;top:10px;display:grid;gap:6px}
+.zoom button{width:38px;height:38px;border-radius:10px;border:1.5px solid var(--ink);background:var(--card);font-weight:700;font-size:18px;line-height:1}
+.zoom button.t{font-size:12px;width:auto;padding:0 10px;height:34px}
+.maplab{position:absolute;right:10px;top:10px;background:rgba(255,253,248,.9);border-radius:8px;padding:3px 9px;font-size:12px;color:var(--mute)}
+.info{position:absolute;left:10px;right:10px;bottom:10px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:12px 14px;transform:translateY(130%);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.info.on{transform:none}
+.info h3{margin:0 24px 2px 0;font-size:17px}
+.info p{margin:2px 0;font-size:13.5px;color:var(--mute)}
+.info .x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:22px;color:var(--mute)}
+.pin{cursor:pointer}
+.pin .in{transform:scale(1);transition:transform .4s cubic-bezier(.3,1.7,.5,1),opacity .25s}
+.pin.off{pointer-events:none}.pin.off .in{transform:scale(0);opacity:0}
+.pin .dot{stroke:#fff;stroke-width:2.5;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.pin:hover .in{transform:scale(1.2)}
+.pin.sel .in,.pin.hov .in{transform:scale(1.4)}
+.pin .ring{fill:none;stroke:var(--acc);stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
+.pin.sel .ring{animation:pulse 1.5s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.9}to{transform:scale(2.2);opacity:0}}
+.lm text{font-size:13px;font-weight:700;fill:#5b4a3a;paint-order:stroke;stroke:#fff8ee;stroke-width:4px;stroke-linejoin:round}
+</style>
+<main class="main">
+  <div class="mapwrap" id="mapwrap">
+    <svg id="svg" viewBox="0 0 1000 876" role="img" aria-label="花蓮市示意地圖">
+      <defs>
+        <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#e6d9c2" stroke-width="1"/></pattern>
+        <linearGradient id="seag" x1="0" x2="1"><stop offset="0" stop-color="#d9edf6"/><stop offset="1" stop-color="#b9d9ea"/></linearGradient>
+      </defs>
+      <rect x="-3000" y="-3000" width="7000" height="7000" fill="#f3ead8"/>
+      <rect x="-3000" y="-3000" width="7000" height="7000" fill="url(#grid)"/>
+      <path id="sea" fill="url(#seag)" stroke="#9fc8de" stroke-width="3"/>
+      <path id="rail" fill="none" stroke="#b5a48c" stroke-width="5" stroke-dasharray="14 10" stroke-linecap="round"/>
+      <g id="lms"></g>
+      <g id="pins"></g>
+    </svg>
+    <div class="zoom"><button id="zin" aria-label="放大">+</button><button id="zout" aria-label="縮小">−</button><button class="t" id="zall" data-i18n="showall"></button></div>
+    <div class="maplab" data-i18n="maplab"></div>
+    <div class="info" id="info" role="status"></div>
+  </div>
+  <div id="list" class="list" aria-label="店家列表"></div>
+</main>
+
+<style>
+.list{display:grid;gap:12px;align-content:start}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:13px 15px;cursor:pointer;opacity:0;transform:translateY(14px);animation:up .45s cubic-bezier(.2,.8,.3,1) forwards;animation-delay:calc(var(--i)*35ms);transition:border-color .2s,box-shadow .2s,background .2s}
+@keyframes up{to{opacity:1;transform:none}}
+.card:hover,.card.hov{border-color:var(--acc);box-shadow:0 5px 0 var(--acc2)}
+.card.sel{border-color:var(--ink);background:#fff;box-shadow:0 5px 0 var(--ink)}
+.card h2{margin:0;font-size:18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tier{font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;background:var(--acc2);color:var(--acc)}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}
+.tag{font-size:12px;color:#fff;border-radius:999px;padding:1px 9px}
+.dish{margin:2px 0 6px;font-size:14.5px}
+.meta{font-size:13px;color:var(--mute);margin:1px 0}
+.acts{display:flex;gap:8px;margin-top:9px}
+.acts a,.acts button{font-size:13px;font-weight:700;border:1.5px solid var(--ink);background:none;border-radius:9px;padding:4px 11px;text-decoration:none}
+.acts a:hover,.acts button:hover{background:var(--ink);color:#fff}
+.empty{text-align:center;padding:40px 10px;color:var(--mute)}
+.empty b{display:block;font-size:40px}
+@media (min-width:960px){
+ .main{grid-template-columns:430px minmax(0,1fr)}
+ .list{order:1}
+ .mapwrap{order:2;position:sticky;top:12px;height:calc(100vh - 24px)}
+}
+</style>
+
+<style>
+footer{max-width:1280px;margin:0 auto;padding:6px 18px 40px;font-size:12.5px;color:var(--mute)}
+footer p{margin:4px 0}
+</style>
+<footer>
+  <p data-i18n="f1"></p>
+  <p data-i18n="f2"></p>
+  <p data-i18n="f3"></p>
+  <p data-i18n="f4"></p>
+</footer>
+
+
+<script>
+/* 語言順序：zh-Hant, zh-Hans, en, ja, ko, th, vi, id, es, fr */
+const LANGS=[['zh-Hant','繁體中文','zh-TW'],['zh-Hans','简体中文','zh-CN'],['en','English','en'],['ja','日本語','ja'],['ko','한국어','ko'],['th','ไทย','th'],['vi','Tiếng Việt','vi'],['id','Bahasa Indonesia','id'],['es','Español','es'],['fr','Français','fr']];
+
+const UI={
+h1a:['花蓮今天','花莲今天','What to eat in ','今日の花蓮、','오늘 화롄에서 ','วันนี้ที่ฮวาเหลียน ','Hôm nay ở Hoa Liên ','Hari ini di Hualien, ','¿Qué comer hoy en ','Que manger à '],
+h1b:['吃什麼？','吃什么？','Hualien today?','何食べる？','뭐 먹지?','กินอะไรดี?','ăn gì?','makan apa?','Hualien?','Hualien aujourd’hui ?'],
+sub:['選預算、選餐別，符合的店會在地圖上亮起來。猶豫的話，按「幫我決定」。','选预算、选餐别，符合的店会在地图上亮起来。犹豫的话，按“帮我决定”。','Pick a budget and a meal, and matching places light up on the map. Can’t decide? Hit “Decide for me”.','予算と食事の時間帯を選ぶと、条件に合う店が地図に光ります。迷ったら「おまかせ」を押してください。','예산과 식사 시간을 고르면 맞는 가게가 지도에 표시돼요. 고민되면 “대신 골라줘”를 눌러 보세요.','เลือกงบและมื้ออาหาร ร้านที่ตรงเงื่อนไขจะสว่างขึ้นบนแผนที่ ตัดสินใจไม่ได้ก็กด “ช่วยเลือกให้หน่อย”','Chọn ngân sách và bữa ăn, các quán phù hợp sẽ sáng lên trên bản đồ. Phân vân thì bấm “Chọn giúp tôi”.','Pilih anggaran dan waktu makan, tempat yang cocok akan menyala di peta. Bingung? Tekan “Pilihkan untukku”.','Elige presupuesto y comida, y los locales que encajan se iluminan en el mapa. ¿Indeciso? Pulsa «Decide por mí».','Choisissez un budget et un repas : les adresses correspondantes s’allument sur la carte. Indécis ? Cliquez sur « Choisis pour moi ».'],
+budget:['預算','预算','Budget','予算','예산','งบ','Ngân sách','Anggaran','Presupuesto','Budget'],
+meal:['餐別','餐别','Meal','食事','식사','มื้ออาหาร','Bữa ăn','Waktu makan','Comida','Repas'],
+tLow:['低','低','Low','安め','저렴','ถูก','Rẻ','Murah','Bajo','Petit'],
+tMid:['中','中','Mid','普通','보통','กลาง','Vừa','Sedang','Medio','Moyen'],
+tHigh:['高','高','High','高め','고급','แพง','Cao','Mahal','Alto','Élevé'],
+mB:['早餐','早餐','Breakfast','朝食','아침','มื้อเช้า','Bữa sáng','Sarapan','Desayuno','Petit-déj'],
+mL:['午餐','午餐','Lunch','昼食','점심','มื้อกลางวัน','Bữa trưa','Makan siang','Almuerzo','Déjeuner'],
+mD:['晚餐','晚餐','Dinner','夕食','저녁','มื้อเย็น','Bữa tối','Makan malam','Cena','Dîner'],
+mS:['甜點','甜点','Dessert','デザート','디저트','ของหวาน','Tráng miệng','Pencuci mulut','Postre','Dessert'],
+ph:['搜尋店名、品項、街名（例：蛋餅、中山路）','搜索店名、品项、街名（例：蛋饼、中山路）','Search shop, dish or street (e.g. egg crepe, Zhongshan Rd)','店名・料理・通りで検索（例：蛋餅、中山路）','가게·메뉴·거리 검색 (예: 단빙, 중산로)','ค้นหาร้าน เมนู หรือถนน (เช่น แป้งไข่ ถนนจงซาน)','Tìm quán, món hoặc đường (vd: bánh trứng, đường Trung Sơn)','Cari toko, menu, atau jalan (mis. dadar telur, Zhongshan Rd)','Busca local, plato o calle (p. ej. crepe de huevo, Zhongshan Rd)','Rechercher un lieu, un plat ou une rue (ex. crêpe à l’œuf, Zhongshan Rd)'],
+clear:['清除','清除','Clear','クリア','초기화','ล้าง','Xóa','Hapus','Borrar','Effacer'],
+dice:['🎲 幫我決定','🎲 帮我决定','🎲 Decide for me','🎲 おまかせ','🎲 대신 골라줘','🎲 ช่วยเลือกให้หน่อย','🎲 Chọn giúp tôi','🎲 Pilihkan untukku','🎲 Decide por mí','🎲 Choisis pour moi'],
+count:['符合 #n# 間（共 #t# 間）','符合 #n# 家（共 #t# 家）','#n# of #t# places','#n#件（全#t#件）','#n#곳 (전체 #t#곳)','พบ #n# ร้าน (จากทั้งหมด #t#)','#n#/#t# quán','#n# dari #t# tempat','#n# de #t# lugares','#n# adresses sur #t#'],
+showall:['看全部','看全部','Show all','全体表示','전체 보기','ดูทั้งหมด','Xem tất cả','Lihat semua','Ver todo','Tout voir'],
+maplab:['示意地圖・位置為概略','示意地图・位置为概略','Schematic map · locations approximate','概略図・位置は目安','약식 지도 · 위치는 대략적','แผนที่โดยย่อ · ตำแหน่งโดยประมาณ','Bản đồ minh họa · vị trí tương đối','Peta ilustrasi · lokasi perkiraan','Mapa esquemático · ubicaciones aproximadas','Carte schématique · emplacements approximatifs'],
+viewmap:['看地圖','看地图','Map','地図で見る','지도 보기','ดูแผนที่','Xem bản đồ','Lihat peta','Ver mapa','Voir'],
+gmaps:['Google 地圖 ↗','Google 地图 ↗','Google Maps ↗','Googleマップ ↗','구글 지도 ↗','Google Maps ↗','Google Maps ↗','Google Maps ↗','Google Maps ↗','Google Maps ↗'],
+closed:['休：#d#','休：#d#','Closed: #d#','定休日：#d#','휴무: #d#','หยุด: #d#','Nghỉ: #d#','Tutup: #d#','Cierra: #d#','Fermé : #d#'],
+est:['價位概估','价位概估','price estimated','価格は目安','가격은 추정','ราคาโดยประมาณ','giá ước tính','harga perkiraan','precio estimado','prix estimé'],
+empty:['這個組合暫時沒有店。換個預算或餐別看看。','这个组合暂时没有店。换个预算或餐别看看。','No places match. Try another budget or meal.','該当する店がありません。予算や食事を変えてみてください。','조건에 맞는 가게가 없어요. 예산이나 식사를 바꿔 보세요.','ไม่พบร้านที่ตรงเงื่อนไข ลองเปลี่ยนงบหรือมื้ออาหาร','Không có quán phù hợp. Hãy thử ngân sách hoặc bữa ăn khác.','Tidak ada tempat yang cocok. Coba anggaran atau waktu makan lain.','Ningún local coincide. Prueba otro presupuesto o comida.','Aucune adresse ne correspond. Essayez un autre budget ou repas.'],
+lang:['語言','语言','Language','言語','언어','ภาษา','Ngôn ngữ','Bahasa','Idioma','Langue'],
+zin:['放大','放大','Zoom in','拡大','확대','ขยาย','Phóng to','Perbesar','Acercar','Zoom +'],
+zout:['縮小','缩小','Zoom out','縮小','축소','ย่อ','Thu nhỏ','Perkecil','Alejar','Zoom −'],
+f1:['價位分級：低＝約 NT$150 以下／人，中＝NT$150–400，高＝NT$400 以上。標「價位概估」的店，來源沒寫價格，是依店型估的。','价位分级：低＝约 NT$150 以下／人，中＝NT$150–400，高＝NT$400 以上。标“价位概估”的店，来源没写价格，是依店型估的。','Price tiers: Low ≈ under NT$150 per person, Mid ≈ NT$150–400, High ≈ NT$400+. Places marked “price estimated” had no price in the sources; the tier is a guess based on the type of shop.','価格帯：安め＝1人NT$150未満、普通＝NT$150〜400、高め＝NT$400以上。「価格は目安」の店は情報源に価格がなく、店の種類から推定しています。','가격대: 저렴=1인 NT$150 미만, 보통=NT$150–400, 고급=NT$400 이상. “가격은 추정” 표시는 자료에 가격이 없어 가게 유형으로 추정한 것입니다.','ระดับราคา: ถูก ≈ ต่ำกว่า NT$150 ต่อคน, กลาง ≈ NT$150–400, แพง ≈ NT$400 ขึ้นไป ร้านที่ระบุ “ราคาโดยประมาณ” ไม่มีราคาในแหล่งข้อมูล จึงประเมินจากประเภทร้าน','Mức giá: Rẻ ≈ dưới NT$150/người, Vừa ≈ NT$150–400, Cao ≈ trên NT$400. Quán ghi “giá ước tính” không có giá trong nguồn tham khảo nên được ước theo loại hình quán.','Tingkat harga: Murah ≈ di bawah NT$150 per orang, Sedang ≈ NT$150–400, Mahal ≈ NT$400+. Tempat berlabel “harga perkiraan” tidak punya harga di sumber, jadi diperkirakan dari jenis tempatnya.','Niveles de precio: Bajo ≈ menos de NT$150 por persona, Medio ≈ NT$150–400, Alto ≈ más de NT$400. Los locales con «precio estimado» no tenían precio en las fuentes; el nivel se calcula según el tipo de local.','Niveaux de prix : Petit ≈ moins de NT$150 par personne, Moyen ≈ NT$150–400, Élevé ≈ plus de NT$400. Les adresses marquées « prix estimé » n’avaient pas de prix dans les sources ; le niveau est estimé selon le type d’établissement.'],
+f2:['資料來源：食尚玩家（2026/06 花蓮市區美食 TOP25）、Yahoo 旅遊、Trip.com、美麗佳人。營業時間常變動，出發前請先看店家粉專或 Google 地圖。','资料来源：食尚玩家（2026/06 花莲市区美食 TOP25）、Yahoo 旅游、Trip.com、美丽佳人。营业时间常变动，出发前请先看店家粉专或 Google 地图。','Sources: Supertaste (TVBS, June 2026), Yahoo Travel, Trip.com, Marie Claire Taiwan. Opening hours change often — check the shop’s Facebook page or Google Maps before you go.','情報源：食尚玩家（2026年6月 花蓮市区グルメTOP25）、Yahoo旅遊、Trip.com、美麗佳人。営業時間は変わりやすいので、行く前に店のFacebookかGoogleマップで確認してください。','출처: 식상완자(TVBS, 2026/06 화롄시 맛집 TOP25), Yahoo 여행, Trip.com, 마리끌레르 타이완. 영업시간은 자주 바뀌니 가기 전에 가게 페이스북이나 구글 지도를 확인하세요.','แหล่งข้อมูล: Supertaste (TVBS, มิ.ย. 2026), Yahoo Travel, Trip.com, Marie Claire Taiwan เวลาเปิด-ปิดเปลี่ยนบ่อย ควรเช็กเพจเฟซบุ๊กของร้านหรือ Google Maps ก่อนไป','Nguồn: Supertaste (TVBS, 06/2026), Yahoo Travel, Trip.com, Marie Claire Taiwan. Giờ mở cửa hay thay đổi — hãy kiểm tra Facebook của quán hoặc Google Maps trước khi đi.','Sumber: Supertaste (TVBS, Juni 2026), Yahoo Travel, Trip.com, Marie Claire Taiwan. Jam buka sering berubah — cek Facebook toko atau Google Maps sebelum berangkat.','Fuentes: Supertaste (TVBS, junio de 2026), Yahoo Travel, Trip.com, Marie Claire Taiwan. Los horarios cambian a menudo: consulta el Facebook del local o Google Maps antes de ir.','Sources : Supertaste (TVBS, juin 2026), Yahoo Travel, Trip.com, Marie Claire Taiwan. Les horaires changent souvent : consultez la page Facebook de l’adresse ou Google Maps avant d’y aller.'],
+f3:['地圖：示意地圖，標記是依街道概略放的，不是精準座標；要導航請按卡片上的「Google 地圖」。','地图：示意地图，标记是依街道概略放的，不是精准座标；要导航请按卡片上的“Google 地图”。','Map: a schematic map — pins are placed roughly by street, not exact coordinates. For navigation, use the “Google Maps” link on each card.','地図：概略図です。ピンは通り名からおおよその位置に置いており、正確な座標ではありません。ナビは各カードの「Googleマップ」を使ってください。','지도: 약식 지도로, 핀은 거리 기준으로 대략 배치한 것이며 정확한 좌표가 아닙니다. 길 안내는 각 카드의 “구글 지도”를 이용하세요.','แผนที่: เป็นแผนที่โดยย่อ หมุดวางตามถนนโดยประมาณ ไม่ใช่พิกัดที่แม่นยำ หากต้องการนำทางให้กดลิงก์ “Google Maps” บนการ์ด','Bản đồ: bản đồ minh họa, ghim đặt gần đúng theo đường phố, không phải tọa độ chính xác. Để dẫn đường, dùng liên kết “Google Maps” trên mỗi thẻ.','Peta: peta ilustrasi, pin ditempatkan kira-kira berdasarkan jalan, bukan koordinat tepat. Untuk navigasi, gunakan tautan “Google Maps” di setiap kartu.','Mapa: es un mapa esquemático; los marcadores se colocan aproximadamente según la calle, no son coordenadas exactas. Para navegar, usa el enlace «Google Maps» de cada tarjeta.','Carte : schématique, les repères sont placés approximativement selon la rue, pas aux coordonnées exactes. Pour naviguer, utilisez le lien « Google Maps » de chaque fiche.'],
+f4:['店名維持中文（附拼音），方便拿給在地人或司機看；菜名為人工翻譯，並一律附上中文原名。','店名保持中文（附拼音），方便拿给当地人或司机看；菜名为人工翻译，并一律附上中文原名。','Shop names stay in Chinese (with pinyin) so you can show them to locals or drivers. Dish names are translated by hand, and the original Chinese name is always shown in brackets.','店名は中国語のまま（ピンイン付き）なので、地元の人やドライバーに見せられます。料理名は手作業で翻訳し、中国語の原名を必ず括弧で添えています。','가게 이름은 중국어 그대로(병음 병기)라서 현지인이나 기사님께 보여 주기 좋아요. 메뉴 이름은 직접 번역했고, 중국어 원명을 항상 괄호로 함께 표시합니다.','ชื่อร้านคงเป็นภาษาจีน (พร้อมพินอิน) เพื่อให้แสดงให้คนท้องถิ่นหรือคนขับดูได้ ชื่อเมนูแปลด้วยมือ และแสดงชื่อจีนเดิมในวงเล็บเสมอ','Tên quán giữ nguyên tiếng Trung (kèm pinyin) để bạn đưa cho người địa phương hoặc tài xế xem. Tên món được dịch thủ công và luôn kèm tên gốc tiếng Trung trong ngoặc.','Nama toko tetap dalam bahasa Mandarin (dengan pinyin) agar bisa ditunjukkan ke warga atau sopir. Nama hidangan diterjemahkan manual, dan nama Mandarin aslinya selalu ditampilkan dalam tanda kurung.','Los nombres de los locales se mantienen en chino (con pinyin) para que puedas enseñárselos a la gente o a los taxistas. Los platos están traducidos a mano y siempre se muestra el nombre chino original entre paréntesis.','Les noms des adresses restent en chinois (avec pinyin) pour pouvoir les montrer aux habitants ou aux chauffeurs. Les plats sont traduits à la main et le nom chinois d’origine figure toujours entre parenthèses.']
+};
+
+/* 營業時間的補充說明 */
+const X={
+sun24:['每月第二、四個週日公休','每月第二、四个周日休息','Also closed the 2nd & 4th Sunday of each month','毎月第2・第4日曜も休み','매월 둘째·넷째 일요일도 휴무','ปิดทุกวันอาทิตย์ที่ 2 และ 4 ของเดือนด้วย','Nghỉ thêm Chủ nhật thứ 2 và thứ 4 hằng tháng','Juga tutup Minggu ke-2 & ke-4 setiap bulan','También cierra el 2.º y 4.º domingo de cada mes','Fermé aussi les 2e et 4e dimanches du mois'],
+uncertain34:['部分資料標示週三、四都休','部分资料标示周三、四都休','Some sources say closed Wed & Thu — check before going','有資料では水・木とも休み。事前に確認を','일부 자료에는 수·목 모두 휴무로 나옴 — 방문 전 확인','บางแหล่งข้อมูลระบุว่าหยุดทั้งวันพุธและพฤหัส ควรเช็กก่อนไป','Một số nguồn ghi nghỉ cả thứ 4 và thứ 5 — nên kiểm tra trước','Sebagian sumber menyebut tutup Rabu & Kamis — cek dulu','Algunas fuentes dicen que cierra miércoles y jueves: confirma antes','Selon certaines sources, fermé mer. et jeu. : vérifiez avant'],
+hol:['假日公休','假日休息','Closed on weekends & holidays','土日祝は休み','주말·공휴일 휴무','หยุดวันเสาร์-อาทิตย์และวันหยุดนักขัตฤกษ์','Nghỉ cuối tuần & ngày lễ','Tutup akhir pekan & hari libur','Cierra fines de semana y festivos','Fermé week-ends et jours fériés'],
+h24:['部分資料標示 24 小時營業','部分资料标示 24 小时营业','Some sources list it as open 24 hours — check before going','24時間営業とする資料もあり。事前に確認を','24시간 영업이라는 자료도 있음 — 방문 전 확인','บางแหล่งระบุว่าเปิด 24 ชั่วโมง ควรเช็กก่อนไป','Một số nguồn ghi mở cửa 24 giờ — nên kiểm tra','Sebagian sumber menyebut buka 24 jam — cek dulu','Algunas fuentes indican 24 horas: confirma antes','Certaines sources indiquent 24 h/24 : vérifiez avant'],
+sat9:['週六、日 09:00 開始營業','周六、日 09:00 开始营业','Opens at 09:00 on Sat–Sun','土日は9:00開店','토·일은 09:00 오픈','เสาร์-อาทิตย์เปิด 09:00','Thứ 7, CN mở lúc 09:00','Sabtu–Minggu buka pukul 09.00','Sáb–dom abre a las 09:00','Sam.–dim. ouvre à 9 h'],
+fri01:['週五、六營業到 01:00','周五、六营业到 01:00','Fri–Sat open until 01:00','金・土は1:00まで','금·토는 01:00까지','ศุกร์-เสาร์เปิดถึง 01:00','Thứ 6, 7 mở đến 01:00','Jumat–Sabtu buka sampai 01.00','Vie–sáb abre hasta la 01:00','Ven.–sam. jusqu’à 1 h'],
+stalls:['各攤營業時間略有不同','各摊营业时间略有不同','Hours vary by stall','店舗により営業時間が異なります','가게마다 영업시간이 다름','เวลาเปิดแตกต่างกันตามแต่ละร้าน','Giờ mở cửa khác nhau tùy quầy','Jam buka berbeda tiap lapak','El horario varía según el puesto','Horaires variables selon les stands'],
+resHoliday:['假日與連假採預約制','假日与连假采预约制','Reservation required on weekends & holidays','土日祝は予約制','주말·연휴는 예약제','วันหยุดต้องจองล่วงหน้า','Cuối tuần & ngày lễ cần đặt chỗ','Akhir pekan & hari libur wajib reservasi','Fines de semana y festivos solo con reserva','Week-ends et jours fériés sur réservation']
+};
+
+/* 店家備註 */
+const N={
+nosign30:['營業 30 年以上、沒有招牌，麵糊濃稠 Q 彈','营业 30 年以上、没有招牌，面糊浓稠 Q 弹','30+ years in business, no signboard; thick, chewy batter','創業30年以上、看板なし。生地は濃厚でもちもち','30년 넘은 간판 없는 가게. 반죽이 진하고 쫄깃','เปิดมากว่า 30 ปี ไม่มีป้ายร้าน แป้งข้นเหนียวนุ่ม','Hơn 30 năm, không có biển hiệu; bột đặc, dai','Lebih dari 30 tahun, tanpa papan nama; adonan kental dan kenyal','Más de 30 años, sin letrero; masa espesa y elástica','Plus de 30 ans d’existence, sans enseigne ; pâte épaisse et moelleuse'],
+tea3:['花蓮三大紅茶之一','花莲三大红茶之一','One of Hualien’s “big three” black-tea breakfast shops','花蓮三大紅茶の一軒','화롄 3대 홍차집 중 하나','หนึ่งในสามร้านชาดำชื่อดังของฮวาเหลียน','Một trong “ba quán hồng trà” nổi tiếng Hoa Liên','Salah satu dari “tiga besar teh hitam” Hualien','Una de las «tres grandes» tiendas de té negro de Hualien','L’un des « trois grands » salons de thé noir de Hualien'],
+yangmama:['大同市場裡 30 多年的老店','大同市场里 30 多年的老店','30+ year old stall inside Datong Market','大同市場内の創業30年以上の老舗','다퉁시장 안 30년 넘은 노포','ร้านเก่าแก่กว่า 30 ปีในตลาดต้าถง','Quán lâu đời hơn 30 năm trong chợ Đại Đồng','Warung lama 30+ tahun di Pasar Datong','Puesto con más de 30 años en el Mercado Datong','Échoppe de plus de 30 ans au marché Datong'],
+zhoujia:['現包現做，皮厚 Q 彈、肉汁多','现包现做，皮厚 Q 弹、肉汁多','Made to order; thick springy skin, juicy filling','注文後に包む。皮は厚くもちもち、肉汁たっぷり','주문 즉시 빚음. 두툼하고 쫄깃한 피, 육즙 가득','ห่อสดใหม่ แป้งหนานุ่มเหนียว น้ำซุปฉ่ำ','Gói tại chỗ; vỏ dày dai, nhiều nước','Dibuat saat dipesan; kulit tebal kenyal, kuah juicy','Hechos al momento; masa gruesa y elástica, jugosos','Préparés à la commande ; pâte épaisse et élastique, bien juteux'],
+yexiang:['只賣一味扁食湯，每碗 10 顆，70 多年老店','只卖一味扁食汤，每碗 10 颗，70 多年老店','Sells just one thing: wonton soup, 10 per bowl; 70+ years old','扁食スープ一品のみ。1杯10個、創業70年以上','편식탕 한 가지만 판매, 한 그릇 10개. 70년 넘은 노포','ขายอย่างเดียวคือซุปเกี๊ยว ชามละ 10 ลูก เปิดมากว่า 70 ปี','Chỉ bán một món: hoành thánh, 10 viên/tô; hơn 70 năm','Hanya jual satu menu: sup pangsit, 10 butir/mangkuk; 70+ tahun','Solo sirve sopa de wontons, 10 por tazón; más de 70 años','Un seul plat : soupe de wontons, 10 par bol ; plus de 70 ans'],
+noodleshop:['在地麵店','在地面店','Local noodle shop','地元の麺屋','현지 국숫집','ร้านก๋วยเตี๋ยวท้องถิ่น','Quán mì bình dân địa phương','Warung mi lokal','Fideería local','Petit restaurant de nouilles local'],
+latenight:['宵夜也適合','宵夜也适合','Good for a late-night bite too','夜食にもおすすめ','야식으로도 좋아요','เหมาะกับมื้อดึกด้วย','Hợp ăn khuya','Cocok untuk makan malam larut','También bueno para cenar tarde','Parfait aussi pour une collation tardive'],
+oldhouse:['老宅裡的麵店','老宅里的面店','Noodle shop in an old house','古民家の麺屋','오래된 가옥 속 국숫집','ร้านก๋วยเตี๋ยวในบ้านเก่า','Quán mì trong căn nhà cổ','Warung mi di rumah tua','Fideería en una casa antigua','Restaurant de nouilles dans une maison ancienne'],
+nm:['各省一條街與原住民美食區，邊逛邊吃','各省一条街与原住民美食区，边逛边吃','Provincial Street food stalls plus an Indigenous food zone — graze as you walk','各省一条街と原住民グルメエリア。食べ歩きが楽しい','각성일조가와 원주민 먹거리 구역, 걸으면서 먹기 좋아요','ย่านอาหารรวมสารพัดมณฑลและโซนอาหารชนพื้นเมือง เดินกินได้เพลิน','Phố ẩm thực các tỉnh và khu ẩm thực người bản địa — vừa đi vừa ăn','Jalur kuliner “Provincial Street” dan zona kuliner suku asli — enak sambil jalan','Calle gastronómica «Provincial Street» y zona de comida indígena: para picar paseando','Rue des cuisines provinciales et zone de cuisine autochtone : idéal pour grignoter en flânant'],
+nazi:['無菜單：6 菜 1 湯、整條鹽烤吳郭魚，馬告滷肉飯吃到飽（馬告＝原住民山胡椒）','无菜单：6 菜 1 汤、整条盐烤吴郭鱼，马告卤肉饭吃到饱（马告＝原住民山胡椒）','No-menu set: 6 dishes + soup, a whole salt-grilled tilapia, and all-you-can-eat maqaw braised pork rice (maqaw = Indigenous mountain pepper)','おまかせ：6品＋スープ、ティラピアの丸ごと塩焼き、馬告（山胡椒）の魯肉飯は食べ放題','메뉴 없이 6가지 요리+국, 통 틸라피아 소금구이, 마카우(산후추) 루러우판 무한리필','เซ็ตไม่มีเมนู: 6 อย่าง + ซุป ปลานิลย่างเกลือทั้งตัว และข้าวหมูตุ๋นมาคาว (พริกไทยภูเขาของชนพื้นเมือง) กินได้ไม่อั้น','Thực đơn chọn sẵn: 6 món + canh, cá rô phi nướng muối nguyên con, cơm thịt kho maqaw (tiêu rừng của người bản địa) ăn thoải mái','Menu set: 6 hidangan + sup, ikan nila bakar garam utuh, nasi daging babi maqaw (lada gunung suku asli) sepuasnya','Menú cerrado: 6 platos + sopa, tilapia entera a la sal y arroz con cerdo estofado al maqaw (pimienta de montaña indígena) a discreción','Menu imposé : 6 plats + soupe, tilapia entier grillé au sel, riz au porc braisé au maqaw (poivre de montagne autochtone) à volonté'],
+geng:['花蓮在地人推的生魚片壽司','花莲在地人推的生鱼片寿司','A local favourite for sashimi & sushi','地元で人気の刺身・寿司','현지인이 추천하는 회·초밥','ซาชิมิและซูชิที่คนฮวาเหลียนแนะนำ','Sashimi & sushi được người địa phương yêu thích','Favorit warga lokal untuk sashimi & sushi','Favorito de los locales para sashimi y sushi','Adresse prisée des locaux pour sashimi et sushi'],
+souffle_note:['現點現做，常常下午就賣完','现点现做，常常下午就卖完','Made to order; often sold out by mid-afternoon','注文後に調理。午後には売り切れることも','주문 후 조리, 오후에 품절되는 경우가 많음','ทำสดตามสั่ง มักหมดตั้งแต่ช่วงบ่าย','Làm theo đơn; thường hết từ đầu giờ chiều','Dibuat saat dipesan; sering habis sebelum sore','Se hace al momento; suele agotarse a media tarde','Préparé à la commande ; souvent épuisé en milieu d’après-midi'],
+fushi:['不限時、有插座，適合帶筆電','不限时、有插座，适合带笔电','No time limit and power outlets — laptop-friendly','時間制限なし、コンセントあり。PC作業向き','시간 제한 없음, 콘센트 있음 — 노트북 작업하기 좋아요','ไม่จำกัดเวลา มีปลั๊กไฟ เหมาะกับการนั่งทำงาน','Không giới hạn thời gian, có ổ cắm — hợp mang laptop','Tanpa batas waktu, ada stopkontak — cocok bawa laptop','Sin límite de tiempo y con enchufes: ideal para el portátil','Sans limite de temps, avec prises : idéal pour le laptop'],
+checkpage:['出發前先看粉專','出发前先看粉专','Check their Facebook page before going','出発前にFacebookページを確認','방문 전 페이스북 페이지 확인','เช็กเพจเฟซบุ๊กก่อนไป','Kiểm tra fanpage trước khi đến','Cek halaman Facebook sebelum berkunjung','Consulta su página de Facebook antes de ir','Consultez leur page Facebook avant de venir'],
+japhouse:['日治時期老宅改建，只賣咖啡與甜點','日治时期老宅改建，只卖咖啡与甜点','Converted Japanese-era house; coffee and desserts only','日本統治時代の古民家を改装。コーヒーとスイーツのみ','일제강점기 가옥을 개조한 곳. 커피와 디저트만 판매','บ้านยุคญี่ปุ่นปกครองที่ปรับเป็นร้าน ขายเฉพาะกาแฟและของหวาน','Nhà cổ thời Nhật được cải tạo; chỉ bán cà phê và món ngọt','Rumah era Jepang yang direnovasi; hanya kopi dan kue','Casa de la época japonesa reconvertida; solo café y postres','Maison de l’époque japonaise rénovée ; uniquement café et desserts']
+};
+
+/* 價格說明 */
+const PS={
+pp:['約 NT$#n#／人','约 NT$#n#／人','About NT$#n# per person','1人あたり約 NT$#n#','1인 약 NT$#n#','ประมาณ NT$#n# ต่อคน','Khoảng NT$#n#/người','Sekitar NT$#n# per orang','Unos NT$#n# por persona','Environ NT$#n# par personne'],
+coffeeFrom:['咖啡 NT$#n# 起','咖啡 NT$#n# 起','Coffee from NT$#n#','コーヒー NT$#n#〜','커피 NT$#n#부터','กาแฟเริ่มต้น NT$#n#','Cà phê từ NT$#n#','Kopi mulai NT$#n#','Café desde NT$#n#','Café à partir de NT$#n#'],
+minOrder:['低消 NT$#n# 起','低消 NT$#n# 起','Minimum order NT$#n#','最低注文 NT$#n#〜','최소 주문 NT$#n#','สั่งขั้นต่ำ NT$#n#','Tối thiểu NT$#n#','Pesanan minimum NT$#n#','Consumo mínimo NT$#n#','Consommation minimale NT$#n#'],
+tian:['多數不到 NT$100，主食或生魚片不超過 NT$140','多数不到 NT$100，主食或生鱼片不超过 NT$140','Most items under NT$100; mains or sashimi under NT$140','ほとんどNT$100未満、主食や刺身もNT$140以内','대부분 NT$100 미만, 식사·회도 NT$140 이하','ส่วนใหญ่ไม่ถึง NT$100 จานหลัก/ซาชิมิไม่เกิน NT$140','Đa số dưới NT$100; món chính/sashimi dưới NT$140','Kebanyakan di bawah NT$100; menu utama/sashimi di bawah NT$140','La mayoría por debajo de NT$100; principales o sashimi por debajo de NT$140','La plupart sous NT$100 ; plats ou sashimis sous NT$140'],
+nazip:['3 人以上每人 NT$350、2 人每人 NT$400','3 人以上每人 NT$350、2 人每人 NT$400','3+ people: NT$350 each; 2 people: NT$400 each','3名以上：1人NT$350／2名：1人NT$400','3인 이상 1인 NT$350 / 2인 1인 NT$400','3 คนขึ้นไป คนละ NT$350 / 2 คน คนละ NT$400','Từ 3 người: NT$350/người; 2 người: NT$400/người','3+ orang: NT$350/orang; 2 orang: NT$400/orang','3 o más: NT$350 por persona; 2 personas: NT$400 cada uno','À partir de 3 : NT$350 / pers. ; 2 pers. : NT$400 chacune']
+};
+const UNITS={
+pc:['/顆','/颗',' each','/個','/개','/ชิ้น','/cái','/buah',' c/u','/pièce'],
+ten:['/10顆','/10颗',' per 10','/10個','/10개','/10 ชิ้น','/10 cái','/10 buah',' por 10',' les 10'],
+bowl:['/碗','/碗',' per bowl','/杯','/그릇','/ชาม','/tô','/mangkuk',' por tazón',' le bol']
+};
+
+/* 菜名詞彙表：固定譯法（非機器翻譯） */
+const D={
+danbing:['蛋餅','蛋饼','Taiwanese egg crepe roll','台湾風卵焼きクレープ','대만식 계란 전병','แป้งห่อไข่แบบไต้หวัน','bánh trứng cuộn kiểu Đài Loan','dadar telur gulung ala Taiwan','crepe de huevo taiwanés','crêpe à l’œuf taïwanaise'],
+fenjiang:['粉漿蛋餅','粉浆蛋饼','batter egg crepe (thick & chewy)','粉漿卵焼き（もちもち）','반죽 계란 전병(쫄깃)','แป้งไข่เนื้อหนานุ่มเหนียว','bánh trứng bột nhão (dai)','dadar telur adonan kental (kenyal)','crepe de huevo de masa espesa (elástico)','crêpe à l’œuf à pâte épaisse (moelleuse)'],
+jiaosu:['焦酥蛋餅','焦酥蛋饼','crispy egg crepe','カリカリ卵焼き','바삭한 계란 전병','แป้งไข่กรอบ','bánh trứng giòn','dadar telur renyah','crepe de huevo crujiente','crêpe à l’œuf croustillante'],
+gaoli:['高麗菜蛋餅','高丽菜蛋饼','cabbage egg crepe','キャベツ入り卵焼き','양배추 계란 전병','แป้งไข่ใส่กะหล่ำปลี','bánh trứng bắp cải','dadar telur kol','crepe de huevo con repollo','crêpe à l’œuf au chou'],
+houpi:['手工厚皮蛋餅','手工厚皮蛋饼','handmade thick-skin egg crepe','手作り厚皮の卵焼き','수제 두툼한 계란 전병','แป้งไข่หนาทำมือ','bánh trứng vỏ dày làm tay','dadar telur kulit tebal buatan tangan','crepe de huevo grueso hecho a mano','crêpe à l’œuf épaisse faite main'],
+garlic:['蒜醬','蒜酱','garlic sauce','ニンニクだれ','마늘 소스','น้ำจิ้มกระเทียม','sốt tỏi','saus bawang putih','salsa de ajo','sauce à l’ail'],
+jianbao:['煎包','煎包','pan-fried buns','焼き包子','군만두빵(전포)','ซาลาเปาทอด','bánh bao chiên','bakpao goreng','bollos fritos a la plancha','brioches poêlées'],
+shaomai:['燒賣','烧卖','shumai dumplings','シュウマイ','소마이(딤섬)','ขนมจีบ','xíu mại','siomay','shumai','shumai'],
+peanutsoup:['花生湯','花生汤','sweet peanut soup','甘いピーナッツスープ','달콤한 땅콩탕','ซุปถั่วลิสงหวาน','chè đậu phộng','sup kacang manis','sopa dulce de cacahuete','soupe sucrée de cacahuètes'],
+rousong:['肉鬆草莓法國吐司','肉松草莓法式吐司','French toast with pork floss & strawberry jam','肉でんぶ＆いちごジャムのフレンチトースト','돼지고기 육송·딸기잼 프렌치토스트','เฟรนช์โทสต์หมูหยองกับแยมสตรอว์เบอร์รี','bánh mì nướng kiểu Pháp ruốc heo & mứt dâu','roti panggang Prancis dengan abon babi & selai stroberi','tostada francesa con hebras de cerdo y mermelada de fresa','pain perdu au porc effiloché et confiture de fraise'],
+redtea:['紅茶','红茶','Taiwanese-style black tea','台湾式紅茶','대만식 홍차','ชาดำแบบไต้หวัน','hồng trà kiểu Đài Loan','teh hitam ala Taiwan','té negro estilo taiwanés','thé noir à la taïwanaise'],
+xlb:['小籠包','小笼包','soup dumplings (bun-like skin)','小籠包','샤오룽바오','เสี่ยวหลงเปา','tiểu long bao','xiaolongbao','xiaolongbao','xiaolongbao'],
+zhengjiao:['蒸餃','蒸饺','steamed dumplings','蒸し餃子','찐만두','เกี๊ยวนึ่ง','sủi cảo hấp','pangsit kukus','dumplings al vapor','raviolis vapeur'],
+shuijian:['韭菜、高麗菜水煎包','韭菜、高丽菜水煎包','pan-fried buns (chive / cabbage)','焼き包子（ニラ・キャベツ）','부추·양배추 군만두빵','ซาลาเปาทอดไส้กุยช่าย/กะหล่ำปลี','bánh bao chiên (hẹ / bắp cải)','bakpao goreng (kucai / kol)','bollos fritos (puerro chino / repollo)','brioches poêlées (ciboulette / chou)'],
+guotie:['鍋貼','锅贴','potstickers','焼き餃子','군만두','เกี๊ยวซ่า','há cảo chiên','pangsit goreng (potsticker)','dumplings fritos (potstickers)','raviolis grillés'],
+mifengeng:['米粉羹','米粉羹','rice-vermicelli thick soup','米粉のとろみスープ','쌀국수 걸쭉한 국','ซุปเส้นหมี่ข้น','súp bún gạo sệt','sup bihun kental','sopa espesa de fideos de arroz','soupe épaisse de vermicelles de riz'],
+sucongzhou:['素食粥','素食粥','vegetarian congee with braised egg','精進粥＋煮卵','채식 죽(졸인 달걀 포함)','โจ๊กเจพร้อมไข่ต้มซีอิ๊ว','cháo chay kèm trứng kho','bubur vegetarian dengan telur rebus kecap','congee vegetariano con huevo estofado','congee végétarien avec œuf mijoté'],
+chaomifen:['炒米粉','炒米粉','stir-fried rice vermicelli','焼きビーフン','볶음 쌀국수','หมี่ผัด (เส้นหมี่ข้าว)','bún gạo xào','bihun goreng','fideos de arroz salteados','vermicelles de riz sautés'],
+chaomian:['炒麵','炒面','stir-fried noodles','焼きそば','볶음면','บะหมี่ผัด','mì xào','mi goreng','fideos salteados','nouilles sautées'],
+zhuxue:['豬血湯','猪血汤','pork-blood soup (blood curd in savory broth)','豚の血のスープ（血豆腐）','돼지피(선지) 국','ซุปเลือดหมู','canh tiết heo','sup darah babi','sopa de sangre de cerdo','soupe au sang de porc'],
+lacaipu:['辣菜脯','辣菜脯','spicy pickled radish','辛い切り干し大根漬け','매운 무절임','หัวไชโป๊วผัดเผ็ด','củ cải muối cay','lobak asin pedas','rábano encurtido picante','radis mariné épicé'],
+biandou:['扁食','扁食','Hualien-style wontons','花蓮風ワンタン','화롄식 완탕','เกี๊ยวน้ำสไตล์ฮวาเหลียน','hoành thánh kiểu Hoa Liên','pangsit rebus gaya Hualien','wontons estilo Hualien','wontons façon Hualien'],
+kaorou:['烤肉蛋吐司','烤肉蛋吐司','grilled-pork & egg toast','焼き豚と卵のトースト','구운 고기·계란 토스트','โทสต์หมูย่างไข่','bánh mì nướng thịt nướng & trứng','roti panggang daging panggang & telur','tostada de cerdo a la parrilla y huevo','toast au porc grillé et à l’œuf'],
+mochi:['花生、芝麻、紅豆麻糬','花生、芝麻、红豆麻薯','mochi (peanut, sesame, red bean)','餅（ピーナッツ・ごま・小豆）','모찌(땅콩·참깨·팥)','โมจิ (ถั่วลิสง งา ถั่วแดง)','bánh mochi (đậu phộng, mè, đậu đỏ)','mochi (kacang, wijen, kacang merah)','mochi (cacahuete, sésamo, judía roja)','mochi (cacahuète, sésame, haricot rouge)'],
+paigu:['排骨飯','排骨饭','pork-chop rice','ポークチョップ飯','돼지갈비 덮밥','ข้าวหมูทอด','cơm sườn','nasi iga babi goreng','arroz con chuleta de cerdo','riz au porc pané'],
+lurou:['滷肉飯','卤肉饭','braised pork rice','魯肉飯','루러우판(대만식 돼지고기 덮밥)','ข้าวหมูสับตุ๋น','cơm thịt heo kho','nasi daging babi kecap','arroz con cerdo estofado','riz au porc braisé'],
+sushitw:['平價台味壽司、生魚片','平价台味寿司、生鱼片','budget Taiwanese-style sushi & sashimi','リーズナブルな台湾風寿司・刺身','저렴한 대만식 초밥·회','ซูชิและซาชิมิสไตล์ไต้หวันราคาประหยัด','sushi & sashimi giá rẻ kiểu Đài Loan','sushi & sashimi murah ala Taiwan','sushi y sashimi taiwanés económico','sushis et sashimis taïwanais abordables'],
+heilun:['黑輪、紅輪','黑轮、红轮','oden-style fish cakes (black & red)','おでん風練り物（黒輪・紅輪）','오뎅식 어묵(흑륜·홍륜)','โอเด้งปลาสไตล์ไต้หวัน (เฮยหลุน/หงหลุน)','chả cá kiểu oden Đài Loan (đen & đỏ)','oden ikan ala Taiwan (hitam & merah)','pasteles de pescado tipo oden (negro y rojo)','surimi façon oden (noir et rouge)'],
+nanhua:['南華煎麵','南华煎面','Nanhua pan-fried noodles','南華焼きそば','난화 볶음면','บะหมี่ทอดนานหัว','mì chiên Nam Hoa','mi goreng Nanhua','fideos fritos Nanhua','nouilles poêlées Nanhua'],
+zhujiao:['豬腳凍','猪脚冻','jellied pork trotters','豚足ゼリー寄せ','족발 젤리','เจลลี่ขาหมู','giò heo đông','gelatin kaki babi','gelatina de manitas de cerdo','pieds de porc en gelée'],
+mifentang:['米粉湯','米粉汤','rice-vermicelli soup','ビーフンスープ','쌀국수 탕','ก๋วยเตี๋ยวเส้นหมี่น้ำใส','bún gạo nước trong','sup bihun','sopa de fideos de arroz','soupe de vermicelles de riz'],
+jisi:['雞絲肉燥飯','鸡丝肉燥饭','shredded-chicken & minced-pork rice','鶏そぼろ＆肉そぼろ飯','닭고기·돼지고기 소스 덮밥','ข้าวไก่ฉีกหมูสับ','cơm gà xé & thịt băm','nasi ayam suwir & daging cincang','arroz con pollo desmenuzado y cerdo picado','riz au poulet effiloché et porc haché'],
+conyou:['炸彈蔥油餅','炸弹葱油饼','“bomb” scallion pancake','爆弾ネギ油餅','폭탄 파전병(총유빙)','แป้งต้นหอมทอดแบบ “ระเบิด”','bánh hành “bom”','panekuk daun bawang “bom”','panqueque de cebolleta «bomba»','galette aux oignons verts « bombe »'],
+xiangchang:['香腸','香肠','Taiwanese grilled sausage','台湾ソーセージ','대만식 소시지','ไส้กรอกไต้หวัน','xúc xích Đài Loan nướng','sosis panggang Taiwan','salchicha taiwanesa a la parrilla','saucisse taïwanaise grillée'],
+choudoufu:['臭豆腐','臭豆腐','stinky tofu (fermented, fried)','臭豆腐（発酵豆腐の揚げ物）','취두부','เต้าหู้เหม็น','đậu phụ thối','tahu bau','tofu apestoso','tofu fermenté (puant)'],
+jiucai:['韭菜臭豆腐','韭菜臭豆腐','stinky tofu with fresh chives','ニラ載せ臭豆腐','부추 취두부','เต้าหู้เหม็นใส่กุยช่ายสด','đậu phụ thối ăn với hẹ tươi','tahu bau dengan kucai segar','tofu apestoso con puerro chino fresco','tofu fermenté à la ciboulette fraîche'],
+corn:['林記燒番麥','林记烧番麦','grilled corn on the cob (Lin Ji)','焼きとうもろこし（林記）','구운 옥수수(린지)','ข้าวโพดย่าง (หลินจี้)','bắp nướng (Lâm Ký)','jagung bakar (Lin Ji)','mazorca asada (Lin Ji)','maïs grillé (Lin Ji)'],
+qiang:['強蛋餅','强蛋饼','egg crepes with cheese, potato, bacon, etc.','チーズ・ポテト・ベーコンなどの卵焼き','치즈·감자·베이컨 등 계란 전병','แป้งไข่ไส้ชีส มันฝรั่ง เบคอน ฯลฯ','bánh trứng nhân phô mai, khoai, thịt xông khói…','dadar telur isi keju, kentang, bacon, dll.','crepes de huevo con queso, patata, beicon, etc.','crêpes à l’œuf (fromage, pomme de terre, bacon…)'],
+ramen:['拉麵','拉面','ramen','ラーメン','라멘','ราเมน','ramen','ramen','ramen','ramen'],
+fried:['炸串','炸串','deep-fried skewers','串揚げ','꼬치튀김','เมนูเสียบไม้ทอด','xiên chiên giòn','tusuk goreng','brochetas fritas','brochettes frites'],
+donburi:['日式丼飯','日式丼饭','Japanese rice bowls','丼もの','일본식 덮밥','ข้าวหน้าแบบญี่ปุ่น','cơm tô kiểu Nhật','donburi (mangkuk nasi Jepang)','donburi (cuencos de arroz japoneses)','donburi (bols de riz japonais)'],
+curry:['咖哩飯','咖喱饭','curry rice','カレーライス','카레라이스','ข้าวแกงกะหรี่','cơm cà ri','nasi kari','arroz al curry','riz au curry'],
+sushi:['壽司','寿司','sushi','寿司','초밥','ซูชิ','sushi','sushi','sushi','sushi'],
+tongzi:['桶仔雞','桶仔鸡','drum-roasted chicken','樽焼きチキン','통구이 닭','ไก่อบในถัง','gà nướng trong thùng','ayam panggang drum','pollo asado en barril','poulet rôti au tonneau'],
+saltfish:['鹽烤魚','盐烤鱼','salt-grilled fish','塩焼き魚','소금구이 생선','ปลาย่างเกลือ','cá nướng muối','ikan bakar garam','pescado a la sal a la parrilla','poisson grillé au sel'],
+goose:['鵝肉','鹅肉','goose meat','ガチョウ肉','거위 고기','เนื้อห่าน','thịt ngỗng','daging angsa','carne de ganso','oie'],
+stirfry:['熱炒','热炒','Taiwanese stir-fries','台湾風炒め物','대만식 볶음요리','ผัดร้อนสไตล์ไต้หวัน','món xào kiểu Đài Loan','tumisan ala Taiwan','salteados taiwaneses','sautés taïwanais'],
+kbbq:['韓式烤肉','韩式烤肉','Korean BBQ','韓国焼肉','한국식 고기구이','หมูย่างเกาหลี','thịt nướng Hàn Quốc','BBQ Korea','barbacoa coreana','barbecue coréen'],
+bibimbap:['石鍋拌飯','石锅拌饭','stone-pot bibimbap','石焼きビビンバ','돌솥비빔밥','ข้าวยำหม้อหินเกาหลี','cơm trộn nồi đá','bibimbap panci batu','bibimbap en olla de piedra','bibimbap en marmite de pierre'],
+tteok:['辣炒年糕','辣炒年糕','spicy tteokbokki','辛いトッポッキ','떡볶이','ต๊อกบกกี','tokbokki cay','tteokbokki pedas','tteokbokki picante','tteokbokki épicé'],
+zhajiang:['炸醬麵','炸酱面','zhajiangmian (noodles in meat sauce)','ジャージャー麺','짜장면','บะหมี่ซอสเต้าเจี้ยวหมู','mì tương đen','mi zhajiang (mi saus daging)','fideos con salsa de soja y cerdo','nouilles sauce soja-porc'],
+nazidish:['無菜單料理','无菜单料理','no-menu set meal','おまかせ料理','무메뉴 코스 요리','คอร์สไม่มีเมนู','thực đơn không có sẵn (set menu)','menu set tanpa daftar menu','menú cerrado sin carta','menu imposé sans carte'],
+sashimi:['生魚片','生鱼片','sashimi','刺身','회','ซาชิมิ','sashimi','sashimi','sashimi','sashimi'],
+seafood:['現撈海鮮','现捞海鲜','live-caught seafood','活き海鮮','활어 해산물','อาหารทะเลสด','hải sản tươi sống','seafood segar','marisco fresco','fruits de mer frais'],
+lobster:['龍蝦火鍋','龙虾火锅','lobster hot pot','ロブスター鍋','랍스터 훠궈','หม้อไฟกุ้งมังกร','lẩu tôm hùm','hot pot lobster','hot pot de langosta','fondue chinoise au homard'],
+izakaya:['日式居酒屋、串燒、炸物','日式居酒屋、串烧、炸物','Japanese izakaya: skewers & fried bites','居酒屋：串焼き・揚げ物','이자카야: 꼬치구이·튀김','อิซากายะ: เสียบไม้ย่าง ของทอด','izakaya: xiên nướng & đồ chiên','izakaya: sate bakar & gorengan','izakaya: brochetas y fritos','izakaya : brochettes et fritures'],
+bitter:['沖繩炒苦瓜','冲绳炒苦瓜','Okinawan stir-fried bitter melon (goya champuru)','ゴーヤチャンプルー','고야 챔푸르','โกยะจัมปูรุ (ผัดมะระ)','mướp đắng xào kiểu Okinawa','tumis pare ala Okinawa','salteado de melón amargo de Okinawa','sauté de melon amer d’Okinawa'],
+brunch:['早午餐','早午餐','brunch','ブランチ','브런치','บรันช์','brunch','brunch','brunch','brunch'],
+souffle:['法式香草舒芙蕾鬆餅','法式香草舒芙蕾松饼','French vanilla soufflé pancake','バニラ・スフレパンケーキ','바닐라 수플레 팬케이크','แพนเค้กซูเฟล่วานิลลา','bánh pancake soufflé vani','pancake soufflé vanila','pancake soufflé de vainilla','pancake soufflé à la vanille'],
+dapao:['打拋豬肉飯','打抛猪肉饭','Thai basil pork rice (pad kra pao)','ガパオライス','팟카파오 덮밥','ข้าวกะเพราหมู','cơm thịt heo xào húng quế','nasi pad kra pao','arroz con cerdo y albahaca tailandesa','riz au porc et basilic thaï'],
+coffeelemon:['冰黑咖啡加檸檬','冰黑咖啡加柠檬','iced black coffee with lemon','レモン入りアイスコーヒー','레몬 아이스 블랙커피','กาแฟดำเย็นใส่มะนาว','cà phê đen đá với chanh','kopi hitam es dengan lemon','café negro helado con limón','café noir glacé au citron'],
+basque:['巴斯克乳酪蛋糕','巴斯克芝士蛋糕','Basque cheesecake','バスクチーズケーキ','바스크 치즈케이크','บาสก์ชีสเค้ก','bánh phô mai Basque','cheesecake Basque','tarta de queso vasca','gâteau au fromage basque'],
+coffeedessert:['咖啡與甜點','咖啡与甜点','coffee & desserts','コーヒーとスイーツ','커피와 디저트','กาแฟและขนมหวาน','cà phê & món tráng miệng','kopi & kue','café y postres','café et desserts'],
+handdrip:['手沖咖啡配甜點','手冲咖啡配甜点','hand-drip coffee with dessert','ハンドドリップコーヒー＆スイーツ','핸드드립 커피와 디저트','กาแฟดริปมือพร้อมขนมหวาน','cà phê pha tay & tráng miệng','kopi seduh manual & kue','café de filtro manual con postre','café filtre manuel et dessert'],
+shavedice:['雪花冰','雪花冰','snowflake shaved ice','雪花かき氷','눈꽃 빙수','น้ำแข็งใสเกล็ดหิมะ','đá bào tuyết','es serut salju','hielo raspado «copo de nieve»','glace pilée « flocon de neige »'],
+cakes:['蛋糕、奶酪、布丁','蛋糕、奶酪、布丁','cakes, panna cotta, pudding','ケーキ・パンナコッタ・プリン','케이크·판나코타·푸딩','เค้ก พานาคอตต้า พุดดิ้ง','bánh ngọt, panna cotta, pudding','kue, panna cotta, puding','pasteles, panna cotta, flan','gâteaux, panna cotta, flan']
+};
+
+/* [店名, 拼音, 地址, 營業時間, 公休(0=日…6=六), 補充說明key, 餐別, 價位級, 菜名keys, 備註keys, 價格項, 緯度, 經度, 價位概估?]
+   價格項：['d',菜名key,金額,單位key] / ['k',價格key,金額] */
+const RAW=[
+['自由街無名早餐','Ziyou Jie Wuming Zaocan','自由街106號','06:00–11:00',[],'','B',[1],['fenjiang'],['nosign30'],[],23.9778,121.6072,1],
+['中福早餐店','Zhongfu Zaocandian','中福路198號','06:00–11:00',[],'sun24','B',[1],['jiaosu','peanutsoup'],[],[],23.9838,121.6060,1],
+['怡味餐店','Yiwei Canting','南京街182號','05:30–11:00',[4],'','B',[1],['houpi','garlic','jianbao','shaomai'],[],[],23.9797,121.6032,1],
+['美崙紅茶','Meilun Hongcha','化道路8號','06:00–11:00',[4],'uncertain34','B',[1],['gaoli','rousong','redtea'],['tea3'],[['d','redtea','20–30','']],23.9892,121.6148,0],
+['廟口紅茶','Miaokou Hongcha','成功街216號','06:00–18:00',[3],'','B',[1],['redtea','danbing'],['tea3'],[],23.9763,121.6027,1],
+['黎明紅茶','Liming Hongcha','南京街185號','06:00–19:00',[],'','B',[1],['redtea','danbing'],['tea3'],[],23.9798,121.6030,1],
+['張瑋烤肉蛋吐司（信義創始店）','Zhang Wei Kaorou Dan Tusi (Xinyi)','信義街97號','06:30–11:00',[1],'','B',[1],['kaorou'],[],[],23.9827,121.6040,1],
+['北昌黃金鍋貼早餐店','Beichang Huangjin Guotie','吉安鄉自強路512號','06:00–11:00',[5],'','B',[1],['guotie'],[],[],23.9655,121.5900,1],
+['大同市場 楊媽媽米粉羹','Datong Shichang Yang Mama Mifengeng','大同街35號','07:00–13:00',[],'','BL',[1],['mifengeng','sucongzhou'],['yangmama'],[],23.9792,121.6040,1],
+['慈惠堂炒米粉（春龍福）','Cihuitang Chaomifen (Chunlongfu)','吉安鄉自強路31號','06:30–14:00',[1],'','BL',[1],['chaomifen','chaomian','zhuxue','lacaipu'],[],[],23.9690,121.5995,1],
+['廟口水煎包','Miaokou Shuijianbao','重慶路255號','06:30–08:30, 15:00–18:30',[],'hol','B',[1],['shuijian'],[],[],23.9760,121.6105,1],
+['公正包子','Gongzheng Baozi','仁愛街46號','09:20–21:20',[],'','BLD',[1],['xlb','zhengjiao'],[],[['d','xlb','7','pc'],['d','zhengjiao','40','ten']],23.9778,121.6062,0],
+['周家蒸餃小籠包','Zhoujia Zhengjiao Xiaolongbao','公正街4-20號','09:00–22:00',[3],'h24','BLD',[1],['xlb'],['zhoujia'],[['d','xlb','70','ten']],23.9776,121.6066,0],
+['液香扁食','Yexiang Biandou','信義街42號','09:30–14:00',[0],'','BL',[1],['biandou'],['yexiang'],[['d','biandou','80','bowl']],23.9832,121.6030,0],
+['戴記扁食','Dai Ji Biandou','中華路120號','10:00–20:00',[3],'','LD',[1],['biandou'],[],[],23.9795,121.6058,1],
+['田村壽司','Tiancun Shousi','德安一街225號','11:00–14:00, 16:30–20:00',[2,3],'','LD',[1],['sushitw','paigu','lurou'],[],[['k','tian']],23.9895,121.6055,0],
+['阿嬤麵店','Ama Mian Dian','新港街56號','12:00–19:00',[],'','LD',[1],[],['noodleshop'],[],23.9742,121.6052,1],
+['新港街米粉湯','Xingang Jie Mifentang','新港街42號','17:00–03:30',[1],'','D',[1],['mifentang','jisi'],['latenight'],[],23.9744,121.6050,1],
+['燕銘黑輪紅輪','Yanming Heilun Honglun','自由街126號','11:00–22:00',[],'','LD',[1],['heilun'],[],[],23.9772,121.6075,1],
+['南華大陸麵店','Nanhua Dalu Mian Dian','吉安鄉吉安路六段31號','10:30–20:00',[4],'','LD',[1],['nanhua','zhujiao'],[],[],23.9580,121.5880,1],
+['成康飲食店','Chengkang Yinshi Dian','信義街99巷2號','11:30–14:30, 17:00–20:00',[4],'','LD',[1],[],['oldhouse'],[],23.9824,121.6035,1],
+['黃車炸彈蔥油餅','Huangche Zhadan Congyoubing','復興街102號','12:20–18:30',[],'','L',[1],['conyou'],[],[],23.9746,121.6040,1],
+['福建街香腸','Fujian Jie Xiangchang','福建街205號','13:30–18:00',[2],'','L',[1],['xiangchang'],[],[],23.9738,121.6042,1],
+['胖嘟嘟臭豆腐','Pangdudu Choudoufu','中山路392號','16:30–23:00',[],'fri01','D',[1],['choudoufu'],['latenight'],[],23.9818,121.6078,1],
+['東大門夜市','Dongdamen Yeshi (Night Market)','重慶路572號','17:30–22:30',[],'stalls','D',[1,2],['jiucai','corn','qiang'],['nm'],[['k','pp','100–300']],23.9745,121.6135,1],
+['黑潮拉麵・炸串專賣店','Heichao Lamian・Zhachuan','復興街71號','11:00–14:00, 17:00–20:00',[],'','LD',[2],['ramen','fried'],[],[],23.9751,121.6046,1],
+['花蓮市立丼物園','Hualien Shili Dingwuyuan','延平街148巷22號','11:30–14:00, 17:30–20:00',[],'','LD',[2],['donburi'],[],[],23.9788,121.6118,1],
+['家咖哩（將軍府店）','Jia Galifan (Jiangjunfu)','中美路106號','11:30–15:00, 17:30–20:40',[],'','LD',[2],['curry'],[],[],23.9700,121.6052,1],
+['櫻花壽司','Yinghua Shousi','中美路134號','11:30–14:15, 16:45–20:30',[],'','LD',[2],['sushi'],[],[],23.9693,121.6052,1],
+['洋基牧場','Yangji Muchang','中美路34號','11:00–21:00',[],'','LD',[2],['tongzi','saltfish'],[],[],23.9712,121.6058,1],
+['鵝肉先生（林森店）','Erou Xiansheng (Linsen)','林森路224號','11:00–21:00',[3],'','LD',[2],['goose','stirfry'],[],[],23.9712,121.6022,1],
+['延壽亭韓食','Yanshouting Hanshi','中華路286號','17:00–01:00',[],'','D',[2],['kbbq','bibimbap','tteok','zhajiang'],[],[],23.9768,121.6072,1],
+['娜滋滋烤魚','Nazizi Kaoyu','和平路92之6號','11:30–14:00, 17:30–21:00',[2],'','LD',[2],['nazidish'],['nazi'],[['k','nazip']],23.9862,121.6128,0],
+['森山舎 morning mountain','Senshanshe morning mountain','林政街10號','10:00–18:00',[4],'sat9','BL',[2],['brunch'],[],[],23.9808,121.6092,1],
+['耕壽司（花蓮總店）','Geng Shousi (Hualien Main)','節約街16-1號','12:00–22:00',[],'','LD',[3],['sashimi','sushi'],['geng'],[['k','pp','400–800']],23.9768,121.6098,0],
+['欣欣麵館','Xinxin Mianguan','民國路125號','12:00–14:00, 16:30–20:00',[1],'','LD',[3],['seafood','lobster'],[],[['k','pp','500–1,000']],23.9738,121.6078,0],
+['老時光燒肉酒肴','Laoshiguang Shaorou Jiuyao','民國路88-1號','17:00–00:00',[],'','D',[3],['izakaya','bitter'],[],[['k','pp','800–1,000']],23.9746,121.6068,0],
+['小巷茉莉 MÔLi Café','Xiaoxiang Moli (MÔLi Café)','三民街62號','11:00–19:00',[4],'','LS',[2],['souffle','dapao'],['souffle_note'],[['k','pp','300–500']],23.9768,121.6052,0],
+['浮室咖啡 soave plan','Fushi Kafei (soave plan)','成功街280號1樓','09:00–18:30',[],'','S',[2],['coffeelemon','basque'],['fushi'],[['k','coffeeFrom','140']],23.9748,121.6035,0],
+['Aqua Cafe 水色咖啡','Aqua Cafe (Shuise Kafei)','吉安鄉吉祥七街13號','10:00–18:00',[2],'resHoliday','S',[2],['coffeedessert'],['checkpage'],[],23.9650,121.5950,1],
+['Giocare 義式手沖咖啡','Giocare (Yishi Shouchong Kafei)','樹人街7號','14:00–18:00',[3,4],'','S',[2],['handdrip'],['japhouse'],[['k','minOrder','100']],23.9848,121.6078,0],
+['呷冰（茶雨天澄內）','Xia Bing (Chayutian Chengnei)','博愛街146號','10:30–21:30',[1],'','S',[1],['shavedice'],[],[],23.9797,121.6102,1],
+['日本媽媽點心坊','Riben Mama Dianxinfang','延平街74巷內','14:00–19:00',[2,3],'','S',[1],['cakes'],[],[],23.9790,121.6122,1],
+['阿傳師手工麻糬','Achuanshi Shougong Mochi','林榮街116巷21號','07:30–12:00',[],'','SB',[1],['mochi'],[],[],23.9766,121.6008,1]
+];
+
+</script>
+<script>
+const $=s=>document.querySelector(s), NS='http://www.w3.org/2000/svg';
+const MEALS={B:{k:'mB',e:'🍳',c:'#f08c00'},L:{k:'mL',e:'🍱',c:'#2f9e44'},D:{k:'mD',e:'🍜',c:'#c92a2a'},S:{k:'mS',e:'🍰',c:'#d6336c'}};
+const TIERS={1:{k:'tLow',d:'≤ NT$150'},2:{k:'tMid',d:'NT$150–400'},3:{k:'tHigh',d:'NT$400+'}};
+const px=(lat,lng)=>({x:(lng-121.575)/0.06*1000,y:(23.998-lat)/0.048*876});
+const shops=RAW.map((r,i)=>{const [name,py,addr,T,C,Xk,m,p,dishes,notes,P,lat,lng,est]=r;
+  return {id:i,name,py,addr,full:(addr.startsWith('吉安')?'花蓮縣':'花蓮縣花蓮市')+addr,T,C,Xk,meals:m.split(''),prices:p,dishes,notes,P,est:!!est,...px(lat,lng)}});
+const st={p:new Set(),m:new Set(),q:'',sel:null};
+const svg=$('#svg'),pinsG=$('#pins'),info=$('#info'),listEl=$('#list'),wrap=$('#mapwrap');
+
+/* ===== 語言 ===== */
+let li=0;                                   // 目前語言索引
+const isZh=()=>li<2;
+const t=(k)=>UI[k][li];
+const fmt=(s,o)=>s.replace(/#(\w)#/g,(_,c)=>o[c]);
+const dishName=k=>{const g=D[k];return isZh()?g[li]:`${g[li]}（${g[0]}）`};
+const dishShort=k=>D[k][li];
+const dayName=d=>new Intl.DateTimeFormat(LANGS[li][2],{weekday:'short'}).format(new Date(2024,0,7+d));
+const sep=()=>isZh()||li===3?'、':' · ';
+function hoursHTML(s){
+  const closed=s.C.length?fmt(t('closed'),{d:s.C.map(dayName).join(isZh()||li===3?'、':', ')}):'';
+  const x=s.Xk?X[s.Xk][li]:'';
+  return `🕐 ${s.T.replace(', ',isZh()||li===3?'、':', ')}${closed?'　'+closed:''}${x?`<br><span class="sub">⚠ ${x}</span>`:''}`;
+}
+function priceText(s){
+  const out=s.P.map(p=>{
+    if(p[0]==='d')return `${dishShort(p[1])} NT$${p[2]}${p[3]?UNITS[p[3]][li]:''}`;
+    if(p[1]==='tian'||p[1]==='nazip')return PS[p[1]][li];
+    return PS[p[1]][li].replace('#n#',p[2]||'');
+  });
+  if(s.est)out.push(t('est'));
+  return out.join('　・　');
+}
+const tierText=s=>{const a=t(TIERS[s.prices[0]].k),b=t(TIERS[s.prices[s.prices.length-1]].k);return a===b?a:a+'–'+b};
+const gmap=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name.replace(/（.*?）/g,'')+' '+s.full);
+
+/* ===== 底圖 ===== */
+(function(){
+  const pt=(lat,lng)=>{const p=px(lat,lng);return p.x.toFixed(0)+' '+p.y.toFixed(0)};
+  const coast=[[24.012,121.6305],[23.995,121.6285],[23.985,121.6250],[23.975,121.6232],[23.965,121.6242],[23.955,121.6215],[23.935,121.6200]];
+  $('#sea').setAttribute('d','M '+coast.map(c=>pt(c[0],c[1])).join(' L ')+' L 3000 3000 L 3000 -3000 Z');
+  const rail=[[24.012,121.6025],[23.9929,121.6013],[23.980,121.5995],[23.965,121.5950],[23.945,121.5890]];
+  $('#rail').setAttribute('d','M '+rail.map(c=>pt(c[0],c[1])).join(' L '));
+  const a=px(23.9929,121.6013),b=px(23.970,121.6275);
+  $('#lms').innerHTML=`<g class="lm" data-x="${a.x}" data-y="${a.y}"><text id="lmStation" text-anchor="middle" y="4"></text></g>
+  <g class="lm" data-x="${b.x}" data-y="${b.y}"><text id="lmSea" text-anchor="middle" y="4" style="fill:#4b88a8"></text></g>`;
+})();
+const LM={station:['🚉 花蓮車站','🚉 花莲车站','🚉 Hualien Station','🚉 花蓮駅','🚉 화롄역','🚉 สถานีฮวาเหลียน','🚉 Ga Hoa Liên','🚉 Stasiun Hualien','🚉 Estación de Hualien','🚉 Gare de Hualien'],
+ sea:['太平洋 🌊','太平洋 🌊','Pacific Ocean 🌊','太平洋 🌊','태평양 🌊','มหาสมุทรแปซิฟิก 🌊','Thái Bình Dương 🌊','Samudra Pasifik 🌊','Océano Pacífico 🌊','Océan Pacifique 🌊']};
+
+/* ===== 標記 ===== */
+shops.forEach(s=>{const g=document.createElementNS(NS,'g');g.setAttribute('class','pin');g.dataset.id=s.id;const M=MEALS[s.meals[0]];
+  g.innerHTML=`<g class="in"><circle class="ring" r="16"/><circle class="dot" r="15" fill="${M.c}"/><text y="5.5" text-anchor="middle" font-size="15">${M.e}</text></g>`;
+  pinsG.appendChild(g);s.el=g});
+
+/* ===== 地圖視角 ===== */
+let view={x:0,y:0,w:1000,h:876},raf=0;
+const asp=()=>{const r=svg.getBoundingClientRect();return r.width?r.height/r.width:0.876};
+const box=(cx,cy,w)=>{const h=w*asp();return{x:cx-w/2,y:cy-h/2,w,h}};
+function apply(){
+  svg.setAttribute('viewBox',`${view.x} ${view.y} ${view.w} ${view.h}`);
+  const m=svg.getScreenCTM();const k=m&&m.a?1/m.a:1;
+  shops.forEach(s=>s.el.setAttribute('transform',`translate(${s.x} ${s.y}) scale(${k})`));
+  svg.querySelectorAll('.lm').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${k})`));
+}
+function go(to,ms=550){const from={...view},t0=performance.now();cancelAnimationFrame(raf);
+  const f=tm=>{let k=Math.min(1,(tm-t0)/ms);k=1-Math.pow(1-k,3);for(const p of['x','y','w','h'])view[p]=from[p]+(to[p]-from[p])*k;apply();if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function fit(list){
+  if(!list.length)return go(box(520,380,560));
+  const xs=list.map(s=>s.x),ys=list.map(s=>s.y);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const a=asp()||.876;const w=Math.max(x1-x0+170,(y1-y0+170)/a,230);
+  go(box((x0+x1)/2,(y0+y1)/2,Math.min(w,1100)));
+}
+const toSvg=(cx,cy)=>{const r=svg.getBoundingClientRect();return{x:view.x+(cx-r.left)/r.width*view.w,y:view.y+(cy-r.top)/r.height*view.h}};
+function zoomAt(p,f){const nw=Math.min(1400,Math.max(110,view.w*f));f=nw/view.w;view.x=p.x-(p.x-view.x)*f;view.y=p.y-(p.y-view.y)*f;view.w=nw;view.h*=f;apply()}
+svg.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(raf);zoomAt(toSvg(e.clientX,e.clientY),e.deltaY>0?1.15:1/1.15)},{passive:false});
+const ptrs=new Map();let moved=0,pd=0;
+svg.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;cancelAnimationFrame(raf);if(ptrs.size===2){const [a,b]=[...ptrs.values()];pd=Math.hypot(a.x-b.x,a.y-b.y)}});
+window.addEventListener('pointermove',e=>{const o=ptrs.get(e.pointerId);if(!o)return;const r=svg.getBoundingClientRect();
+  if(ptrs.size===1){const dx=e.clientX-o.x,dy=e.clientY-o.y;moved+=Math.abs(dx)+Math.abs(dy);view.x-=dx/r.width*view.w;view.y-=dy/r.height*view.h;apply()}
+  else if(ptrs.size===2){ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pd){zoomAt(toSvg((a.x+b.x)/2,(a.y+b.y)/2),pd/d)}pd=d;moved+=10;return}
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY})});
+const up=e=>{ptrs.delete(e.pointerId);pd=0};
+window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+svg.addEventListener('click',e=>{const p=e.target.closest('.pin');if(p&&moved<6)select(+p.dataset.id,{fly:false,scroll:true})});
+svg.addEventListener('mouseover',e=>{const p=e.target.closest('.pin');hover(p?+p.dataset.id:null)});
+svg.addEventListener('mouseleave',()=>hover(null));
+const zoomBox=f=>{const w=Math.min(1400,Math.max(110,view.w*f));return box(view.x+view.w/2,view.y+view.h/2,w)};
+$('#zin').onclick=()=>go(zoomBox(1/1.5),300);
+$('#zout').onclick=()=>go(zoomBox(1.5),300);
+$('#zall').onclick=()=>fit(visible());
+new ResizeObserver(()=>{view.h=view.w*asp();apply()}).observe(wrap);
+
+/* ===== 篩選與列表 ===== */
+const hay=s=>(s.name+' '+s.py+' '+s.addr+' '+s.dishes.map(k=>D[k][0]+' '+D[k][li]).join(' ')+' '+s.notes.map(k=>N[k][0]+' '+N[k][li]).join(' ')).toLowerCase();
+const visible=()=>shops.filter(s=>(!st.p.size||s.prices.some(x=>st.p.has(x)))&&(!st.m.size||s.meals.some(x=>st.m.has(x)))&&(!st.q||hay(s).includes(st.q)));
+function dishLine(s){return s.dishes.map(dishName).join(sep())}
+function noteLine(s){return s.notes.map(k=>N[k][li]).join('；')}
+function cardHTML(s,i){
+  const tags=s.meals.map(m=>`<span class="tag" style="background:${MEALS[m].c}">${t(MEALS[m].k)}</span>`).join('');
+  const pl=priceText(s),dl=dishLine(s),nl=noteLine(s);
+  return `<article class="card" data-id="${s.id}" style="--i:${Math.min(i,14)}">
+    <h2>${s.name}<span class="tier">${tierText(s)}</span></h2>
+    ${isZh()?'':`<div class="py">${s.py}</div>`}
+    <div class="tags">${tags}</div>
+    ${dl?`<p class="dish">${dl}</p>`:''}
+    ${nl?`<p class="meta note">${nl}</p>`:''}
+    <p class="meta">${hoursHTML(s)}</p>
+    <p class="meta">📍 ${s.full}</p>
+    ${pl?`<p class="meta">💰 ${pl}</p>`:''}
+    <div class="acts"><button data-act="map">${t('viewmap')}</button><a href="${gmap(s)}" target="_blank" rel="noopener">${t('gmaps')}</a></div>
+  </article>`}
+function render(fitMap=true){
+  const vis=visible(),ids=new Set(vis.map(s=>s.id));
+  shops.forEach(s=>s.el.classList.toggle('off',!ids.has(s.id)));
+  listEl.innerHTML=vis.length?vis.map(cardHTML).join(''):`<div class="empty"><b>🍽️</b>${t('empty')}</div>`;
+  $('#count').textContent=fmt(t('count'),{n:vis.length,t:shops.length});
+  if(st.sel!=null&&!ids.has(st.sel))select(null);else if(st.sel!=null){mark();fillInfo()}
+  if(fitMap)fit(vis);
+}
+function mark(){
+  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('sel',+c.dataset.id===st.sel));
+  shops.forEach(s=>s.el.classList.toggle('sel',s.id===st.sel));
+  const s=shops[st.sel];if(s)pinsG.appendChild(s.el);
+}
+function fillInfo(){
+  const s=shops[st.sel];if(!s)return;const pl=priceText(s),dl=dishLine(s),nl=noteLine(s);
+  info.innerHTML=`<button class="x" aria-label="×">×</button><h3>${s.name} <span class="tier">${tierText(s)}</span></h3>${isZh()?'':`<p>${s.py}</p>`}${dl?`<p>${dl}</p>`:''}${nl?`<p>${nl}</p>`:''}<p>${hoursHTML(s)}</p><p>📍 ${s.full}${pl?'<br>💰 '+pl:''}</p><div class="acts"><a href="${gmap(s)}" target="_blank" rel="noopener">${t('gmaps')}</a></div>`;
+}
+function select(id,o={}){
+  st.sel=id;mark();
+  if(id==null){info.classList.remove('on');return}
+  fillInfo();info.classList.add('on');
+  const s=shops[id];
+  if(o.fly!==false){const w=Math.min(view.w,340);go(box(s.x,s.y+w*asp()*0.2,w))}
+  if(o.scroll){const c=listEl.querySelector(`.card[data-id="${id}"]`);if(c)c.scrollIntoView({behavior:'smooth',block:'nearest'})}
+  if(o.mapView&&innerWidth<960)wrap.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function hover(id){shops.forEach(s=>s.el.classList.toggle('hov',s.id===id));document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hov',+c.dataset.id===id))}
+info.addEventListener('click',e=>{if(e.target.classList.contains('x'))select(null)});
+listEl.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c||e.target.closest('a'))return;select(+c.dataset.id,{mapView:true})});
+listEl.addEventListener('mouseover',e=>{const c=e.target.closest('.card');hover(c?+c.dataset.id:null)});
+listEl.addEventListener('mouseleave',()=>hover(null));
+
+/* ===== 篩選鈕 ===== */
+const chipEls=[];
+function chips(host,items,set){
+  items.forEach(([v,lab])=>{const b=document.createElement('button');b.className='chip';b.setAttribute('aria-pressed','false');
+    b.onclick=()=>{set.has(v)?set.delete(v):set.add(v);b.setAttribute('aria-pressed',set.has(v));render()};
+    host.appendChild(b);chipEls.push({b,lab})})}
+chips($('#priceChips'),[[1,()=>`💰 ${t('tLow')}<small>${TIERS[1].d}</small>`],[2,()=>`💰💰 ${t('tMid')}<small>${TIERS[2].d}</small>`],[3,()=>`💰💰💰 ${t('tHigh')}<small>${TIERS[3].d}</small>`]],st.p);
+chips($('#mealChips'),Object.entries(MEALS).map(([k,m])=>[k,()=>`${m.e} ${t(m.k)}`]),st.m);
+$('#q').addEventListener('input',e=>{st.q=e.target.value.trim().toLowerCase();render()});
+$('#clear').onclick=()=>{st.p.clear();st.m.clear();st.q='';$('#q').value='';document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed','false'));select(null);render()};
+$('#dice').onclick=()=>{const v=visible();if(!v.length)return;let n=0;const fin=v[Math.floor(Math.random()*v.length)];
+  const tm=setInterval(()=>{n++;const s=n>=12?fin:v[Math.floor(Math.random()*v.length)];select(s.id,{fly:false});
+    if(n>=12){clearInterval(tm);select(fin.id,{scroll:true,mapView:true})}},75)};
+
+/* ===== 套用語言 ===== */
+const sel=$('#lang');
+LANGS.forEach(([c,n])=>{const o=document.createElement('option');o.value=c;o.textContent=n;sel.appendChild(o)});
+function applyLang(code,fitMap){
+  li=Math.max(0,LANGS.findIndex(l=>l[0]===code));
+  document.documentElement.lang=LANGS[li][0];
+  sel.value=LANGS[li][0];
+  document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
+  $('#q').placeholder=t('ph');
+  $('#zin').setAttribute('aria-label',t('zin'));$('#zout').setAttribute('aria-label',t('zout'));
+  $('#lang').setAttribute('aria-label',t('lang'));
+  $('#lmStation').textContent=LM.station[li];$('#lmSea').textContent=LM.sea[li];
+  chipEls.forEach(c=>c.b.innerHTML=c.lab());
+  document.title=UI.h1a[li]+UI.h1b[li];
+  render(fitMap);
+}
+function detect(){
+  const h=location.hash.slice(1);if(LANGS.some(l=>l[0]===h))return h;
+  try{const s=localStorage.getItem('hl-lang');if(s&&LANGS.some(l=>l[0]===s))return s}catch(e){}
+  const n=(navigator.language||'en').toLowerCase();
+  if(n.startsWith('zh')){return /tw|hk|mo|hant/.test(n)?'zh-Hant':'zh-Hans'}
+  const m=LANGS.find(l=>l[0]!=='zh-Hant'&&l[0]!=='zh-Hans'&&n.startsWith(l[0]));
+  return m?m[0]:'en';
+}
+sel.addEventListener('change',()=>{
+  const c=sel.value;try{localStorage.setItem('hl-lang',c)}catch(e){}
+  try{history.replaceState(null,'','#'+c)}catch(e){try{location.hash=c}catch(_){}}
+  applyLang(c,false);
+});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(LANGS.some(l=>l[0]===h)&&h!==LANGS[li][0])applyLang(h,false)});
+
+/* ===== 啟動 ===== */
+apply();
+const c0=px(23.978,121.607);view=box(c0.x,c0.y,520);apply();
+applyLang(detect(),false);
+
+</script>
+</body>
+</html>
