@@ -621,6 +621,14 @@ Object.assign(D,{
 yakiniku:['日式燒肉','日式烧肉','Japanese yakiniku BBQ','日式焼肉','일본식 야키니쿠','ยากินิกุ','thịt nướng kiểu Nhật','yakiniku (barbeku Jepang)','yakiniku japonés','yakiniku (barbecue japonais)'],
 steak:['牛排','牛排','steak','ステーキ','스테이크','สเต็ก','bít tết','steak','filete','steak']
 });
+Object.assign(D,{
+shaola:['港式燒臘便當','港式烧腊便当','Hong Kong roast meat boxes','港式ローストミート弁当','홍콩식 로스트 도시락','ข้าวหน้าเนื้อย่างสไตล์ฮ่องกง','cơm thịt quay kiểu Hồng Kông','nasi daging panggang ala Hong Kong','arroz con carne asada estilo Hong Kong','bento de viandes rôties à la hongkongaise'],
+lanzhou:['蘭州拉麵','兰州拉面','Lanzhou hand-pulled noodles','蘭州ラーメン','란저우 수타면','บะหมี่ล่านโจว','mì kéo Lan Châu','mi tarik Lanzhou','fideos de Lanzhou','nouilles étirées de Lanzhou'],
+mianxianhu:['麵線糊','面线糊','mian xian hu (thick vermicelli soup)','麺線糊','면선호(걸쭉한 국수)','ซุปเส้นหมี่ข้น','súp bún mì tuyến đặc','bihun kental','sopa espesa de fideos finos','soupe épaisse de vermicelle']
+});
+Object.assign(N,{
+dated21:['資料整理自2021年網路文章，出發前建議先確認','资料整理自2021年网络文章，出发前建议先确认','Compiled from 2021 articles; please confirm before going','2021年の記事をもとにした情報です。お出かけ前にご確認ください','2021년 글 기준 정보입니다. 방문 전 확인하세요','ข้อมูลจากบทความปี 2021 โปรดตรวจสอบก่อนไป','Thông tin từ bài viết năm 2021, nên xác nhận trước khi đến','Data dari artikel 2021, harap konfirmasi sebelum datang','Datos de artículos de 2021; confirma antes de ir','Infos issues d\'articles de 2021 ; à vérifier avant d\'y aller']
+});
 
 /* [店名, 拼音, 地址, 營業時間, 公休(0=日…6=六), 補充說明key, 餐別, 價位級, 菜名keys, 備註keys, 價格項, 緯度, 經度, 價位概估?]
    價格項：['d',菜名key,金額,單位key] / ['k',價格key,金額] */
@@ -797,6 +805,28 @@ const RAW=[
 ['千兵衛炭火燒肉（花蓮店）','Senbei Charcoal Yakiniku','國聯一路173號','11:30–22:30',[],'','LD',[2, 3],['yakiniku'],[],[],23.991,121.603,1],
 ['TASTy西堤牛排（花蓮中山店）','TASTy Steakhouse (Zhongshan)','中山路231號3樓','11:30–15:30, 17:30–22:30（週末 11:00–15:30, 17:00–22:30）',[],'','LD',[2, 3],['steak'],[],[],23.9855,121.6105,1],
 ['錢都日式涮涮鍋（玉里店）','Chientu Shabu (Yuli)','玉里鎮中山路二段158號','10:30 起（打烊時間未查到）',[],'','LD',[1, 2],['hotpotgen'],[],[['d','hotpotgen','200–400','']],23.334,121.315,1],
+['盛夏果實早午餐','Shengxia Guoshi Brunch','壽豐鄉志學村中正路95號','09:00–16:00（依粉專為準）',[],'','BL',[1],['brunch'],['dated21'],[],23.8845,121.5430,1],
+['菜米迦 CaiMiJia','CaiMiJia Brunch','壽豐鄉志光街39之1號','週四至日 11:00–21:30；週一、二 11:00–14:30',[3],'','LD',[1, 2],['brunch'],['dated21'],[],23.8849,121.5430,1],
+['呼朋飲伴早餐店','Hupeng Yinban Breakfast','壽豐鄉中正路96巷10號','08:00–13:30, 19:00–22:30',[1],'','BD',[1],['fried'],['dated21'],[],23.8853,121.5430,1],
+['Zero距離早午餐','Zero Brunch','壽豐鄉中正路87號','07:00–14:00, 17:00–19:30（週四晚上休）',[],'','BLD',[1],['danbing'],['dated21'],[],23.8857,121.5430,1],
+['麥軒活力早餐（志學店）','Maixuan Breakfast','壽豐鄉中正路74號','07:00–13:00',[],'','B',[1],['fried'],['dated21'],[],23.8861,121.5430,1],
+['老師傅麵線糊','Laoshifu Mian Xian Hu','壽豐鄉中正路57號','11:30–14:30, 16:00–20:30',[],'','LD',[1],['mianxianhu'],['dated21'],[],23.8865,121.5430,1],
+['小灶房','Xiaozaofang Home Cooking','壽豐鄉志學村中正路52巷13號','11:30–14:00, 16:30–19:30',[0, 6],'','LD',[1],['stirfry'],['dated21'],[['d','stirfry','90','']],23.8869,121.5430,1],
+['少爺丼飯','Shaoye Donburi','壽豐鄉志光街1號','11:00–14:00, 16:00–19:00',[0],'','LD',[1],['donburi'],['dated21'],[],23.8845,121.5436,1],
+['港龍燒臘便當','Gonglong Roast Meat Bento','壽豐鄉志學村中正路99號','10:30–13:30, 16:00–19:00',[5, 6],'','LD',[1],['shaola'],['dated21'],[],23.8849,121.5436,1],
+['賀田屋蓋飯咖哩','Hetianwu Rice Bowl & Curry','壽豐鄉志學村中正路125號','11:00–13:30, 17:00–21:00',[],'','LD',[1],['curry'],['dated21'],[],23.8853,121.5436,1],
+['彈牙坊','Danyafang Fried Chicken Bento','壽豐鄉志學村中正路98號','18:00–00:00',[],'','D',[1],['fried'],['dated21'],[],23.8857,121.5436,1],
+['韓屋韓式小吃','Hanok Korean Eats','壽豐鄉中正路45巷47號','17:00–20:30',[0],'','D',[1],['bibimbap'],['dated21'],[],23.8861,121.5436,1],
+['伊均蘭州拉麵','Yijun Lanzhou Noodles','壽豐鄉中正路95號','11:00–13:00, 17:00–18:30',[0, 6],'','LD',[1],['lanzhou'],['dated21'],[['d','lanzhou','90–100','']],23.8865,121.5436,1],
+['丸山和食','Maruyama Japanese Set Meals','壽豐鄉志學村中正路96巷2之1號','17:00 起，售完為止',[],'','D',[2],['sashimi'],['dated21'],[],23.8869,121.5436,1],
+['No.49 Eatery 肆玖餐酒館','No.49 Eatery','壽豐鄉中正路116號','12:00–14:30, 17:00–20:30',[3],'','LD',[1, 2],['donburi'],['dated21'],[],23.8845,121.5442,1],
+['一枝春 焼き鳥','Ichishunsou Yakitori','壽豐鄉榮光街22號','18:00–23:00（休息日依粉專）',[],'','D',[2],['izakaya'],['dated21'],[],23.8849,121.5442,1],
+['迷途鯨魚','Lost Whale Cafe','壽豐鄉中山路三段62號','11:00–23:00',[],'','LS',[1, 2],['coffeedessert'],['dated21'],[],23.8853,121.5442,1],
+['永貞新村雞蛋糕（壽豐中山店）','Yongzhen Egg Cake (Shoufeng)','壽豐鄉中山路二段196號','13:30–20:00',[],'','S',[1],['cakes'],['dated21'],[],23.8857,121.5442,1],
+['花蓮香扁食（東華店）','Hualien Xiang Bianshi (Donghua)','壽豐鄉中正路10號','11:00–22:00',[],'','LD',[1],['biandou'],[],[],23.8861,121.5442,1],
+['瑞麟美而美（志學店）','Ruilin Meierme (Zhixue)','壽豐鄉中正路161號','07:00–13:30',[0],'','B',[1],['danbing'],['dated21'],[],23.8865,121.5442,1],
+['雙生TWINS早午餐','Twins Brunch','壽豐鄉中正路207號','07:00–13:30',[0],'','B',[1],['brunch'],['dated21'],[],23.8869,121.5442,1],
+['來去秘密就是秘蜜','Secret Cafe','壽豐鄉路內2號','10:00–19:00（假日 11:30–21:00）',[1],'','LS',[1, 2],['coffeedessert'],['dated21'],[],23.8845,121.5448,1],
 ];
 
 </script>
