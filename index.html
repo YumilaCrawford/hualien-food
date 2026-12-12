@@ -893,6 +893,11 @@ Object.assign(D,{
 stewset:['燉肉套餐：愛爾蘭燉肉、南瓜燉牛肉','炖肉套餐：爱尔兰炖肉、南瓜炖牛肉','stew set meals: Irish stew, pumpkin beef stew','煮込み定食（アイリッシュシチュー・かぼちゃ牛肉煮込み）','스튜 정식 (아이리시 스튜·단호박 소고기 스튜)','ชุดสตูว์ สตูว์ไอริช สตูว์เนื้อฟักทอง','cơm phần hầm: thịt hầm kiểu Ireland, bò hầm bí đỏ','paket semur: semur Irlandia, semur sapi labu','menús de guiso: estofado irlandés, ternera con calabaza','menus mijotés : ragoût irlandais, bœuf à la citrouille'],
 jiaomaji:['椒麻雞飯、過橋米線、甩餅','椒麻鸡饭、过桥米线、甩饼','spicy-numbing chicken rice, crossing-bridge rice noodles, roti','椒麻鶏ご飯・過橋米線・ロティ','초마계 덮밥·과교미선 쌀국수·로띠','ข้าวไก่เจียวหมา เส้นหมี่ข้ามสะพาน โรตี','cơm gà tê cay, bún qua cầu, bánh roti','nasi ayam pedas mati rasa, mi beras jembatan, roti','arroz con pollo picante, fideos de arroz del puente, roti','riz au poulet épicé, nouilles de riz du pont, roti'],
 });
+Object.assign(D,{
+grillskewer:['碳烤串：雞皮、米血、香菇、甜不辣','碳烤串：鸡皮、米血、香菇、甜不辣','charcoal skewers: chicken skin, rice blood cake, mushrooms, tempura','炭火串焼き（鶏皮・米血糕・椎茸・さつま揚げ）','숯불 꼬치 (닭껍질·선지 찹쌀떡·표고·어묵)','ปิ้งย่างถ่านเสียบไม้ หนังไก่ ขนมเลือด เห็ดหอม ลูกชิ้นปลา','xiên nướng than: da gà, bánh tiết, nấm, chả cá','sate bakar arang: kulit ayam, kue darah beras, jamur, tempura','brochetas a la brasa: piel de pollo, pastel de arroz, setas, tempura','brochettes au charbon : peau de poulet, gâteau de riz, champignons, tempura'],
+vegfood:['素食：咖哩炒麵、炒飯、什錦湯麵','素食：咖喱炒面、炒饭、什锦汤面','vegetarian curry fried noodles, fried rice and noodle soups','精進料理（カレー焼きそば・炒飯・五目麺）','채식 카레 볶음면·볶음밥·모둠 국수','อาหารเจ ผัดหมี่แกงกะหรี่ ข้าวผัด บะหมี่น้ำ','món chay: mì xào cà ri, cơm chiên, mì nước thập cẩm','vegetarian: mi goreng kari, nasi goreng, mi kuah','vegetariano: fideos al curry, arroz frito y sopas de fideos','végétarien : nouilles sautées au curry, riz sauté, soupes de nouilles'],
+qingzhou:['清粥小菜：蒸蛋、煎魚、紅燒肉','清粥小菜：蒸蛋、煎鱼、红烧肉','plain rice porridge with side dishes (steamed egg, fried fish, braised pork)','白粥と小皿料理（茶碗蒸し・焼き魚・豚角煮）','흰죽과 반찬 (계란찜·생선구이·돼지고기 조림)','ข้าวต้มกุ๊ย ไข่ตุ๋น ปลาทอด หมูตุ๋น','cháo trắng ăn kèm (trứng hấp, cá chiên, thịt kho)','bubur putih dengan lauk (telur kukus, ikan goreng, babi semur)','gachas de arroz con platillos (huevo al vapor, pescado frito, cerdo guisado)','bouillie de riz et petits plats (œuf vapeur, poisson frit, porc braisé)'],
+});
 /* [店名, 拼音, 地址, 營業時間, 公休(0=日…6=六), 補充說明key, 餐別, 價位級, 菜名keys, 備註keys, 價格項, 緯度, 經度, 價位概估?]
    價格項：['d',菜名key,金額,單位key] / ['k',價格key,金額] */
 const RAW=[
@@ -1636,6 +1641,19 @@ const RAW=[
 ['家常牛肉麵','Homestyle Beef Noodles (Guosheng)','國盛四街51之1號','11:00–19:00',[0,6],'','LD',[1],['beefnoodle','chaomian'],[],[],23.99481,121.60744,1],
 ['十六食堂','Sixteen Canteen','國興五街16號','11:00–13:30, 17:00–19:30（週一 11:30–13:30, 17:30–19:30；週二 11:30–13:30, 17:00–19:30）',[0],'','LD',[1],['chaoshou','lurou'],[],[],23.98919,121.60656,1],
 ['強強滾麵店','Qiangqianggun Noodles (De’an 1st St)','德安一街261號','16:30–19:30',[0],'','D',[1],['ganmian','luwei'],[],[],23.97131,121.59331,1],
+['大六美崙牛肉麵','Daliu Meilun Beef Noodles (Fuqian Rd)','府前路86號','11:00–14:00, 17:00–19:30',[6],'','LD',[1],['beefnoodle'],[],[],23.98881,121.62144,1],
+['明今活海鮮','Mingjin Live Seafood','富強路46號','11:00–14:00, 17:00–21:00',[2],'','LD',[2],['seafood','stirfry'],[],[],23.99594,121.59644,1],
+['品津海鮮熱炒','Pinjin Seafood Stir-fry (Ji’an)','吉安鄉中山路三段157號','11:00–14:30, 17:00–21:30',[3],'','LD',[2],['seafood','stirfry'],[],[],23.97644,121.57319,1],
+['阿俊海產','Ajun Seafood (Ji’an)','吉安鄉海岸路280號','17:00–22:00',[],'','D',[2],['stirfry'],[],[],23.95369,121.59181,1],
+['游家來來烤肉','Lai Lai Grill Shop','博愛街321號','17:00–22:00',[],'','D',[1],['grillskewer'],[],[],23.98181,121.60194,1],
+['匠心食堂拉麵','Jiangxin Ramen','明禮路12號','11:45–13:45, 17:45–19:45（週一 11:45–13:45, 17:45–20:15；週五 11:45–13:45, 17:45–20:00）',[0,3],'','LD',[2],['ramen'],['checkpage'],[],23.98169,121.60906,1],
+['安東韓式燒烤','Andong Korean BBQ (Ji’an)','吉安鄉建國路二段27號','17:00–21:30（週六、日 12:00–14:00, 17:00–21:30）',[1],'','LD',[2],['kbbq'],[],[],23.98944,121.58344,1],
+['蝸牛蔬食','Snail Vegetarian Buffet','建國路二段816號','11:00–14:00, 17:00–20:00（週二 11:00–14:00）',[3],'','LD',[2],['vegbuffet'],[],[],23.99569,121.56669,1],
+['鱻雕熱炒餐廳','Xiandiao Stir-fry Restaurant (Ji’an)','吉安鄉和平路一段167號','17:00–23:00',[],'','D',[2],['stirfry','seafood'],[],[],23.98331,121.58844,1],
+['悅香素食館','Yuexiang Vegetarian (Ji’an)','吉安鄉建國路一段148號','11:00–14:00, 17:00–20:00',[0],'','LD',[1],['vegfood'],[],[],23.98619,121.59094,1],
+['181素食','181 Vegetarian (Ji’an)','吉安鄉中山路三段181號','11:00–14:00, 17:00–19:00',[1,2],'','LD',[1],['vegdumpling'],[],[],23.97656,121.57281,1],
+['夜店清粥小菜（中山店）','Night Congee & Side Dishes (Zhongshan Rd)','中山路871號','17:00–02:00',[6],'','D',[1],['qingzhou'],[],[],23.99406,121.59569,1],
+['炒天下餐酒館','Chaotianxia Stir-fry Bistro (Ji’an)','吉安鄉中山路三段98巷16號','11:30–14:00, 17:00–22:30（週一 17:00–22:30）',[],'','LD',[2],['stirfry'],[],[],23.97619,121.57519,1],
 ];
 
 </script>
