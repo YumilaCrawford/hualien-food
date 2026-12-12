@@ -889,6 +889,10 @@ mantou:['老麵手工饅頭、饅頭夾蛋','老面手工馒头、馒头夹蛋',
 oldbread:['古早味麵包：奶酥、椰子、花生夾心','古早味面包：奶酥、椰子、花生夹心','old-style buns with butter, coconut or peanut filling','昔ながらのパン（バター・ココナッツ・ピーナッツ）','옛날식 빵 (버터·코코넛·땅콩)','ขนมปังสไตล์ดั้งเดิม ไส้เนย มะพร้าว ถั่ว','bánh mì kiểu xưa nhân bơ, dừa, đậu phộng','roti jadul isi mentega, kelapa, kacang','panes tradicionales de mantequilla, coco o cacahuete','petits pains à l’ancienne au beurre, à la noix de coco ou à la cacahuète'],
 chickenset:['三杯雞、香煎雞腿套餐','三杯鸡、香煎鸡腿套餐','three-cup chicken or pan-fried chicken leg set meals','三杯鶏・鶏もも焼き定食','삼배계·닭다리 구이 정식','ไก่สามถ้วย ชุดน่องไก่ทอด','gà ba chén, cơm phần đùi gà áp chảo','ayam tiga cangkir, paket paha ayam panggang','pollo de tres tazas o muslo a la plancha en menú','poulet aux trois tasses ou cuisse poêlée en menu'],
 });
+Object.assign(D,{
+stewset:['燉肉套餐：愛爾蘭燉肉、南瓜燉牛肉','炖肉套餐：爱尔兰炖肉、南瓜炖牛肉','stew set meals: Irish stew, pumpkin beef stew','煮込み定食（アイリッシュシチュー・かぼちゃ牛肉煮込み）','스튜 정식 (아이리시 스튜·단호박 소고기 스튜)','ชุดสตูว์ สตูว์ไอริช สตูว์เนื้อฟักทอง','cơm phần hầm: thịt hầm kiểu Ireland, bò hầm bí đỏ','paket semur: semur Irlandia, semur sapi labu','menús de guiso: estofado irlandés, ternera con calabaza','menus mijotés : ragoût irlandais, bœuf à la citrouille'],
+jiaomaji:['椒麻雞飯、過橋米線、甩餅','椒麻鸡饭、过桥米线、甩饼','spicy-numbing chicken rice, crossing-bridge rice noodles, roti','椒麻鶏ご飯・過橋米線・ロティ','초마계 덮밥·과교미선 쌀국수·로띠','ข้าวไก่เจียวหมา เส้นหมี่ข้ามสะพาน โรตี','cơm gà tê cay, bún qua cầu, bánh roti','nasi ayam pedas mati rasa, mi beras jembatan, roti','arroz con pollo picante, fideos de arroz del puente, roti','riz au poulet épicé, nouilles de riz du pont, roti'],
+});
 /* [店名, 拼音, 地址, 營業時間, 公休(0=日…6=六), 補充說明key, 餐別, 價位級, 菜名keys, 備註keys, 價格項, 緯度, 經度, 價位概估?]
    價格項：['d',菜名key,金額,單位key] / ['k',價格key,金額] */
 const RAW=[
@@ -1620,6 +1624,18 @@ const RAW=[
 ['滿圓飯糰','Manyuan Rice Balls','和平路523號','06:00–11:00',[2,3],'','B',[1],['fantuan'],[],[],23.97706,121.60094,1],
 ['重慶麵包','Chongqing Bakery','重慶路121號','15:00–21:00',[0],'','S',[1],['oldbread'],[],[],23.96781,121.60169,1],
 ['窄宅早餐 Morning Zhai','Morning Zhai Breakfast (Yuli)','玉里鎮中華路172號','07:00–12:30（週六、日 07:00–12:00）',[],'','B',[1],['danbing','tusi'],[],[],23.33781,121.31531,1],
+['我的咖啡館','My Café (Guangfu)','光復鄉中華路226號','11:00–14:30, 17:00–19:30',[0],'','LD',[2],['stewset'],[],[],23.66756,121.42319,1],
+['128清燉牛羊肉拉麵店','128 Clear-broth Beef & Lamb Noodles','民權路128號','10:00–14:00, 16:30–20:00',[3,4],'','LD',[1],['lambnoodle'],[],[],23.99369,121.63094,1],
+['阿公米粉羹','Agong Rice Noodle Soup','中美一街56號','06:30–09:30',[1],'','B',[1],['mifengeng'],[],[],23.99394,121.63019,1],
+['滇緬玉美食','Dianmian Yu Yunnan-Burmese Food','化道路7-1號','11:00–14:00, 17:00–20:00',[1],'','LD',[1],['jiaomaji'],[],[],23.99456,121.63006,1],
+['本家小吃','Benjia Eatery','民享二街38號','11:30–14:00, 17:00–19:15（週四、五 11:30–14:00, 17:00–19:10）',[0,6],'','LD',[1],['lurou','ganmian'],[],[],23.99331,121.63219,1],
+['徐媽媽蔥油餅（總店）','Mama Xu Scallion Pancakes','博愛街307號','14:00–18:30',[0],'','S',[1],['scallionpancake'],[],[],23.98156,121.60244,1],
+['站前炸蛋蔥油餅','Station Fried-egg Scallion Pancakes','建國路69號','13:00–19:00',[0],'','LS',[1],['scallionpancake'],[],[],23.98331,121.60369,1],
+['洪家香麵廚','Hung Taste Noodle Kitchen','國富十四街9號','11:00–13:30, 17:00–19:30',[0,6],'','LD',[1],['beefnoodle','friedrice'],[],[],23.99144,121.59581,1],
+['阿花麵館','Ahua Noodle House','民權路189-7號','11:00–14:30, 16:30–20:00',[6],'','LD',[1],['friedrice','chaoshou'],[],[],23.99381,121.63069,1],
+['家常牛肉麵','Homestyle Beef Noodles (Guosheng)','國盛四街51之1號','11:00–19:00',[0,6],'','LD',[1],['beefnoodle','chaomian'],[],[],23.99481,121.60744,1],
+['十六食堂','Sixteen Canteen','國興五街16號','11:00–13:30, 17:00–19:30（週一 11:30–13:30, 17:30–19:30；週二 11:30–13:30, 17:00–19:30）',[0],'','LD',[1],['chaoshou','lurou'],[],[],23.98919,121.60656,1],
+['強強滾麵店','Qiangqianggun Noodles (De’an 1st St)','德安一街261號','16:30–19:30',[0],'','D',[1],['ganmian','luwei'],[],[],23.97131,121.59331,1],
 ];
 
 </script>
