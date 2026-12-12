@@ -832,6 +832,12 @@ yimian:['乾意麵、白斬土雞、豬血湯、切仔米粉','干意面、白�
 zongzi:['肉粽、四神湯、魚丸湯','肉粽、四神汤、鱼丸汤','pork rice dumplings, four-herb soup & fish ball soup','肉ちまき・四神湯・魚団子スープ','고기 쫑즈·사신탕·어묵탕','บ๊ะจ่างหมู ซุปสี่สมุนไพร ซุปลูกชิ้นปลา','bánh ú thịt, canh tứ thần & canh cá viên','bakcang babi, sup empat herbal & sup bakso ikan','zongzi de cerdo, sopa de cuatro hierbas y sopa de albóndigas de pescado','zongzi au porc, soupe aux quatre herbes et soupe de boulettes de poisson'],
 qiancengbing:['手桿千層蔥油餅、蔥油餅加蛋','手杆千层葱油饼、葱油饼加蛋','hand-rolled flaky scallion pancake, with egg','手延べ千層ネギ餅・卵入りネギ餅','수제 천층 파전병·계란 파전병','แพนเค้กต้นหอมพันชั้นรีดมือ ใส่ไข่','bánh hành ngàn lớp cán tay, thêm trứng','panekuk daun bawang berlapis buatan tangan, dengan telur','torta de cebolleta hojaldrada hecha a mano, con huevo','galette feuilletée à la ciboule faite main, avec œuf'],
 });
+Object.assign(D,{
+mambofish:['曼波魚料理、海香菇、海鮮炒麵','曼波鱼料理、海香菇、海鲜炒面','sunfish dishes, sea mushroom & seafood fried noodles','マンボウ料理・海のキノコ（ウミウシ類）・海鮮焼きそば','개복치 요리·바다버섯·해물 볶음면','เมนูปลาแสงอาทิตย์ เห็ดทะเล ผัดหมี่ทะเล','món cá mặt trăng, nấm biển & mì xào hải sản','masakan ikan mola, jamur laut & mi goreng seafood','platos de pez luna, seta de mar y fideos salteados con marisco','plats de poisson-lune, champignon de mer et nouilles sautées aux fruits de mer'],
+douhuataro:['豆花、芋圓、芋泥','豆花、芋圆、芋泥','tofu pudding, taro balls & taro paste','豆花・タロイモ団子・タロイモペースト','더우화·토란 경단·토란 페이스트','เต้าฮวย บัวลอยเผือก เผือกบด','tào phớ, viên khoai môn & khoai môn nghiền','kembang tahu, bola talas & pasta talas','pudin de tofu, bolitas de taro y puré de taro','pudding de tofu, boulettes de taro et purée de taro'],
+chaixiancao:['柴燒仙草、紅豆湯、綠豆湯','柴烧仙草、红豆汤、绿豆汤','wood-fired grass jelly, red bean soup & mung bean soup','薪火炊きの仙草ゼリー・小豆スープ・緑豆スープ','장작불 선초 젤리·팥죽·녹두탕','เฉาก๊วยต้มฟืน ซุปถั่วแดง ซุปถั่วเขียว','sương sáo nấu củi, chè đậu đỏ & chè đậu xanh','cincau masak kayu bakar, sup kacang merah & sup kacang hijau','gelatina de hierba cocida a leña, sopa de judía roja y sopa de judía mungo','gelée d’herbe cuite au feu de bois, soupe de haricots rouges et soupe de haricots mungo'],
+dripcroissant:['手沖咖啡、自家烘豆、現烤可頌','手冲咖啡、自家烘豆、现烤可颂','pour-over coffee, house-roasted beans & fresh croissants','ハンドドリップコーヒー・自家焙煎豆・焼きたてクロワッサン','핸드드립 커피·자가 로스팅 원두·갓 구운 크루아상','กาแฟดริป เมล็ดคั่วเอง ครัวซองต์อบสด','cà phê pha phin giấy, hạt rang tại chỗ & croissant nướng mới','kopi seduh manual, biji sangrai sendiri & croissant segar','café de filtro, grano tostado en casa y cruasanes recién hechos','café filtre, grains torréfiés maison et croissants tout juste sortis du four'],
+});
 /* [店名, 拼音, 地址, 營業時間, 公休(0=日…6=六), 補充說明key, 餐別, 價位級, 菜名keys, 備註keys, 價格項, 緯度, 經度, 價位概估?]
    價格項：['d',菜名key,金額,單位key] / ['k',價格key,金額] */
 const RAW=[
@@ -1453,6 +1459,23 @@ const RAW=[
 ['涂媽媽特級香粽','Tu Mama Rice Dumplings (Ruisui)','瑞穗鄉中正北路一段49-1號','09:00–18:00',[2],'','LS',[1],['zongzi'],[],[],23.49869,121.37756,1],
 ['豆花兒','Douhua’er (Xincheng)','新城鄉中山路39號','11:00–18:00',[2,3],'','S',[1],['douhua'],[],[],24.12594,121.65256,1],
 ['艾老爹千層蔥油餅','Ai Laodie Flaky Scallion Pancakes','新城鄉嘉里三路30號','12:00–20:00',[],'','S',[1],['qiancengbing'],['checkpage','takeaway'],[],24.01981,121.60819,1],
+['芳川小吃','Fangchuan Snacks (Fuli)','富里鄉中山路26號','10:00–14:30, 16:00–21:00',[],'','LD',[1],['friedrice'],[],[],23.17081,121.24694,1],
+['嗨咖驛站（農漁料理）','Haika Station Farm & Fish Kitchen (Fengbin)','豐濱鄉14號台11線48K處','11:00–14:00（週六、日 11:00–14:30）',[3,4],'','L',[2],['seafood','sashimi'],[],[],23.61031,121.52881,1],
+['謝家牛肉麵','Xie Family Beef Noodles (Fengbin)','豐濱鄉三民路127號','10:00–20:00（週日 12:00–20:00）',[],'','LD',[1],['beefnoodle'],[],[],23.59756,121.52431,1],
+['里艾廚房＆人魚海','Liai Kitchen (Jingpu, Fengbin)','豐濱鄉靜浦村338-1號','12:00–14:30, 18:00–20:30',[],'','LD',[3],['ameal','seafood'],[],[],23.45019,121.49656,1],
+['口福海鮮餐廳','Koufu Seafood (Shitiping)','豐濱鄉港口村石80號','11:00–14:00, 17:00–19:00',[],'','LD',[2,3],['seafood','sashimi'],[],[],23.49306,121.50581,1],
+['項鍊海岸工作室','Necklace Coast Studio Café (Fengbin)','豐濱鄉53-1號','10:00–17:30',[],'','LS',[2],['ameal','coffeedessert'],[],[],23.48044,121.50881,1],
+['哈娜牛肉麵','Hana Beef Noodles (Heping)','秀林鄉和平村123號','11:00–14:00, 16:30–19:00',[0,6],'','LD',[1],['beefnoodle'],[],[],24.30881,121.74844,1],
+['阿英姐的店','A-Ying Jie Noodles (Fushi)','秀林鄉富世村272之1號','10:30–19:00',[],'','LD',[1],['beefnoodle','shuijiao'],[],[],24.15431,121.62256,1],
+['依蓮小吃店','Yilian Snacks (Wenlan)','秀林鄉文蘭村37號','10:00–22:00',[1,2],'','LD',[1],['stirfry'],[],[],23.94956,121.50631,1],
+['東裕海鮮店（崇德）','Dongyu Seafood (Chongde)','秀林鄉海濱路68號','08:30–18:00（週六、日 09:30–20:00）',[],'','LD',[2],['mambofish'],[],[],24.16856,121.65419,1],
+['春小樹咖啡店','Chun Xiaoshu Café (Ji’an)','吉安鄉吉安路五段325號','10:00–18:00',[3,4],'','S',[2],['coffeedessert'],[],[],23.95219,121.54969,1],
+['貝拉甜品（花蓮店）','Bella Desserts (Ji’an)','吉安鄉中山路三段36號','12:00–21:00（週二、六 13:00–21:00；週四 12:30–21:00）',[0],'','S',[1],['douhuataro'],[],[],23.97406,121.57794,1],
+['味本物','Weibenwu Sweet Soups','華廈街54巷2號','09:00–19:00（週六 09:00–18:30）',[0],'','S',[1],['chaixiancao'],[],[],24.00544,121.62131,1],
+['烘豆廊 Coffee Beans Gallery','Coffee Beans Gallery','中原路400號','09:00–16:00（週五 09:00–17:00；週日 09:00–15:30）',[1,2],'','BS',[1],['dripcroissant'],['takeoutbest'],[],23.96969,121.59906,1],
+['吉野咖啡','Yoshino Coffee','成功街206號','09:00–16:00（週六、日 10:30–17:00）',[],'','S',[2],['handdrip'],[],[],23.97306,121.60556,1],
+['朝露珈琲 Asatsuyu','Asatsuyu Coffee Roaster','林森路205號','11:00–18:00',[1],'','S',[2],['handdrip'],[],[],23.97844,121.60069,1],
+['喵café 自家烘焙館','Miao Café Roastery','忠義二街53-3號','09:00–17:00',[],'','S',[2],['coffeedessert'],[],[],23.99519,121.63194,1],
 ];
 
 </script>
