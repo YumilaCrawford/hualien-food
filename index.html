@@ -903,6 +903,10 @@ dutchpancake:['荷蘭鬆餅、蘋果派','荷兰松饼、苹果派','Dutch panca
 mexican:['墨西哥捲餅、法士達、起司薄餅','墨西哥卷饼、法士达、起司薄饼','burritos, fajitas and quesadillas','ブリトー・ファヒータ・ケサディーヤ','부리토·파히타·케사디야','เบอร์ริโต ฟาฮิตา เกซาดียา','burrito, fajita, quesadilla','burrito, fajita, quesadilla','burritos, fajitas y quesadillas','burritos, fajitas et quesadillas'],
 smokebbq:['美式煙燻豬肋排、牛胸肉','美式烟熏猪肋排、牛胸肉','American smoked ribs and brisket','アメリカン燻製スペアリブ・ブリスケット','미국식 훈제 폭립·브리스킷','ซี่โครงหมูรมควันและเนื้ออกแบบอเมริกัน','sườn heo và ức bò hun khói kiểu Mỹ','iga babi dan brisket asap ala Amerika','costillas y brisket ahumados al estilo americano','travers et poitrine de bœuf fumés à l’américaine'],
 });
+Object.assign(D,{
+huangyuwonton:['黃魚鮮肉餛飩、獅子頭、上海菜飯','黄鱼鲜肉馄饨、狮子头、上海菜饭','yellow croaker and pork wontons, lion’s head meatballs, Shanghai vegetable rice','イシモチと豚肉のワンタン・獅子頭・上海菜飯','조기 고기 완탕·사자머리 완자·상하이 채소밥','เกี๊ยวปลาเหลืองหมูสับ ลูกชิ้นหัวสิงโต ข้าวผักเซี่ยงไฮ้','hoành thánh cá đù vàng, thịt viên đầu sư tử, cơm rau Thượng Hải','pangsit ikan kuning dan babi, bakso kepala singa, nasi sayur Shanghai','wantanes de corvina y cerdo, albóndigas cabeza de león, arroz con verduras de Shanghái','raviolis au poisson jaune et porc, boulettes tête de lion, riz aux légumes de Shanghai'],
+roastduck:['烤鴨、乾煎豬肝、鴨粥','烤鸭、干煎猪肝、鸭粥','roast duck, pan-fried pork liver, duck congee','ローストダック・豚レバーのソテー・鴨粥','오리구이·돼지간 구이·오리죽','เป็ดย่าง ตับหมูผัดแห้ง โจ๊กเป็ด','vịt quay, gan heo áp chảo, cháo vịt','bebek panggang, hati babi goreng, bubur bebek','pato asado, hígado de cerdo salteado, gachas de pato','canard rôti, foie de porc poêlé, congee au canard'],
+});
 /* [店名, 拼音, 地址, 營業時間, 公休(0=日…6=六), 補充說明key, 餐別, 價位級, 菜名keys, 備註keys, 價格項, 緯度, 經度, 價位概估?]
    價格項：['d',菜名key,金額,單位key] / ['k',價格key,金額] */
 const RAW=[
@@ -1675,6 +1679,14 @@ const RAW=[
 ['Dos Tacos 墨西哥料理','Dos Tacos Mexican Kitchen','復興街92號','11:30–13:30, 17:30–20:00（週四 17:30–20:00）',[1,2],'','LD',[2],['mexican'],['cashonly'],[],23.981148,121.607206,1],
 ['來來牛排（花蓮店）','Lai Lai Steakhouse (Ji’an)','吉安鄉中華路二段65號','11:00–14:00, 17:00–22:00（週六、日 11:00–22:00）',[],'','LD',[1],['steak'],[],[],23.973779,121.585838,1],
 ['火車頭烤肉屋 Salt Lick','Salt Lick Smokehouse & Grill','中山路151號','11:30–14:30, 17:00–21:30',[],'','LD',[2],['smokebbq'],[],[],23.975877,121.610038,1],
+['旺福義式餐廳','Wangfu Italian Restaurant','復興街78號','11:30–19:30',[4],'','LD',[2],['pastarice'],[],[],23.980555,121.607675,1],
+['葉家小館','Ye Family Kitchen (Ruisui)','瑞穗鄉中華路279號285-2號','11:00–19:00',[1],'','LD',[1],['friedrice','shuijiao'],[],[],23.496793,121.382857,1],
+['儂好黃魚餛飩','Nonghao Yellow Croaker Wontons','中美路71號','11:00–13:00, 17:00–20:00',[0,5,6],'','LD',[1],['huangyuwonton'],[],[],23.987468,121.622348,1],
+['銘師父餐廳','Master Ming Restaurant (Ji’an)','吉安鄉明義六街38巷22號','11:30–14:00, 17:30–21:00',[3],'','LD',[3],['roastduck'],['bookahead'],[],23.996518,121.557721,1],
+['一道健康素食','Yidao Vegetarian Buffet (Ji’an)','吉安鄉自強路646號','11:00–14:00, 17:00–20:00',[0,6],'','LD',[1],['vegbuffet'],[],[],23.988919,121.59389,1],
+['添丁野菜園餐廳','Tianding Wild Vegetable Restaurant (Fenglin)','鳳林鎮大雅街1號','10:30–14:00, 16:30–19:30',[],'','LD',[2],['wildveg','mountainfood'],[],[],23.802907,121.451326,1],
+['韓石屋','Hanshiwu Korean Kitchen','府前路350號','17:30–21:30（週六、日 11:00–14:00, 17:30–21:30）',[],'','LD',[2],['bibimbap','kfood'],[],[],23.996853,121.621611,1],
+['慶豐年餐廳','Qingfengnian Indigenous Restaurant (Xincheng)','新城鄉中山路1-11號1樓','11:00–14:30, 17:00–19:30',[],'','LD',[2],['trukumeal','boar'],[],[],24.123552,121.647072,1],
 ];
 
 </script>
