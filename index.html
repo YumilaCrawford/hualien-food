@@ -884,6 +884,11 @@ baozi:['包子饅頭：剝皮辣椒包、芋頭包、黑糖包','包子馒头：
 xianbing:['現煎餡餅、韭菜盒、小米粥','现煎馅饼、韭菜盒、小米粥','pan-fried meat pies, chive pockets and millet congee','焼き餡餅・ニラ饅頭・粟粥','군만두 같은 고기 파이·부추전병·좁쌀죽','แป้งทอดไส้เนื้อ ขนมกุยช่าย โจ๊กข้าวฟ่าง','bánh nhân thịt áp chảo, bánh hẹ, cháo kê','pai daging goreng, pastel kucai, bubur jawawut','empanadillas de carne a la plancha, de cebollino y gachas de mijo','galettes farcies à la viande, chaussons à la ciboulette, bouillie de millet'],
 homeicecream:['自製冰淇淋、黑糖剉冰','自制冰淇淋、黑糖刨冰','house-made ice cream and brown-sugar shaved ice','自家製アイス・黒糖かき氷','수제 아이스크림·흑당 빙수','ไอศกรีมทำเอง น้ำแข็งไสน้ำตาลทรายแดง','kem tự làm, đá bào đường đen','es krim buatan sendiri, es serut gula merah','helado casero y hielo raspado con azúcar moreno','glaces maison et glace pilée au sucre roux'],
 });
+Object.assign(D,{
+mantou:['老麵手工饅頭、饅頭夾蛋','老面手工馒头、馒头夹蛋','handmade sourdough mantou, plain or with egg','手作り老麺饅頭・卵挟み饅頭','손으로 빚은 만터우·계란 만터우','หมั่นโถวทำมือ หมั่นโถวไส้ไข่','màn thầu thủ công, màn thầu kẹp trứng','mantou buatan tangan, mantou isi telur','mantou artesano al vapor, solo o con huevo','mantou artisanaux à la vapeur, nature ou garnis d’œuf'],
+oldbread:['古早味麵包：奶酥、椰子、花生夾心','古早味面包：奶酥、椰子、花生夹心','old-style buns with butter, coconut or peanut filling','昔ながらのパン（バター・ココナッツ・ピーナッツ）','옛날식 빵 (버터·코코넛·땅콩)','ขนมปังสไตล์ดั้งเดิม ไส้เนย มะพร้าว ถั่ว','bánh mì kiểu xưa nhân bơ, dừa, đậu phộng','roti jadul isi mentega, kelapa, kacang','panes tradicionales de mantequilla, coco o cacahuete','petits pains à l’ancienne au beurre, à la noix de coco ou à la cacahuète'],
+chickenset:['三杯雞、香煎雞腿套餐','三杯鸡、香煎鸡腿套餐','three-cup chicken or pan-fried chicken leg set meals','三杯鶏・鶏もも焼き定食','삼배계·닭다리 구이 정식','ไก่สามถ้วย ชุดน่องไก่ทอด','gà ba chén, cơm phần đùi gà áp chảo','ayam tiga cangkir, paket paha ayam panggang','pollo de tres tazas o muslo a la plancha en menú','poulet aux trois tasses ou cuisse poêlée en menu'],
+});
 /* [店名, 拼音, 地址, 營業時間, 公休(0=日…6=六), 補充說明key, 餐別, 價位級, 菜名keys, 備註keys, 價格項, 緯度, 經度, 價位概估?]
    價格項：['d',菜名key,金額,單位key] / ['k',價格key,金額] */
 const RAW=[
@@ -1598,6 +1603,23 @@ const RAW=[
 ['老樹舍咖啡甜點','Old Tree House Café (Fenglin)','鳳林鎮中和路71號','10:00–18:00',[3],'','S',[2],['leicha','cinnamonroll'],[],[],23.74644,121.45381,1],
 ['沛甜點','Pei Desserts (Fenglin)','鳳林鎮成功街121-1號','12:00–18:00',[1],'','S',[1],['frenchpastry','cakes'],[],[],23.74581,121.44706,1],
 ['三立冰淇淋','Sanli Ice Cream (Fenglin)','鳳林鎮中正路二段263號','11:00–21:00',[],'','S',[1],['homeicecream','sweetsoup'],[],[],23.75069,121.45044,1],
+['廢墟咖啡 Ruin Coffee','Ruin Coffee (Fenglin)','鳳林鎮中正路一段152號','15:00–22:30（週五、日 15:00–23:00；週六 15:00–01:00）',[],'','S',[2],['handdrip'],[],[],23.73506,121.44419,1],
+['閒寮庭園咖啡','Xianliao Garden Café (Fenglin)','鳳林鎮鳳鳴二路10號','11:30–19:00',[],'','LD',[2],['chickenset','coffeedessert'],[],[],23.75769,121.44794,1],
+['大漢街早餐（本店）','Dahan Street Breakfast (Xincheng)','新城鄉大漢街54號','07:30–11:00（週六、日 07:30–11:30；週二 08:00–11:00）',[1],'','B',[1],['danbing','baozi'],[],[],24.04269,121.60594,1],
+['雷記饅頭','Lei’s Steamed Buns','和平路576號','06:30–15:00',[0,6],'','BS',[1],['mantou'],[],[],23.97894,121.59944,1],
+['太昌380手工蛋餅','Taichang 380 Handmade Danbing','建國路二段386號','06:00–11:00',[4],'','B',[1],['danbing','guotie'],[],[],23.99281,121.57569,1],
+['築夢踏食手工蛋餅','Zhumeng Handmade Danbing (Ruisui)','瑞穗鄉復興街8號','06:30–12:00',[1],'','B',[1],['danbing'],[],[],23.49769,121.37806,1],
+['佳欽早點','Jiaqin Breakfast (Ruisui)','瑞穗鄉中正南路一段84號','05:00–10:00',[0,2,6],'','B',[1],['guotie','shuijian'],[],[],23.49419,121.37794,1],
+['北方早點','Beifang Breakfast (Yuli)','玉里鎮大同路239號','05:30–10:00',[1],'','B',[1],['shaobing'],[],[],23.33469,121.31269,1],
+['點點頭手作食','Diandiantou Handmade Breakfast (Yuli)','玉里鎮和平路144號','06:00–11:00',[1],'','B',[1],['danbing'],[],[],23.33494,121.31356,1],
+['義手工水煎包','Yi Handmade Pan-fried Buns (Guangfu)','光復鄉中山路二段288號','04:30–10:00',[],'','B',[1],['shuijian','baozi'],[],[],23.66656,121.42419,1],
+['今日早點手工饅頭','Jinri Breakfast Mantou (Shoufeng)','壽豐鄉壽豐路一段96號','05:45–13:30',[1],'','BL',[1],['mantou','danbing'],[],[],23.86944,121.51044,1],
+['呼朋飲伴早午餐','Hupeng Yinban Brunch (Zhixue)','壽豐鄉中正路96巷10號','07:30–14:30（週六、日 08:00–14:30）',[1],'','BL',[1],['brunch'],[],[],23.90594,121.53169,1],
+['劉記小吃','Liu’s Eatery (Ji’an)','吉安鄉中正路一段98號','16:30–22:30',[0],'','D',[1],['majiangmian','chaoshou'],[],[],23.96644,121.59194,1],
+['拉古飯糰','Lagu Rice Balls (Ji’an)','吉安鄉宜昌一街20號','06:00–10:00',[0,6],'','B',[1],['fantuan'],[],[],23.97256,121.58669,1],
+['滿圓飯糰','Manyuan Rice Balls','和平路523號','06:00–11:00',[2,3],'','B',[1],['fantuan'],[],[],23.97706,121.60094,1],
+['重慶麵包','Chongqing Bakery','重慶路121號','15:00–21:00',[0],'','S',[1],['oldbread'],[],[],23.96781,121.60169,1],
+['窄宅早餐 Morning Zhai','Morning Zhai Breakfast (Yuli)','玉里鎮中華路172號','07:00–12:30（週六、日 07:00–12:00）',[],'','B',[1],['danbing','tusi'],[],[],23.33781,121.31531,1],
 ];
 
 </script>
