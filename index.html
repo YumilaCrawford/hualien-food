@@ -874,6 +874,11 @@ jianjiaomifen:['韭菜煎餃、炒米粉、剝皮辣椒抓餅','韭菜煎饺、�
 chickenbento:['土雞便當、烤雞翅便當、現炒青菜','土鸡便当、烤鸡翅便当、现炒青菜','free-range chicken lunchbox, grilled wing lunchbox & stir-fried greens','地鶏弁当・手羽焼き弁当・青菜炒め','토종닭 도시락·닭날개구이 도시락·채소볶음','ข้าวกล่องไก่บ้าน ข้าวกล่องปีกไก่ย่าง ผักผัด','cơm hộp gà ta, cơm hộp cánh gà nướng & rau xào','nasi kotak ayam kampung, nasi kotak sayap panggang & sayur tumis','fiambrera de pollo de corral, fiambrera de alitas a la parrilla y verduras salteadas','boîte-repas au poulet fermier, boîte-repas aux ailes grillées et légumes sautés'],
 migao:['筒仔米糕、四神湯','筒仔米糕、四神汤','tube-steamed sticky rice & four-herb soup','筒おこわ・四神湯','통 찹쌀밥·사신탕','ข้าวเหนียวนึ่งกระบอก ซุปสี่สมุนไพร','xôi hấp ống & canh tứ thần','nasi ketan kukus tabung & sup empat herba','arroz glutinoso al vapor en tubo y sopa de cuatro hierbas','riz gluant vapeur en tube et soupe aux quatre herbes'],
 });
+Object.assign(D,{
+baobing:['黑糖剉冰、芋泥紅豆冰、芒果冰','黑糖刨冰、芋泥红豆冰、芒果冰','brown-sugar shaved ice with taro paste, red beans or mango','黒糖かき氷・タロイモ小豆氷・マンゴー氷','흑당 빙수·토란 팥빙수·망고 빙수','น้ำแข็งไสน้ำตาลทรายแดง เผือกกวน ถั่วแดง มะม่วง','đá bào đường đen, khoai môn đậu đỏ, xoài','es serut gula merah, talas & kacang merah, mangga','hielo raspado con azúcar moreno, taro, judía roja o mango','glace pilée au sucre brun, taro, haricots rouges ou mangue'],
+luwei:['自選滷味、滷豆干、酸菜','自选卤味、卤豆干、酸菜','pick-your-own braised snacks (tofu, veggies, noodles)','好きな具を選ぶ台湾煮込み（ルーウェイ）','골라 담는 대만식 조림 루웨이','หลู่เว่ย เลือกของต้มพะโล้เอง','lỗ vị tự chọn (đậu phụ, rau, mì kho)','luwei pilih sendiri (tahu, sayur, mi rebus bumbu)','luwei a elegir (tofu, verduras y fideos guisados)','luwei au choix (tofu, légumes et nouilles mijotés)'],
+shijinmian:['什錦麵、肉燥飯、滷小菜','什锦面、肉燥饭、卤小菜','mixed-topping noodle soup, minced pork rice & braised sides','五目麺・魯肉飯・煮込み小皿','모둠 국수·다진 돼지고기 덮밥·조림 반찬','บะหมี่รวมมิตร ข้าวหมูสับ เครื่องเคียงพะโล้','mì thập cẩm, cơm thịt băm, món kho','mi campur, nasi daging cincang, lauk rebus','sopa de fideos variada, arroz con cerdo picado y guarniciones','soupe de nouilles garnie, riz au porc haché et accompagnements'],
+});
 /* [店名, 拼音, 地址, 營業時間, 公休(0=日…6=六), 補充說明key, 餐別, 價位級, 菜名keys, 備註keys, 價格項, 緯度, 經度, 價位概估?]
    價格項：['d',菜名key,金額,單位key] / ['k',價格key,金額] */
 const RAW=[
@@ -1552,6 +1557,24 @@ const RAW=[
 ['阿香麵店','A-Xiang Noodles (Ji’an)','吉安鄉東里一街108號','06:00–14:00',[1],'','BL',[1],['yulimian'],[],[],23.96656,121.59281,1],
 ['紅綠燈麵店','Traffic Light Noodles (Ji’an)','吉安鄉自強路500號','07:00–14:00, 17:00–19:30',[6],'','BLD',[1],['majiangmian'],[],[],23.98556,121.59119,1],
 ['魯東豆漿','Ludong Soy Milk (Ji’an)','吉安鄉吉安路二段299號','05:30–11:30',[2],'','B',[1],['guotie','shuijian'],[],[],23.97869,121.56656,1],
+['凍涼小舖','Dongliang Shaved Ice','廣東街200號','13:00–21:00',[2],'','S',[1],['baobing'],[],[],23.97169,121.60656,1],
+['永昇亮而美中西式豆漿店','Yongsheng Soy Milk Breakfast (Qingfeng)','吉安鄉中山路三段367號','05:00–12:00',[],'','B',[1],['shaobing','danbing'],[],[],23.97881,121.56869,1],
+['永昇亮而美早餐吧','Yongsheng Breakfast Bar (Sheng’an)','吉安鄉慈惠三街145號','06:00–12:00',[0],'','B',[1],['danbing'],[],[],23.97731,121.58594,1],
+['二村小吃','Ercun Eatery','民光453-3號','10:30–19:30',[2],'','LD',[1],['beefnoodle','chaoshou'],[],[],23.99869,121.61644,1],
+['大肚魚麵店','Dadu Fish Noodles','福建街503號','11:00–14:30, 18:30–21:30',[6],'','LD',[1],['chaoshou','majiangmian'],[],[],23.97569,121.61081,1],
+['鄉村滷味','Country Luwei','吉安鄉中華路二段四十號','17:00–23:00',[0],'','D',[1],['luwei'],[],[],23.97419,121.58731,1],
+['興田小吃','Xingtian Eatery','新城鄉新興路76號','10:30–14:00, 16:30–20:00',[0],'','LD',[1],['lurou','ganmian'],[],[],24.13156,121.64444,1],
+['興田廟口','Xingtian Temple Snacks','新城鄉新興路13之1號','16:00–22:00',[0,1],'','DS',[1],['chickencutlet','choudoufu','mianxian'],[],[],24.13006,121.64619,1],
+['168經濟小吃','168 Budget Eatery','新城鄉仁愛路5巷10號','11:00–14:00, 17:00–20:00',[1,5],'','LD',[1],['chaomian','stirfry'],[],[],24.12919,121.64769,1],
+['家後麵店（新城）','Jiahou Noodles (Xincheng)','新城鄉仁愛路5巷2之15號','10:00–19:30',[1,2],'','LD',[1],['bianshi','ganmian'],[],[],24.12844,121.64931,1],
+['新城水煎包','Xincheng Pan-fried Buns','新城鄉博愛路48號','05:30–10:00',[],'','B',[1],['shuijian'],[],[],24.12806,121.65019,1],
+['路口小吃店','Lukou Eatery (Fengshan)','壽豐鄉中山路141巷11號','11:00–15:00, 17:00–20:00',[1],'','LD',[1],['friedrice','chaomian'],[],[],23.84819,121.49431,1],
+['壽豐麵店','Shoufeng Noodle Shop','壽豐鄉中山路六段40號','11:00–13:30, 17:00–19:00',[],'','LD',[1],['beefnoodle','ganmian'],[],[],23.87169,121.51094,1],
+['6號芋圓','No. 6 Taro Balls','建中街6號','12:00–22:30',[],'','S',[1],['taroball'],[],[],23.98444,121.60006,1],
+['店小二滷味','Dianxiaoer Luwei (Jiali)','新城鄉嘉里路125號','12:00–14:00, 16:00–22:30',[],'','LD',[1],['luwei','bianshi'],[],[],24.01981,121.60919,1],
+['永樂食堂','Yongle Canteen (Fuyuan)','瑞穗鄉富源路28號','08:00–14:00',[1,2],'','BL',[1],['shijinmian','friedrice'],[],[],23.58031,121.37944,1],
+['好吃什錦麵店','Haochi Noodle Shop (Zhutian)','富里鄉竹田村花東縱谷公路3號','06:00–19:30',[0],'','BLD',[1],['yulimian','shijinmian'],[],[],23.21369,121.27844,1],
+['花東雄麵館','Huadongxiong Noodles','德安一街170號','11:00–14:00, 17:00–20:00',[2],'','LD',[1],['majiangmian','mitaimu'],[],[],23.97131,121.59294,1],
 ];
 
 </script>
