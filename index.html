@@ -661,6 +661,18 @@ winteronly:['冬季才開攤，其他季節出發前先確認','冬季才开摊�
 Object.assign(N,{
 insalon:['店面在美髮店裡，直接走進去就好','店面在美发店里，直接走进去就好','The shop is inside a hair salon; just walk in','美容室の中にある店なので、そのまま入ってOK','미용실 안에 있어요. 그냥 들어가면 돼요','ร้านอยู่ในร้านทำผม เดินเข้าไปได้เลย','Tiệm nằm trong một tiệm làm tóc, cứ đi thẳng vào','Tokonya ada di dalam salon rambut, langsung masuk saja','Está dentro de una peluquería; entra sin más','La boutique est dans un salon de coiffure : entrez directement'],
 });
+Object.assign(D,{
+pastarice:['義大利麵、燉飯、咖哩飯','意大利面、炖饭、咖喱饭','pasta, risotto & curry rice','パスタ・リゾット・カレーライス','파스타·리소토·카레라이스','พาสต้า ริซอตโต้ ข้าวแกงกะหรี่','mì Ý, cơm risotto & cơm cà ri','pasta, risotto & nasi kari','pasta, risotto y arroz al curry','pâtes, risotto et riz au curry'],
+vanillasweets:['香草夾心餅乾、泡芙、布丁','香草夹心饼干、泡芙、布丁','vanilla sandwich cookies, cream puffs & pudding','バニラサンドクッキー・シュークリーム・プリン','바닐라 샌드 쿠키·슈크림·푸딩','คุกกี้สอดไส้วานิลลา พัฟครีม พุดดิ้ง','bánh quy kẹp vani, bánh su kem & pudding','kue isi vanila, kue sus & puding','galletas rellenas de vainilla, profiteroles y flan','biscuits fourrés à la vanille, choux et flan'],
+seafoodnoodle:['海鮮麵、麻醬涼麵','海鲜面、麻酱凉面','seafood noodles & cold sesame noodles','海鮮麺・ごまだれ冷やし麺','해물국수·참깨 냉면','บะหมี่ซีฟู้ดและบะหมี่เย็นงา','mì hải sản & mì lạnh sốt mè','mi seafood & mi dingin saus wijen','fideos con marisco y fideos fríos con sésamo','nouilles aux fruits de mer et nouilles froides au sésame'],
+financier:['費南雪、咖啡','费南雪、咖啡','financiers & coffee','フィナンシェ・コーヒー','피낭시에·커피','ฟีนองซิเย่และกาแฟ','bánh financier & cà phê','financier & kopi','financiers y café','financiers et café'],
+eggcake:['雞蛋糕（紅豆、奶茶、肉鬆）','鸡蛋糕（红豆、奶茶、肉松）','Taiwanese egg cakes (red bean, milk tea, pork floss)','台湾風ベビーカステラ（あんこ・ミルクティー・肉でんぶ）','대만식 계란빵(팥·밀크티·육송)','ขนมไข่ไต้หวัน (ถั่วแดง ชานม หมูหยอง)','bánh trứng Đài Loan (đậu đỏ, trà sữa, chà bông)','kue telur Taiwan (kacang merah, teh susu, abon)','bizcochitos de huevo taiwaneses (judía roja, té con leche, carne deshilachada)','petits gâteaux aux œufs taïwanais (haricot rouge, thé au lait, porc effiloché)'],
+bawan:['肉圓、四神湯','肉圆、四神汤','ba-wan (meat dumpling) & four-herb soup','肉圓（バーワン）・四神湯','바완(고기 완자)·사신탕','บาหวาน (ขนมแป้งไส้หมู) และซุปสี่สมุนไพร','bánh ba-wan (bánh thịt) & canh tứ thần','ba-wan (pangsit daging) & sup empat herbal','ba-wan (bola de masa con carne) y sopa de cuatro hierbas','ba-wan (boulette farcie) et soupe aux quatre herbes'],
+friedsnack:['炸銀絲卷、炸物','炸银丝卷、炸物','fried silver-thread buns & fried snacks','揚げ銀絲巻・揚げ物','튀긴 은사권·튀김','หมั่นโถวเส้นทอดและของทอด','bánh bao sợi chiên & đồ chiên','roti gulung goreng & gorengan','panecillos de hilo de plata fritos y fritos variados','petits pains fils d’argent frits et fritures'],
+});
+Object.assign(N,{
+takeaway:['以外帶伴手禮為主','以外带伴手礼为主','Mainly takeaway gifts and souvenirs','持ち帰りのお土産がメイン','주로 포장 선물용','เน้นซื้อกลับเป็นของฝาก','Chủ yếu mua mang về làm quà','Utamanya untuk dibawa pulang sebagai oleh-oleh','Sobre todo para llevar, como recuerdo','Surtout à emporter, en cadeau'],
+});
 /* [店名, 拼音, 地址, 營業時間, 公休(0=日…6=六), 補充說明key, 餐別, 價位級, 菜名keys, 備註keys, 價格項, 緯度, 經度, 價位概估?]
    價格項：['d',菜名key,金額,單位key] / ['k',價格key,金額] */
 const RAW=[
@@ -968,6 +980,26 @@ const RAW=[
 ['YOLO CAKE 奶油俱樂部','YOLO Cake Cream Club','吉安鄉中山路三段151號','14:00–18:00',[0],'','S',[2],['cakes'],['insalon'],[],23.97631,121.57344,1],
 ['義麵物語坊','Yimian Wuyu Pasta House','吉安鄉中山路二段35號','16:00–02:00（週五至日 12:00–02:00）',[],'','LD',[2],['pasta'],['latenight'],[],23.97019,121.58444,1],
 ['老姐麵店','Laojie Noodle Shop','吉安鄉自強路362號','11:00–14:00, 17:00–20:00（週五 11:00–14:00, 16:30–20:00；週日 17:00–20:00）',[],'','LD',[1],['ganmian'],['noodleshop'],[],23.98231,121.58881,1],
+['甜嘴喵','Tianzui Miao','壽豐鄉中正路261巷2號','11:00–20:00（週五、六 11:00–18:00）',[0],'','LD',[2],['pastarice'],[],[],23.90569,121.53781,1],
+['穀地 Goody brunch & cafe','Goody Brunch & Cafe','壽豐鄉中正路285巷28號','10:00–15:00',[2,3],'','BL',[2],['brunch'],['soldout'],[],23.90744,121.53819,1],
+['9803咖啡館','9803 Cafe','壽豐鄉榮光街22號','12:30–18:30',[4],'','S',[2],['coffeedessert'],[],[],23.90694,121.53444,1],
+['香之莊園','Xiangzhi Zhuangyuan','壽豐鄉志學忠孝118號','09:00–17:00',[0,6],'','S',[2],['vanillasweets'],['takeaway'],[],23.91894,121.55169,1],
+['魯冰食堂','Lubing Shitang','新城鄉博愛路2-3號','11:00–20:00',[1,5],'','LD',[2],['seafoodnoodle'],[],[],24.12594,121.65231,1],
+['武家乾麵','Wujia Ganmian','新城鄉光復路499-29號','11:00–14:00, 17:00–19:30',[3],'','LD',[1],['ganmian','fishball'],['noodleshop'],[],24.03781,121.60306,1],
+['慕名私房料理','Muming Private Kitchen','新城鄉明潭街10巷23號','11:30–14:00, 17:30–20:00',[],'','LD',[3],['nazidish','saltfish'],['bookahead'],[],24.02769,121.63069,1],
+['Cabret Cafe','Cabret Cafe','新城鄉康樂路707號1F','12:00–18:00',[1,2],'','S',[2],['financier'],[],[],24.05694,121.60594,1],
+['魚刺人雞蛋糕咖啡館','Yuciren Egg Cake Cafe','新城鄉海岸路22號','10:30–17:30',[],'','S',[1,2],['eggcake'],[],[],24.05944,121.61481,1],
+['山東豆漿大王','Shandong Doujiang Dawang','博愛街263號','06:00–11:00',[2],'','B',[1],['doujiang','guotie'],[],[],23.98094,121.60319,1],
+['時光旅人','Shiguang Lüren','公園路33號','06:30–11:29',[0,6],'','B',[1],['danbing'],[],[],23.97856,121.61369,1],
+['Queen’食','Queen Shi','國民八街113號','08:30–15:00',[],'','BL',[2],['brunch'],['soldout'],[],23.99394,121.60756,1],
+['大漢早點（市區總店）','Dahan Zaodian (City)','中正路335號','06:40–11:30（週六、日 07:00–11:30）',[5],'','B',[1],['fenjiang'],[],[],23.97381,121.60181,1],
+['春日現煎麵糊蛋餅','Chunri Egg Crepe','中興路115之46號','06:20–12:30（週六 06:20–12:00）',[0],'','B',[1],['fenjiang'],[],[],23.99481,121.62694,1],
+['職饗雞湯小卷米粉','Zhixiang Squid Rice Noodles','國聯五路121號','11:00–14:00, 17:00–20:00',[1],'','LD',[1],['mifenjuan'],[],[],23.99231,121.60494,1],
+['秘醬滷味（花蓮店）','Mijiang Luwei (Hualien)','中華路198號','17:00–22:30',[3],'','D',[1],['nightsnack'],['chain','latenight'],[],23.97556,121.60206,1],
+['小豬很忙蔬果滷味（花蓮博愛店）','Xiaozhu Henmang Luwei (Bo’ai)','博愛街223號','11:00–15:30, 16:00–23:30',[],'','LD',[1,2],['nightsnack'],['latenight'],[],23.97844,121.60544,1],
+['吉福池上便當','Jifu Chishang Bento','博愛街287號','11:00–13:30, 17:00–19:00',[0],'','LD',[1],['bentoport'],['checkpage'],[],23.98119,121.60269,1],
+['中原肉圓','Zhongyuan Bawan','中原路636號','17:30–22:30',[],'','D',[1],['bawan'],['latenight'],[],23.97419,121.59481,1],
+['肥滋滋','Feizizi Late-night Snacks','中華路373號','19:00–02:00',[2,3,4],'','D',[1],['friedsnack'],['latenight'],[],23.97456,121.59494,1],
 ];
 
 </script>
