@@ -640,6 +640,15 @@ closedPerm:['Google 地圖顯示已永久停業','Google 地图显示已永久�
 closedTemp:['Google 地圖顯示暫停營業，出發前請先確認','Google 地图显示暂停营业，出发前请先确认','Google Maps lists it as temporarily closed — check before going','Googleマップでは臨時休業中。事前にご確認ください','Google 지도에 임시 휴업으로 표시돼요. 방문 전 확인하세요','Google Maps ระบุว่าปิดชั่วคราว ควรตรวจสอบก่อนไป','Google Maps ghi là tạm đóng cửa — hãy kiểm tra trước khi đi','Google Maps menyatakan tutup sementara — cek dulu sebelum pergi','Google Maps indica cierre temporal; confirma antes de ir','Google Maps indique une fermeture temporaire — vérifiez avant de partir'],
 notOnMaps:['Google 地圖上找不到這家店，可能已歇業或改名，出發前請先確認','Google 地图上找不到这家店，可能已歇业或改名，出发前请先确认','Not found on Google Maps — it may have closed or changed its name; check before going','Googleマップで見つかりません。閉店・改名の可能性あり。事前にご確認ください','Google 지도에서 찾을 수 없어요. 폐업이나 상호 변경 가능성이 있으니 방문 전 확인하세요','ไม่พบใน Google Maps อาจปิดหรือเปลี่ยนชื่อแล้ว ควรตรวจสอบก่อนไป','Không tìm thấy trên Google Maps — có thể đã đóng cửa hoặc đổi tên; hãy kiểm tra trước khi đi','Tidak ditemukan di Google Maps — mungkin sudah tutup atau ganti nama; cek dulu sebelum pergi','No aparece en Google Maps; puede haber cerrado o cambiado de nombre. Confirma antes de ir','Introuvable sur Google Maps — peut-être fermé ou renommé ; vérifiez avant de partir']
 });
+Object.assign(D,{
+xiangji:['香香雞、杏鮑菇','香香鸡、杏鲍菇','popcorn chicken & fried king oyster mushroom','台湾風から揚げ（香香雞）・エリンギ揚げ','팝콘치킨·새송이버섯 튀김','ไก่ทอดป๊อปคอร์นและเห็ดออรินจิทอด','gà rán viên & nấm đùi gà chiên','ayam goreng popcorn & jamur king oyster goreng','pollo crujiente en trocitos y seta de cardo frita','poulet pop-corn et pleurotes frits'],
+waffle:['鬆餅、肉桂捲','松饼、肉桂卷','waffles & cinnamon rolls','ワッフル・シナモンロール','와플·시나몬롤','วาฟเฟิลและซินนามอนโรล','bánh waffle & bánh quế cuộn','wafel & cinnamon roll','gofres y rollos de canela','gaufres et roulés à la cannelle'],
+grassjelly:['造型仙草冰','造型仙草冰','grass-jelly shaved ice in fun shapes','デコ仙草かき氷','모양 선초 빙수','น้ำแข็งไสเฉาก๊วยแต่งหน้าน่ารัก','đá bào thạch sương sáo tạo hình','es serut cincau berbentuk lucu','hielo raspado con gelatina de hierbas decorada','glace pilée à la gelée d’herbes décorée'],
+wagashi:['和菓子：糰子、銅鑼燒、水信玄餅','和果子：团子、铜锣烧、水信玄饼','Japanese sweets: dango, dorayaki, raindrop cake','和菓子：団子・どら焼き・水信玄餅','화과자: 당고·도라야키·물방울 떡','ขนมญี่ปุ่น: ดังโงะ โดรายากิ เค้กหยดน้ำ','bánh ngọt Nhật: dango, dorayaki, bánh giọt nước','kue Jepang: dango, dorayaki, raindrop cake','dulces japoneses: dango, dorayaki, pastel gota de lluvia','douceurs japonaises : dango, dorayaki, gâteau goutte de pluie'],
+frenchpastry:['法式甜點：千層、可麗露、閃電泡芙','法式甜点：千层、可丽露、闪电泡芙','French pastries: mille-feuille, canelé, éclair','フランス菓子：ミルフィーユ・カヌレ・エクレア','프랑스 디저트: 밀푀유·카눌레·에클레어','ขนมฝรั่งเศส: มิลเฟย คานาเล่ เอแคลร์','bánh Pháp: mille-feuille, canelé, éclair','kue Prancis: mille-feuille, canelé, éclair','pastelería francesa: milhojas, canelé, éclair','pâtisseries françaises : mille-feuille, canelé, éclair'],
+beefnoodle:['牛肉麵','牛肉面','beef noodle soup','牛肉麺','우육면(소고기 국수)','ก๋วยเตี๋ยวเนื้อ','mì bò','mi sapi','sopa de fideos con ternera','soupe de nouilles au bœuf'],
+chemian:['手工扯麵（番茄蛋、牛肉）','手工扯面（番茄蛋、牛肉）','hand-pulled noodles (tomato & egg, beef)','手延べ麺（トマト卵・牛肉）','수타 면(토마토 달걀·소고기)','บะหมี่ดึงมือ (มะเขือเทศไข่ / เนื้อ)','mì kéo tay (cà chua trứng, bò)','mi tarik tangan (tomat telur, sapi)','fideos estirados a mano (tomate y huevo, ternera)','nouilles étirées à la main (tomate-œuf, bœuf)'],
+});
 /* [店名, 拼音, 地址, 營業時間, 公休(0=日…6=六), 補充說明key, 餐別, 價位級, 菜名keys, 備註keys, 價格項, 緯度, 經度, 價位概估?]
    價格項：['d',菜名key,金額,單位key] / ['k',價格key,金額] */
 const RAW=[
@@ -907,6 +916,28 @@ const RAW=[
 ['大師茶','大師茶','壽豐鄉中山路三段3之1號','10:00–21:00',[],'','S',[1],['teadrink'],[],[['d','teadrink','30–85','']],23.90744,121.52994,1],
 ['鮮Q茶飲','鮮Q茶飲','壽豐鄉中山路二段204號','07:00–21:00（週日 08:30–21:30）',[],'','S',[1],['teadrink'],[],[['d','teadrink','50–80','']],23.90569,121.52981,1],
 ['甜舍冰品','Tiansher Shaved Ice','壽豐鄉中正路92號','14:00–21:00',[],'','S',[1],['shavedice'],[],[['d','shavedice','30–75','']],23.90631,121.53169,1],
+['拿坡里披薩炸雞（花蓮門市）','Napoli Pizza & Fried Chicken (Hualien)','中正路342號','11:00–21:00',[],'','LD',[1,2],['pizza'],['chain'],[],23.97394,121.60256,1],
+['漢堡王（花蓮中山店）','Burger King (Zhongshan)','中山路297號1樓','10:30–21:30',[],'','LD',[1,2],['burgermeal'],['chain'],[],23.97956,121.60731,1],
+['八方雲集（花蓮國聯店）','Bafang Dumpling (Guolian)','國聯三路93號','11:00–19:00',[0,6],'','LD',[1],['guotie'],['chain'],[],23.99031,121.60556,1],
+['胖老爹美式炸雞（花蓮石來運轉店）','Fat Daddy Fried Chicken (Hualien)','中山路52號','11:00–21:40',[1],'','LD',[1,2],['friedchicken'],['chain'],[],23.97456,121.61144,1],
+['繼光香香雞（花蓮車站門市）','Jiguang Popcorn Chicken (Hualien Station)','國聯一路100號3號樓 商8-3','10:00–21:00',[],'','S',[1],['xiangji'],['chain'],[],23.99331,121.60181,1],
+['單行道咖啡','Danxingdao Cafe','國聯五路250號','10:00–18:00',[],'','S',[2],['waffle'],[],[],23.99544,121.60444,1],
+['同齊咖吡','Tongqi Cafe','建國路23號2樓','12:00–02:00',[3,4],'','S',[2],['basque'],['latenight'],[],23.98281,121.60619,1],
+['安娜咖啡','Anna Cafe','國聯五路137號','12:00–19:00',[4],'','LS',[2],['coffeedessert'],[],[],23.99306,121.60481,1],
+['珈琲宅','Kafei Zhai','成功街298號','15:00–20:30（週六、日 11:00–20:30）',[2],'','S',[2],['handdrip'],[],[],23.97456,121.60781,1],
+['歐咖波 OLD COUPLE COFFEE','Old Couple Coffee','林森路201巷2-1號','12:00–18:00（週日 11:00–17:00）',[2,3],'','S',[2],['coffeedessert'],[],[],23.97856,121.60044,1],
+['蔡記豆花','Caiji Douhua','民國路73號','13:30–21:00',[0],'','S',[1],['douhua'],[],[],23.97756,121.60344,1],
+['花樣冰城（花蓮店）','Huayang Bingcheng (Hualien)','國聯五路15號','15:00–00:00',[4],'','S',[1],['grassjelly'],['latenight'],[],23.98944,121.60569,1],
+['阿嬤的甜品','Ama de Tianpin','南京街166號','13:30–21:00',[],'','S',[1],['douhua'],[],[],23.97331,121.60469,1],
+['邱記豆花','Qiuji Douhua','和平路423號','11:30–23:00',[],'','S',[1],['douhua'],[],[],23.97519,121.60244,1],
+['豆 茶寮','Dou Chaliao','北濱街27-1號','13:00–21:00（週一、四 13:00–19:00）',[2,3],'','S',[1,2],['wagashi'],[],[],23.97431,121.61431,1],
+['邊境法式點心坊','Bianjing French Pastry','明智街73號','11:00–18:30',[0,1],'','S',[2],['frenchpastry'],[],[],23.98556,121.60456,1],
+['久藏味','Jiucangwei','中山路211號','11:00–00:30',[],'','LD',[1,2],['beefnoodle'],['latenight'],[],23.97756,121.60881,1],
+['花蓮小毛牛肉麵','Xiaomao Beef Noodles','明心街6-1號','11:00–14:00, 17:00–21:00',[3],'','LD',[1,2],['beefnoodle'],['checkpage'],[],23.98369,121.60469,1],
+['尤大廚私房牛肉麵','Chef You Beef Noodles','博愛街24巷37號','11:30–14:00, 17:30–20:00',[0,2,6],'','LD',[1,2],['beefnoodle'],[],[],23.97419,121.60919,1],
+['無名牛肉麵（新港街）','Wuming Beef Noodles (Xingang St)','新港街32號','17:00–19:30（週六 11:00–13:00, 17:00–19:30）',[],'','D',[1,2],['beefnoodle'],[],[],23.97831,121.60744,1],
+['鴻鑫製麵所','Hongxin Noodle House','建國路182號','11:00–14:00, 17:00–20:00',[0,1,5,6],'','LD',[1],['ganmian'],['checkpage'],[],23.98406,121.60119,1],
+['河南砂鍋手工扯麵','Henan Hand-pulled Noodles','民國路105號','11:00–14:00, 17:00–20:00',[1],'','LD',[1,2],['chemian'],[],[],23.97881,121.60544,1],
 ];
 
 </script>
