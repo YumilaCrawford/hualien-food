@@ -898,6 +898,11 @@ grillskewer:['碳烤串：雞皮、米血、香菇、甜不辣','碳烤串：鸡
 vegfood:['素食：咖哩炒麵、炒飯、什錦湯麵','素食：咖喱炒面、炒饭、什锦汤面','vegetarian curry fried noodles, fried rice and noodle soups','精進料理（カレー焼きそば・炒飯・五目麺）','채식 카레 볶음면·볶음밥·모둠 국수','อาหารเจ ผัดหมี่แกงกะหรี่ ข้าวผัด บะหมี่น้ำ','món chay: mì xào cà ri, cơm chiên, mì nước thập cẩm','vegetarian: mi goreng kari, nasi goreng, mi kuah','vegetariano: fideos al curry, arroz frito y sopas de fideos','végétarien : nouilles sautées au curry, riz sauté, soupes de nouilles'],
 qingzhou:['清粥小菜：蒸蛋、煎魚、紅燒肉','清粥小菜：蒸蛋、煎鱼、红烧肉','plain rice porridge with side dishes (steamed egg, fried fish, braised pork)','白粥と小皿料理（茶碗蒸し・焼き魚・豚角煮）','흰죽과 반찬 (계란찜·생선구이·돼지고기 조림)','ข้าวต้มกุ๊ย ไข่ตุ๋น ปลาทอด หมูตุ๋น','cháo trắng ăn kèm (trứng hấp, cá chiên, thịt kho)','bubur putih dengan lauk (telur kukus, ikan goreng, babi semur)','gachas de arroz con platillos (huevo al vapor, pescado frito, cerdo guisado)','bouillie de riz et petits plats (œuf vapeur, poisson frit, porc braisé)'],
 });
+Object.assign(D,{
+dutchpancake:['荷蘭鬆餅、蘋果派','荷兰松饼、苹果派','Dutch pancakes and apple pie','オランダ風パンケーキ・アップルパイ','네덜란드식 팬케이크·애플파이','แพนเค้กดัตช์ พายแอปเปิล','bánh kếp kiểu Hà Lan, bánh táo','panekuk Belanda, pai apel','panqueques holandeses y tarta de manzana','crêpes hollandaises et tarte aux pommes'],
+mexican:['墨西哥捲餅、法士達、起司薄餅','墨西哥卷饼、法士达、起司薄饼','burritos, fajitas and quesadillas','ブリトー・ファヒータ・ケサディーヤ','부리토·파히타·케사디야','เบอร์ริโต ฟาฮิตา เกซาดียา','burrito, fajita, quesadilla','burrito, fajita, quesadilla','burritos, fajitas y quesadillas','burritos, fajitas et quesadillas'],
+smokebbq:['美式煙燻豬肋排、牛胸肉','美式烟熏猪肋排、牛胸肉','American smoked ribs and brisket','アメリカン燻製スペアリブ・ブリスケット','미국식 훈제 폭립·브리스킷','ซี่โครงหมูรมควันและเนื้ออกแบบอเมริกัน','sườn heo và ức bò hun khói kiểu Mỹ','iga babi dan brisket asap ala Amerika','costillas y brisket ahumados al estilo americano','travers et poitrine de bœuf fumés à l’américaine'],
+});
 /* [店名, 拼音, 地址, 營業時間, 公休(0=日…6=六), 補充說明key, 餐別, 價位級, 菜名keys, 備註keys, 價格項, 緯度, 經度, 價位概估?]
    價格項：['d',菜名key,金額,單位key] / ['k',價格key,金額] */
 const RAW=[
@@ -1654,6 +1659,22 @@ const RAW=[
 ['181素食','181 Vegetarian (Ji’an)','吉安鄉中山路三段181號','11:00–14:00, 17:00–19:00',[1,2],'','LD',[1],['vegdumpling'],[],[],23.97656,121.57281,1],
 ['夜店清粥小菜（中山店）','Night Congee & Side Dishes (Zhongshan Rd)','中山路871號','17:00–02:00',[6],'','D',[1],['qingzhou'],[],[],23.99406,121.59569,1],
 ['炒天下餐酒館','Chaotianxia Stir-fry Bistro (Ji’an)','吉安鄉中山路三段98巷16號','11:30–14:00, 17:00–22:30（週一 17:00–22:30）',[],'','LD',[2],['stirfry'],[],[],23.97619,121.57519,1],
+['椿山日本料理','Tsubakiyama Japanese Restaurant','光復街108號','11:30–14:00, 17:00–21:00',[4],'','LD',[2],['sushi','sashimi','donburi'],[],[],23.979276,121.605791,1],
+['荒井家日式豬排','Araiya Tonkatsu','富安路18號','11:30–14:30, 17:30–20:30',[1,2],'','LD',[2],['porkcutlet','curry'],[],[],23.992447,121.598303,1],
+['東臨和食餐館','Donglin Japanese Restaurant','民國路131號','11:30–14:00, 17:00–20:30',[1],'','LD',[2],['sushi'],[],[],23.979324,121.606227,1],
+['魚豐日式小吃','Yufeng Japanese Eatery','福建街289號','17:00–22:00',[1,2],'','D',[2],['sushi','sashimi','izakaya'],[],[],23.971711,121.604757,1],
+['Jms義式料理','Jms Italian Kitchen','博愛街232號','11:30–13:30, 17:30–20:30（週一、日 11:30–13:30, 17:30–20:00）',[2],'','LD',[2],['pastarice'],['soldout','bookahead'],[],23.981305,121.602936,1],
+['米拉瓦義式餐廳 Milawa','Milawa Italian Restaurant','博愛街288號','11:30–14:00, 17:30–21:00',[1],'','LD',[2],['pizza','pastarice'],[],[],23.982479,121.601151,1],
+['托斯卡義式廚房 Tosca','Tosca Italian Kitchen','中美路95-7號','11:50–13:30, 17:30–19:30（週三 17:30–20:30；週四 11:30–13:30, 17:30–19:30；週六 12:00–14:00, 17:30–20:30；週日 11:50–14:00, 17:00–19:30）',[1],'','LD',[2],['pastarice'],[],[],23.990346,121.624901,1],
+['Dolphin義式餐坊','Dolphin Italian Bistro','成功街232號','11:30–14:00, 17:30–21:00',[1,2],'','LD',[2],['pastarice'],[],[],23.97355,121.606429,1],
+['龍私廚義法餐廳','Long’s Italian-French Kitchen','和平路362-1號','12:00–14:00, 17:30–21:00（週六、日 11:30–14:00, 17:30–21:00）',[2,3],'','LD',[3],['pasta'],['bookahead'],[],23.97425,121.603589,1],
+['三隻無尾熊 Three Koalas','Three Koalas American Diner','博愛街122號','16:30–21:00（週六、日 11:00–14:30, 16:30–21:00）',[1],'','LD',[2],['burger'],[],[],23.976554,121.607131,1],
+['荷蘭雅妮鬆餅屋','Jany’s Dutch Pancake House','東興二街120巷2號','10:00–17:00',[1,2,3,4,5],'','LS',[2],['dutchpancake'],['checkpage'],[],24.004968,121.630721,1],
+['伊江滇緬料理','Yijiang Yunnan-Burmese Cuisine','民權路11-1號','11:00–14:00, 17:00–21:00',[1],'','LD',[2],['burmese'],[],[],23.982282,121.620875,1],
+['流流社風味餐','Liu Liu Sha Indigenous Restaurant','府前路77號','11:30–14:00, 17:30–21:00',[1,2],'','LD',[3],['boar','flyingfish'],['bookahead'],[],24.004892,121.61856,1],
+['Dos Tacos 墨西哥料理','Dos Tacos Mexican Kitchen','復興街92號','11:30–13:30, 17:30–20:00（週四 17:30–20:00）',[1,2],'','LD',[2],['mexican'],['cashonly'],[],23.981148,121.607206,1],
+['來來牛排（花蓮店）','Lai Lai Steakhouse (Ji’an)','吉安鄉中華路二段65號','11:00–14:00, 17:00–22:00（週六、日 11:00–22:00）',[],'','LD',[1],['steak'],[],[],23.973779,121.585838,1],
+['火車頭烤肉屋 Salt Lick','Salt Lick Smokehouse & Grill','中山路151號','11:30–14:30, 17:00–21:30',[],'','LD',[2],['smokebbq'],[],[],23.975877,121.610038,1],
 ];
 
 </script>
