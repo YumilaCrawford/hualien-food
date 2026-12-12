@@ -130,6 +130,18 @@ a{color:inherit}
   <p class="lead small" data-i18n="rHow"></p>
   <h3 data-i18n="rRecent"></h3>
   <div id="r-list"></div>
+  <h2 id="f-top" data-i18n="fTitle" style="margin-top:28px"></h2>
+  <p class="lead" data-i18n="fSub"></p>
+  <div class="demo" id="f-soon" hidden></div>
+  <form id="f-form" class="rform">
+    <label><span data-i18n="fKind"></span><select id="f-kind"></select></label>
+    <label><span data-i18n="rShop"></span><select id="f-shop"></select></label>
+    <label id="f-namewrap" hidden><span data-i18n="fName"></span><input id="f-name" maxlength="80"></label>
+    <label><span data-i18n="fMsg"></span><textarea id="f-msg" maxlength="500" rows="3"></textarea></label>
+    <label><span data-i18n="fContact"></span><input id="f-contact" maxlength="100"></label>
+    <button class="btn go" type="submit" data-i18n="fSend"></button>
+    <div id="f-out" class="msg"></div>
+  </form>
 </div>
 <div id="pg-games" class="page" hidden>
   <h2 data-i18n="gTitle"></h2>
@@ -207,8 +219,8 @@ footer p{margin:4px 0}
 .demo{background:var(--acc2);color:#b0541a;border-radius:12px;padding:8px 12px;font-size:13.5px;margin-bottom:12px}
 .rform{display:grid;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px}
 .rform label{display:grid;gap:4px;font-weight:700;font-size:14px}
-.rform input,.rform select{font:inherit;font-weight:400;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;min-width:0}
-.rform input:focus,.rform select:focus{outline:2px solid var(--acc);border-color:transparent}
+.rform input,.rform select,.rform textarea{font:inherit;font-weight:400;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;min-width:0}
+.rform input:focus,.rform select:focus,.rform textarea:focus{outline:2px solid var(--acc);border-color:transparent}
 .msg{font-size:14px;min-height:1.2em}.msg.ok{color:#2f9e44}.msg.bad{color:#c92a2a}
 .rlist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .rlist li{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px}
@@ -421,7 +433,7 @@ cakes:['蛋糕、奶酪、布丁','蛋糕、奶酪、布丁','cakes, panna cotta
 Object.assign(UI,{
 menu:['選單','菜单','Menu','メニュー','메뉴','เมนู','Menu','Menu','Menú','Menu'],
 pHome:['🗺️ 美食地圖','🗺️ 美食地图','🗺️ Food map','🗺️ グルメマップ','🗺️ 맛집 지도','🗺️ แผนที่อาหาร','🗺️ Bản đồ ẩm thực','🗺️ Peta kuliner','🗺️ Mapa gastronómico','🗺️ Carte gourmande'],
-pReport:['💬 回報價格','💬 回报价格','💬 Report a price','💬 価格を報告','💬 가격 제보','💬 รายงานราคา','💬 Báo giá','💬 Laporkan harga','💬 Informar un precio','💬 Signaler un prix'],
+pReport:['💬 回報價格／錯誤','💬 回报价格／错误','💬 Report a price or error','💬 価格・誤りを報告','💬 가격·오류 제보','💬 รายงานราคา/ข้อผิดพลาด','💬 Báo giá / báo lỗi','💬 Laporkan harga/kesalahan','💬 Informar precio o error','💬 Signaler un prix ou une erreur'],
 pGames:['🎮 小遊戲','🎮 小游戏','🎮 Mini games','🎮 ミニゲーム','🎮 미니 게임','🎮 มินิเกม','🎮 Trò chơi nhỏ','🎮 Gim mini','🎮 Minijuegos','🎮 Mini-jeux'],
 mapTour:['🎬 飛越花蓮','🎬 飞越花莲','🎬 Fly over Hualien','🎬 花蓮を飛ぶ','🎬 화롄 위를 날다','🎬 บินชมฮวาเหลียน','🎬 Bay qua Hoa Liên','🎬 Terbang di atas Hualien','🎬 Sobrevolar Hualien','🎬 Survoler Hualien'],
 mapStreet:['🚶 街景視角','🚶 街景视角','🚶 Street view','🚶 ストリート視点','🚶 거리 시점','🚶 มุมมองถนน','🚶 Góc nhìn đường phố','🚶 Tampilan jalan','🚶 Vista de calle','🚶 Vue de la rue'],
@@ -444,6 +456,25 @@ rRecent:['最新回報','最新回报','Latest reports','最新の報告','최�
 rNone:['還沒有人回報，當第一個吧！','还没有人回报，当第一个吧！','No reports yet — be the first!','まだ報告がありません。最初の1人になりましょう！','아직 제보가 없어요. 첫 번째가 되어 보세요!','ยังไม่มีรายงาน เป็นคนแรกเลย!','Chưa có báo cáo nào — hãy là người đầu tiên!','Belum ada laporan — jadilah yang pertama!','Aún no hay informes: ¡sé el primero!','Aucun signalement — soyez le premier !'],
 rBadge:['依 #n# 筆回報・中位數 NT$#m#','依 #n# 笔回报・中位数 NT$#m#','from #n# reports · median NT$#m#','#n#件の報告・中央値 NT$#m#','제보 #n#건 · 중앙값 NT$#m#','จาก #n# รายงาน · ค่ากลาง NT$#m#','từ #n# báo cáo · trung vị NT$#m#','dari #n# laporan · median NT$#m#','de #n# informes · mediana NT$#m#','sur #n# signalements · médiane NT$#m#'],
 rHow:['價位怎麼算：每間店滿 3 筆回報後，用「大家本次花費的中位數」換算成 💰（150 以下＝💰，150–400＝💰💰，400 以上＝💰💰💰）。未滿 3 筆先用估計值。','价位怎么算：每间店满 3 笔回报后，用“大家本次花费的中位数”换算成 💰（150 以下＝💰，150–400＝💰💰，400 以上＝💰💰💰）。未满 3 笔先用估计值。','How prices are computed: once a place has 3+ reports, the median reported spend sets its 💰 level (under 150 = 💰, 150–400 = 💰💰, 400+ = 💰💰💰). With fewer reports we show our estimate.','価格の決め方：1店につき3件以上の報告が集まると、1人あたり金額の中央値で💰を決めます（150未満＝💰、150〜400＝💰💰、400以上＝💰💰💰）。3件未満は推定値を表示します。','가격 산정 방법: 한 가게에 제보가 3건 이상 모이면 1인당 지출 중앙값으로 💰를 정합니다(150 미만=💰, 150–400=💰💰, 400 이상=💰💰💰). 3건 미만이면 추정치를 보여 줍니다.','วิธีคำนวณราคา: เมื่อร้านมีรายงานครบ 3 รายการขึ้นไป จะใช้ค่ากลางของเงินที่จ่ายต่อคนกำหนดระดับ 💰 (ต่ำกว่า 150 = 💰, 150–400 = 💰💰, 400 ขึ้นไป = 💰💰💰) ถ้าน้อยกว่า 3 จะแสดงค่าประมาณ','Cách tính giá: khi một quán có từ 3 báo cáo, trung vị chi phí mỗi người sẽ quyết định mức 💰 (dưới 150 = 💰, 150–400 = 💰💰, từ 400 = 💰💰💰). Ít hơn 3 báo cáo thì hiển thị giá ước tính.','Cara menghitung harga: jika sebuah tempat punya 3+ laporan, median pengeluaran per orang menentukan level 💰 (di bawah 150 = 💰, 150–400 = 💰💰, 400+ = 💰💰💰). Kurang dari 3 laporan, kami tampilkan perkiraan.','Cómo se calcula el precio: cuando un local tiene 3 o más informes, la mediana del gasto por persona fija su nivel 💰 (menos de 150 = 💰, 150–400 = 💰💰, más de 400 = 💰💰💰). Con menos informes mostramos nuestra estimación.','Calcul du prix : dès qu’une adresse compte 3 signalements ou plus, la médiane des dépenses par personne détermine son niveau 💰 (moins de 150 = 💰, 150–400 = 💰💰, plus de 400 = 💰💰💰). En dessous, nous affichons notre estimation.'],
+fixBtn:['✏️ 資料有誤？回報','✏️ 资料有误？回报','✏️ Wrong info? Report','✏️ 情報の誤りを報告','✏️ 정보 오류 제보','✏️ แจ้งข้อมูลผิด','✏️ Báo sai thông tin','✏️ Laporkan info salah','✏️ ¿Datos erróneos? Avísanos','✏️ Info erronée ? Signaler'],
+fTitle:['回報店家資訊','回报店家资讯','Report shop info','店舗情報を報告','가게 정보 제보','แจ้งข้อมูลร้าน','Báo thông tin quán','Laporkan info tempat','Informar sobre un local','Signaler une info'],
+fSub:['看到資料錯了、店家停業、營業時間改了，或想推薦新店，都可以告訴我們。','看到资料错了、店家停业、营业时间改了，或想推荐新店，都可以告诉我们。','Spotted wrong info, a closed place or new hours, or want to suggest a new place? Tell us here.','情報の誤り、閉店、営業時間の変更、新しいお店のおすすめなどを教えてください。','잘못된 정보, 폐업, 영업시간 변경, 새 가게 추천을 알려 주세요.','เจอข้อมูลผิด ร้านปิด เวลาเปิดเปลี่ยน หรืออยากแนะนำร้านใหม่ บอกเราได้ที่นี่','Thấy thông tin sai, quán đã đóng, giờ mở cửa thay đổi hay muốn giới thiệu quán mới? Hãy cho chúng tôi biết.','Menemukan info salah, tempat tutup, jam berubah, atau ingin menyarankan tempat baru? Beri tahu kami.','¿Datos erróneos, un local cerrado, horario nuevo o quieres sugerir un sitio? Cuéntanoslo aquí.','Info erronée, adresse fermée, nouveaux horaires ou une adresse à suggérer ? Dites-le-nous ici.'],
+fKind:['回報類型','回报类型','Type','種類','유형','ประเภท','Loại','Jenis','Tipo','Type'],
+kWrong:['資料有誤','资料有误','Wrong info','情報の誤り','정보 오류','ข้อมูลผิด','Sai thông tin','Info salah','Datos erróneos','Info erronée'],
+kClosed:['已經停業','已经停业','Closed for good','閉店した','폐업','ปิดกิจการแล้ว','Đã đóng cửa','Sudah tutup','Cerrado definitivamente','Fermé définitivement'],
+kChanged:['營業時間或地址變了','营业时间或地址变了','Hours or address changed','営業時間・住所の変更','영업시간·주소 변경','เวลาเปิดหรือที่อยู่เปลี่ยน','Đổi giờ hoặc địa chỉ','Jam atau alamat berubah','Cambió horario o dirección','Horaires ou adresse modifiés'],
+kNew:['推薦新店','推荐新店','Suggest a new place','新しい店を推薦','새 가게 추천','แนะนำร้านใหม่','Giới thiệu quán mới','Sarankan tempat baru','Sugerir un local nuevo','Suggérer une adresse'],
+kOther:['其他','其他','Other','その他','기타','อื่น ๆ','Khác','Lainnya','Otro','Autre'],
+fNoShop:['（不指定店家／新店）','（不指定店家／新店）','(No place / new place)','（店を指定しない／新店）','(가게 미지정 / 새 가게)','(ไม่ระบุร้าน / ร้านใหม่)','(Không chọn quán / quán mới)','(Tanpa tempat / tempat baru)','(Ningún local / local nuevo)','(Aucune adresse / nouvelle)'],
+fName:['新店名稱','新店名称','New place name','新しい店名','새 가게 이름','ชื่อร้านใหม่','Tên quán mới','Nama tempat baru','Nombre del local','Nom de l’adresse'],
+fMsg:['說明','说明','Details','詳細','내용','รายละเอียด','Chi tiết','Rincian','Detalles','Détails'],
+fMsgPh:['例：週一其實有開，營業到晚上 8 點','例：周一其实有开，营业到晚上 8 点','e.g. They are actually open Mondays until 8 pm','例：月曜日も営業、20時まで','예: 월요일에도 영업, 오후 8시까지','เช่น วันจันทร์ก็เปิด ถึง 2 ทุ่ม','VD: Thứ Hai vẫn mở đến 8 giờ tối','mis. Senin sebenarnya buka sampai 20.00','p. ej., los lunes abren hasta las 20:00','ex. ouvert le lundi jusqu’à 20 h'],
+fContact:['聯絡方式（選填，只有站長看得到）','联系方式（选填，只有站长看得到）','Contact (optional, only the site owner sees it)','連絡先（任意・管理者のみ閲覧）','연락처 (선택, 운영자만 볼 수 있음)','ช่องทางติดต่อ (ไม่บังคับ เห็นเฉพาะผู้ดูแล)','Liên hệ (không bắt buộc, chỉ quản trị viên xem)','Kontak (opsional, hanya pengelola situs yang melihat)','Contacto (opcional, solo lo ve quien gestiona el sitio)','Contact (facultatif, réservé à la gestion du site)'],
+fSend:['送出回報','送出回报','Send','送信','보내기','ส่ง','Gửi','Kirim','Enviar','Envoyer'],
+fThanks:['謝謝！我們收到了，會再去確認。','谢谢！我们收到了，会再去确认。','Thanks! We got it and will check.','ありがとうございます！確認します。','감사합니다! 확인해 볼게요.','ขอบคุณ! ได้รับแล้ว จะตรวจสอบให้','Cảm ơn! Chúng tôi sẽ kiểm tra.','Terima kasih! Akan kami periksa.','¡Gracias! Lo revisaremos.','Merci ! Nous allons vérifier.'],
+fCheck:['請寫一下說明（至少 2 個字）。','请写一下说明（至少 2 个字）。','Please add a few words of detail.','詳細を入力してください。','내용을 입력해 주세요.','กรุณาใส่รายละเอียด','Vui lòng nhập chi tiết.','Mohon isi rinciannya.','Añade algún detalle, por favor.','Merci d’ajouter quelques détails.'],
+fWait:['你剛送出過，請等 30 秒再送。','你刚送出过，请等 30 秒再送。','You just sent one. Please wait 30 seconds.','先ほど送信しました。30秒待ってください。','방금 보냈어요. 30초 후 다시 시도해 주세요.','เพิ่งส่งไป รอ 30 วินาที','Bạn vừa gửi. Vui lòng đợi 30 giây.','Baru saja terkirim. Tunggu 30 detik.','Acabas de enviar uno. Espera 30 segundos.','Vous venez d’envoyer. Patientez 30 secondes.'],
+fSoon:['回報功能準備中，很快就能用。','回报功能准备中，很快就能用。','Reporting is being set up and will open soon.','報告機能は準備中です。まもなく使えます。','제보 기능을 준비 중이에요. 곧 열려요.','กำลังเตรียมระบบแจ้ง ใช้ได้เร็ว ๆ นี้','Tính năng báo cáo sắp ra mắt.','Fitur laporan segera hadir.','La función de avisos estará lista pronto.','Le signalement arrive bientôt.'],
 gTitle:['小遊戲','小游戏','Mini games','ミニゲーム','미니 게임','มินิเกม','Trò chơi nhỏ','Gim mini','Minijuegos','Mini-jeux'],
 gWheel:['🎡 今天吃什麼轉盤','🎡 今天吃什么转盘','🎡 Lunch wheel','🎡 今日のごはんルーレット','🎡 오늘 뭐 먹지 룰렛','🎡 วงล้อเลือกร้าน','🎡 Vòng quay chọn quán','🎡 Roda pilih makan','🎡 Ruleta de comida','🎡 Roue du repas'],
 gWheelD:['轉一下，讓命運決定吃哪間（會用你目前的篩選條件）。','转一下，让命运决定吃哪间（会用你目前的筛选条件）。','Spin and let fate pick (uses your current filters).','回して運命に任せよう（現在の絞り込み条件を使います）。','돌려서 운명에 맡겨 보세요(현재 필터 기준).','หมุนให้โชคชะตาเลือก (ใช้ตัวกรองปัจจุบัน)','Quay để số phận chọn (dùng bộ lọc hiện tại).','Putar dan biarkan takdir memilih (memakai filter saat ini).','Gira y deja que el destino elija (usa tus filtros actuales).','Tournez et laissez le destin choisir (selon vos filtres actuels).'],
@@ -1644,7 +1675,7 @@ function cardHTML(s,i){
     <p class="meta">${hoursHTML(s)}</p>
     <p class="meta">📍 ${s.full}</p>
     ${pl?`<p class="meta">💰 ${pl}</p>`:''}
-    <div class="acts"><button data-act="map">${t('viewmap')}</button><a href="${gmap(s)}" target="_blank" rel="noopener">${t('gmaps')}</a></div>
+    <div class="acts"><button data-act="map">${t('viewmap')}</button><a href="${gmap(s)}" target="_blank" rel="noopener">${t('gmaps')}</a><button data-act="fix">${t('fixBtn')}</button></div>
   </article>`}
 function render(fitMap=true){
   const vis=visible(),ids=new Set(vis.map(s=>s.id));
@@ -1661,7 +1692,7 @@ function mark(){
 }
 function fillInfo(){
   const s=byId[st.sel];if(!s)return;const pl=priceText(s),dl=dishLine(s),nl=noteLine(s);
-  info.innerHTML=`<button class="x" aria-label="×">×</button><h3>${s.name} <span class="tier">${tierText(s)}</span></h3>${isZh()?'':`<p>${s.py}</p>`}${dl?`<p>${dl}</p>`:''}${nl?`<p>${nl}</p>`:''}<p>${hoursHTML(s)}</p><p>📍 ${s.full}${pl?'<br>💰 '+pl:''}</p><div class="acts"><a href="${gmap(s)}" target="_blank" rel="noopener">${t('gmaps')}</a></div>`;
+  info.innerHTML=`<button class="x" aria-label="×">×</button><h3>${s.name} <span class="tier">${tierText(s)}</span></h3>${isZh()?'':`<p>${s.py}</p>`}${dl?`<p>${dl}</p>`:''}${nl?`<p>${nl}</p>`:''}<p>${hoursHTML(s)}</p><p>📍 ${s.full}${pl?'<br>💰 '+pl:''}</p><div class="acts"><a href="${gmap(s)}" target="_blank" rel="noopener">${t('gmaps')}</a><button data-act="fix" data-id="${s.id}">${t('fixBtn')}</button></div>`;
 }
 function select(id,o={}){
   st.sel=id;mark();
@@ -1673,8 +1704,8 @@ function select(id,o={}){
   if(o.mapView&&innerWidth<960)wrap.scrollIntoView({behavior:'smooth',block:'center'});
 }
 function hover(id){shops.forEach(s=>s.el.classList.toggle('hov',s.id===id));document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hov',+c.dataset.id===id))}
-info.addEventListener('click',e=>{if(e.target.classList.contains('x'))select(null)});
-listEl.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c||e.target.closest('a'))return;select(+c.dataset.id,{mapView:true})});
+info.addEventListener('click',e=>{if(e.target.classList.contains('x'))select(null);const f=e.target.closest('[data-act="fix"]');if(f)openFix(+f.dataset.id)});
+listEl.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c||e.target.closest('a'))return;if(e.target.closest('[data-act="fix"]'))return openFix(+c.dataset.id);select(+c.dataset.id,{mapView:true})});
 listEl.addEventListener('mouseover',e=>{const c=e.target.closest('.card');hover(c?+c.dataset.id:null)});
 listEl.addEventListener('mouseleave',()=>hover(null));
 
@@ -1804,6 +1835,7 @@ function renderReport(){
   const d=new Intl.DateTimeFormat(LANGS[li][2],{month:'numeric',day:'numeric'});
   const rows=reports.slice(0,15).map(r=>{const s=byId[r.shop_id];if(!s)return '';
     return `<li><b>${esc(s.name)}</b> <span class="amt">NT$${+r.amount}</span><br><span class="sub2">${r.dish?esc(r.dish)+' · ':''}${r.meal&&MEALS[r.meal]?MEALS[r.meal].e+' ':''}${d.format(new Date(r.created_at))}</span></li>`}).join('');
+  renderFb();
   $('#r-list').innerHTML=rows?`<ul class="rlist">${rows}</ul>`:`<p class="lead">${t('rNone')}</p>`;
 }
 $('#r-form').addEventListener('submit',async e=>{
@@ -1826,6 +1858,49 @@ $('#r-form').addEventListener('submit',async e=>{
     $('#r-amt').value='';$('#r-dish').value='';
     applyReports();
   }catch(err){bad('rErr');msg.textContent+=' ['+err.message+']'}
+});
+
+/* ---------- 店家資訊回報（存到 Supabase 的 feedback 表；表還沒建好時會顯示「準備中」） ---------- */
+const FKINDS=['wrong','closed','changed','newshop','other'],FKL={wrong:'kWrong',closed:'kClosed',changed:'kChanged',newshop:'kNew',other:'kOther'};
+let fbOK=null;
+async function checkFb(){
+  if(!SB_ON){fbOK=false;return}
+  try{const r=await fetch(`${SB_URL}/rest/v1/feedback?select=id&limit=0`,{headers:{apikey:SB_KEY}});fbOK=r.status!==404}catch(e){fbOK=true}
+  if(page==='report')renderFb();
+}
+function renderFb(){
+  const ks=$('#f-kind'),ck=ks.value;
+  ks.innerHTML=FKINDS.map(k=>`<option value="${k}">${t(FKL[k])}</option>`).join('');ks.value=ck||'wrong';
+  const ss=$('#f-shop'),cs=ss.value;
+  ss.innerHTML=`<option value="">${t('fNoShop')}</option>`+shops.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');ss.value=cs;
+  $('#f-msg').placeholder=t('fMsgPh');
+  $('#f-namewrap').hidden=ks.value!=='newshop';
+  $('#f-soon').hidden=fbOK!==false;$('#f-soon').textContent=t('fSoon');
+  $('#f-form').hidden=fbOK===false;
+}
+$('#f-kind').addEventListener('change',()=>{$('#f-namewrap').hidden=$('#f-kind').value!=='newshop'});
+function openFix(id){
+  showPage('report');
+  $('#f-kind').value='wrong';if(id!=null&&byId[id])$('#f-shop').value=String(id);
+  $('#f-namewrap').hidden=true;$('#f-out').textContent='';
+  setTimeout(()=>{$('#f-top').scrollIntoView({behavior:'smooth',block:'start'});$('#f-msg').focus({preventScroll:true})},60);
+}
+$('#f-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const out=$('#f-out'),bad=k=>{out.textContent=t(k);out.className='msg bad'};
+  const kind=$('#f-kind').value,sv=$('#f-shop').value,msg=$('#f-msg').value.trim().slice(0,500);
+  const name=$('#f-name').value.trim().slice(0,80),contact=$('#f-contact').value.trim().slice(0,100);
+  if(msg.length<2)return bad('fCheck');
+  if(Date.now()-lsGet('hl-fb-last',0)<30000)return bad('fWait');
+  const s=sv===''?null:byId[+sv];
+  const row={kind,shop_id:s?s.id:null,shop_name:s?s.name.slice(0,80):(name||null),message:msg,contact:contact||null};
+  try{
+    const r=await fetch(`${SB_URL}/rest/v1/feedback`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)});
+    if(!r.ok)throw new Error(r.status);
+    lsSet('hl-fb-last',Date.now());
+    out.textContent=t('fThanks');out.className='msg ok';
+    $('#f-msg').value='';$('#f-name').value='';$('#f-contact').value='';
+  }catch(err){bad('rErr');out.textContent+=' ['+err.message+']'}
 });
 
 /* ---------- 小遊戲 ---------- */
@@ -1938,7 +2013,7 @@ window.onLang=()=>{
 };
 
 /* 啟動 */
-loadReports();
+loadReports();checkFb();
 if(SB_ON)setInterval(loadReports,60000);
 
 </script>
