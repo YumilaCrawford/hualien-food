@@ -838,6 +838,11 @@ douhuataro:['豆花、芋圓、芋泥','豆花、芋圆、芋泥','tofu pudding,
 chaixiancao:['柴燒仙草、紅豆湯、綠豆湯','柴烧仙草、红豆汤、绿豆汤','wood-fired grass jelly, red bean soup & mung bean soup','薪火炊きの仙草ゼリー・小豆スープ・緑豆スープ','장작불 선초 젤리·팥죽·녹두탕','เฉาก๊วยต้มฟืน ซุปถั่วแดง ซุปถั่วเขียว','sương sáo nấu củi, chè đậu đỏ & chè đậu xanh','cincau masak kayu bakar, sup kacang merah & sup kacang hijau','gelatina de hierba cocida a leña, sopa de judía roja y sopa de judía mungo','gelée d’herbe cuite au feu de bois, soupe de haricots rouges et soupe de haricots mungo'],
 dripcroissant:['手沖咖啡、自家烘豆、現烤可頌','手冲咖啡、自家烘豆、现烤可颂','pour-over coffee, house-roasted beans & fresh croissants','ハンドドリップコーヒー・自家焙煎豆・焼きたてクロワッサン','핸드드립 커피·자가 로스팅 원두·갓 구운 크루아상','กาแฟดริป เมล็ดคั่วเอง ครัวซองต์อบสด','cà phê pha phin giấy, hạt rang tại chỗ & croissant nướng mới','kopi seduh manual, biji sangrai sendiri & croissant segar','café de filtro, grano tostado en casa y cruasanes recién hechos','café filtre, grains torréfiés maison et croissants tout juste sortis du four'],
 });
+Object.assign(D,{
+jianjiaomifen:['韭菜煎餃、炒米粉、剝皮辣椒抓餅','韭菜煎饺、炒米粉、剥皮辣椒抓饼','chive pan-fried dumplings, fried rice noodles & pickled-chili flatbread','ニラ焼き餃子・焼きビーフン・唐辛子漬け入りパイ餅','부추 군만두·볶음 쌀국수·고추절임 전병','เกี๊ยวทอดกุยช่าย หมี่ผัด แป้งทอดพริกดอง','há cảo chiên hẹ, bún gạo xào & bánh kếp ớt ngâm','pangsit goreng kucai, bihun goreng & roti lapis cabai acar','empanadillas fritas de cebollino, fideos de arroz salteados y torta con chile encurtido','raviolis grillés à la ciboule, vermicelles de riz sautés et galette au piment mariné'],
+chickenbento:['土雞便當、烤雞翅便當、現炒青菜','土鸡便当、烤鸡翅便当、现炒青菜','free-range chicken lunchbox, grilled wing lunchbox & stir-fried greens','地鶏弁当・手羽焼き弁当・青菜炒め','토종닭 도시락·닭날개구이 도시락·채소볶음','ข้าวกล่องไก่บ้าน ข้าวกล่องปีกไก่ย่าง ผักผัด','cơm hộp gà ta, cơm hộp cánh gà nướng & rau xào','nasi kotak ayam kampung, nasi kotak sayap panggang & sayur tumis','fiambrera de pollo de corral, fiambrera de alitas a la parrilla y verduras salteadas','boîte-repas au poulet fermier, boîte-repas aux ailes grillées et légumes sautés'],
+migao:['筒仔米糕、四神湯','筒仔米糕、四神汤','tube-steamed sticky rice & four-herb soup','筒おこわ・四神湯','통 찹쌀밥·사신탕','ข้าวเหนียวนึ่งกระบอก ซุปสี่สมุนไพร','xôi hấp ống & canh tứ thần','nasi ketan kukus tabung & sup empat herba','arroz glutinoso al vapor en tubo y sopa de cuatro hierbas','riz gluant vapeur en tube et soupe aux quatre herbes'],
+});
 /* [店名, 拼音, 地址, 營業時間, 公休(0=日…6=六), 補充說明key, 餐別, 價位級, 菜名keys, 備註keys, 價格項, 緯度, 經度, 價位概估?]
    價格項：['d',菜名key,金額,單位key] / ['k',價格key,金額] */
 const RAW=[
@@ -1476,6 +1481,26 @@ const RAW=[
 ['吉野咖啡','Yoshino Coffee','成功街206號','09:00–16:00（週六、日 10:30–17:00）',[],'','S',[2],['handdrip'],[],[],23.97306,121.60556,1],
 ['朝露珈琲 Asatsuyu','Asatsuyu Coffee Roaster','林森路205號','11:00–18:00',[1],'','S',[2],['handdrip'],[],[],23.97844,121.60069,1],
 ['喵café 自家烘焙館','Miao Café Roastery','忠義二街53-3號','09:00–17:00',[],'','S',[2],['coffeedessert'],[],[],23.99519,121.63194,1],
+['崇德微笑早餐','Chongde Smile Breakfast','秀林鄉崇德村','03:00–11:15',[],'','B',[1],['jianjiaomifen'],['checkpage'],[],24.16706,121.65369,1],
+['藍藍飲食店','Lanlan Eatery (Fushi)','秀林鄉富世路272號','11:00–14:00, 17:30–19:00（週一 09:00–14:00, 17:30–19:00）',[2,3],'','LD',[2],['stirfry','mambofish'],[],[],24.15419,121.62256,1],
+['太魯閣一家村食堂','Taroko Yijiacun Canteen','秀林鄉富世256號','10:00–13:00',[1],'','L',[1],['chickenbento'],[],[],24.15394,121.62331,1],
+['太魯閣大眾餐廳','Taroko Dazhong Restaurant','秀林鄉富世275-1號','09:30–15:00',[],'','L',[2],['stirfry'],[],[],24.15506,121.62231,1],
+['順興海產店','Shunxing Seafood (Heping)','秀林鄉和平路一段89號','11:00–20:00',[],'','LD',[2],['seafood'],[],[],24.31006,121.74744,1],
+['巴奇克竹坊','Bakik Bamboo House (Jingmei)','秀林鄉景美村','11:30–20:00',[],'','LD',[2],['trukumeal'],[],[],24.08231,121.60869,1],
+['伊敏風味餐','Yimin Indigenous Set Meals','秀林鄉4之1號','10:00–21:00',[],'','LD',[2],['trukumeal'],[],[],24.06181,121.59819,1],
+['山腳下居酒屋','Shanjiaoxia Izakaya (Jiamin)','秀林鄉佳民村佳民109之12號','11:00–13:30, 17:00–19:30',[2,3],'','LD',[2],['izakaya','sashimi'],[],[],24.04894,121.59556,1],
+['貓尾巴咖啡','Cat Tail Café (Tongmen)','秀林鄉銅門村7鄰9號','12:00–18:00',[1,2],'','LS',[2],['coffeedessert','minihotpot'],[],[],23.95681,121.50006,1],
+['漁港食堂','Fishing Harbor Canteen (Fengbin)','豐濱鄉灣96號','10:00–15:00',[],'','L',[2],['seafood','sashimi'],[],[],23.49219,121.50594,1],
+['達基力部落屋・田媽媽','Dakili Tribal House (Chongde)','秀林鄉崇德村96號','10:00–15:00',[],'','L',[2],['trukumeal'],[],[],24.15794,121.64994,1],
+['米糕扛報紙','Migao Kang Baozhi','成功街210號','11:00–19:30',[],'','LD',[1],['migao'],[],[],23.97319,121.60569,1],
+['周記筒仔米糕','Zhou’s Tube Rice Cake','南京街195號','11:00–21:00',[],'','LD',[1],['migao'],[],[],23.97469,121.60644,1],
+['蘇記美食館','Su’s Eatery (Ji’an)','吉安鄉自立路2號之1','11:00–14:00, 17:00–20:00',[3],'','LD',[1],['lurou','seafood'],[],[],23.98544,121.59544,1],
+['明昇水煎包','Mingsheng Pan-fried Buns','府前路73號','05:00–11:30',[4],'','B',[1],['shuijian'],[],[],24.00481,121.61869,1],
+['賴記池上飯包','Lai’s Chishang Lunchbox','吉安鄉建國路一段54號','10:00–13:30, 16:00–19:00',[0,6],'','LD',[1],['bentoport'],[],[],23.98531,121.59481,1],
+['瑄品關山便當','Xuanpin Guanshan Lunchbox','吉安鄉建國路一段50號','10:00–14:00, 16:00–19:00',[0],'','LD',[1],['bentoport'],[],[],23.98531,121.59506,1],
+['蓮香苡麵店','Lianxiangyi Noodles','南京街270號','11:30–13:30, 17:00–20:00（週六 11:00–13:30, 17:00–20:00）',[0,4],'','LD',[1],['majiangmian'],[],[],23.97481,121.60681,1],
+['劉姥姥麵店','Grandma Liu Noodles','華廈街61之1號','11:00–14:00, 17:00–20:00',[0,1],'','LD',[1],['majiangmian'],[],[],24.00569,121.62131,1],
+['古早麵（進豐街）','Guzao Noodles (Jinfeng St)','進豐街58號','17:30–22:00',[0,6],'','D',[1],['yimian'],[],[],23.98569,121.60694,1],
 ];
 
 </script>
