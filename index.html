@@ -793,6 +793,12 @@ renlinoodle:['燒肉丸子麵、肉燥拉麵、滷肉飯','烧肉丸子面、肉
 bagelbake:['貝果、鹽奶油捲、冰心軟法','贝果、盐奶油卷、冰心软法','bagels, salted butter rolls & chilled cream-filled soft baguettes','ベーグル・塩バターパン・冷やしクリームフランス','베이글·소금빵·크림 소프트 바게트','เบเกิล ขนมปังเนยเกลือ บาแก็ตนุ่มไส้ครีมเย็น','bánh bagel, bánh bơ muối & bánh mì mềm nhân kem lạnh','bagel, roti mentega asin & baguette lembut isi krim dingin','bagels, panecillos de mantequilla salada y baguette blanda con crema fría','bagels, petits pains au beurre salé et baguette moelleuse à la crème fraîche'],
 twmacaron:['台式馬卡龍、芋頭布丁、古早味麵包','台式马卡龙、芋头布丁、古早味面包','Taiwanese-style macarons, taro pudding & old-style breads','台湾式マカロン・タロイモプリン・昔ながらのパン','대만식 마카롱·타로 푸딩·옛날 빵','มาการองสไตล์ไต้หวัน พุดดิ้งเผือก ขนมปังแบบดั้งเดิม','macaron kiểu Đài, pudding khoai môn & bánh mì truyền thống','makaron gaya Taiwan, puding talas & roti jadul','macarons a la taiwanesa, pudín de taro y panes tradicionales','macarons à la taïwanaise, flan au taro et pains à l’ancienne'],
 });
+Object.assign(D,{
+lambnoodle:['紅燒牛肉麵、羊肉麵、牛肉湯飯','红烧牛肉面、羊肉面、牛肉汤饭','braised beef noodles, lamb noodles & beef soup rice','紅焼牛肉麺・羊肉麺・牛肉スープご飯','홍샤오 우육면·양고기 국수·소고기 국밥','บะหมี่เนื้อตุ๋น บะหมี่เนื้อแกะ ข้าวต้มเนื้อ','mì bò kho, mì thịt cừu & cơm canh bò','mi sapi semur, mi kambing & nasi sup sapi','fideos de ternera guisada, fideos de cordero y arroz en caldo de ternera','nouilles au bœuf braisé, nouilles à l’agneau et riz au bouillon de bœuf'],
+redbeancake:['紅豆餅、奶油餅、蘿蔔絲餅','红豆饼、奶油饼、萝卜丝饼','wheel cakes: red bean, custard & shredded radish','今川焼き：あんこ・カスタード・大根','풀빵: 팥·커스터드·무채','ขนมล้อรถ ไส้ถั่วแดง คัสตาร์ด หัวไชเท้า','bánh bánh xe: đậu đỏ, kem trứng & củ cải','kue roda: kacang merah, custard & lobak','pastelitos de rueda: judía roja, crema y rábano','galettes en roue : haricot rouge, crème pâtissière et radis'],
+shuijiao:['水餃、乾麵、酸辣湯','水饺、干面、酸辣汤','boiled dumplings, dry noodles & hot-and-sour soup','水餃子・和え麺・酸辣湯','물만두·비빔국수·산라탕','เกี๊ยวต้ม บะหมี่แห้ง ซุปเปรี้ยวเผ็ด','sủi cảo luộc, mì khô & canh chua cay','pangsit rebus, mi kering & sup asam pedas','empanadillas hervidas, fideos secos y sopa agripicante','raviolis bouillis, nouilles sèches et soupe aigre-piquante'],
+lemonice:['手工檸檬汁、三豆冰、花生紅豆牛奶冰','手工柠檬汁、三豆冰、花生红豆牛奶冰','fresh lemon juice, three-bean ice & peanut-red-bean milk ice','手搾りレモンジュース・三種豆のかき氷・ピーナッツ小豆ミルク氷','수제 레몬주스·삼두빙수·땅콩팥 우유빙수','น้ำมะนาวคั้นสด น้ำแข็งไสถั่วสามอย่าง น้ำแข็งนมถั่วลิสงถั่วแดง','nước chanh tươi, đá bào ba loại đậu & đá sữa đậu phộng đậu đỏ','jus lemon segar, es tiga kacang & es susu kacang tanah kacang merah','limonada natural, hielo de tres legumbres y hielo con leche, cacahuete y judía roja','citronnade maison, glace pilée aux trois haricots et glace lait-arachide-haricot rouge'],
+});
 /* [店名, 拼音, 地址, 營業時間, 公休(0=日…6=六), 補充說明key, 餐別, 價位級, 菜名keys, 備註keys, 價格項, 緯度, 經度, 價位概估?]
    價格項：['d',菜名key,金額,單位key] / ['k',價格key,金額] */
 const RAW=[
@@ -1321,6 +1327,26 @@ const RAW=[
 ['禾太製菓','Hetai Bakery','吉安鄉建國路一段53之3號','15:00–22:00',[5],'','S',[1],['croissant'],[],[],23.98494,121.59494,1],
 ['麥造烘焙 貝果專賣店','Maizao Bagels','新城鄉福德路1-1號','13:30–18:00',[],'','S',[1],['bagelbake'],['checkpage'],[],24.01606,121.61044,1],
 ['亞信烘焙坊','Yaxin Bakery','吉安鄉吉興路一段77號','08:00–22:00',[],'','BS',[1],['twmacaron'],[],[],23.97056,121.57744,1],
+['饗吃牛肉麵・羊肉麵','Xiangchi Beef & Lamb Noodles','明義街13號','11:00–20:00',[4],'','LD',[1],['lambnoodle'],[],[],23.97269,121.60856,1],
+['為什麽牛私廚麵坊','Weishenmeniu Beef Noodles','林森路361巷3弄12號','11:30–20:30',[1],'','LD',[1,2],['beefnoodle'],[],[],23.98181,121.60369,1],
+['嘉惠麵店','Jiahui Noodle Shop','吉安鄉中正路二段284號','11:00–14:00, 17:00–20:30',[0],'','LD',[1],['ganmian','lurou'],[],[],23.95631,121.58431,1],
+['Coffee Flash 快閃咖啡（站前店）','Coffee Flash (Station)','國聯一路83號1樓','08:00–16:00',[3],'','BS',[1],['handdrip'],['takeaway'],[],23.99169,121.60294,1],
+['葉珍水餃','Yezhen Dumplings','中山路710號','11:00–13:30, 17:00–20:00',[],'','LD',[1],['shuijiao','ganmian'],[],[],23.99506,121.59556,1],
+['晴光紅豆餅','Qingguang Red Bean Cakes','民國路30號','11:30–19:30',[1],'','S',[1],['redbeancake'],['cashonly','takeaway'],[],23.97844,121.60531,1],
+['豆豆車輪餅','Doudou Wheel Cakes','國富二街202號','13:00–20:00',[],'','S',[1],['redbeancake'],['takeaway'],[],23.99244,121.59294,1],
+['花媽紅豆餅（富強店）','Huama Red Bean Cakes (Fuqiang)','富強路207號','13:30–21:30',[0,6],'','S',[1],['redbeancake'],['takeaway'],[],23.99856,121.59831,1],
+['東西南北小吃店','Dongxinanbei Eatery','吉安鄉中山路三段110號','11:00–13:30, 17:00–19:00',[],'','LD',[1],['handdumpling'],[],[],23.97606,121.57419,1],
+['進來吧','Jinlaiba Café','壽豐鄉壽豐路一段90號','11:30–18:00（週二 11:30–17:30）',[3,4],'','S',[2],['coffeedessert'],[],[],23.86931,121.51031,1],
+['麵對餡食','Miandui Xianshi Noodles','瑞穗鄉中正北路一段40號','11:00–14:00, 17:00–20:00',[3],'','LD',[1],['yulimian','shuijiao'],[],[],23.49844,121.37731,1],
+['花蓮阿嬤的玉里麵','Grandma’s Yuli Noodles','玉里鎮中華路273號','08:30–13:30',[0],'','BL',[1],['yulimian','lurou'],[],[],23.34019,121.31606,1],
+['璞石閣玉里麵','Pushige Yuli Noodles','玉里鎮中正路120號','10:30–20:00',[],'','LD',[1],['yulimian'],[],[],23.33431,121.31556,1],
+['米鹿早餐','Milu Breakfast','吉安鄉東海十街156巷83號','06:00–11:00',[1],'','B',[1],['danbing'],[],[],23.95756,121.59444,1],
+['巷弄七號','Xianglong No. 7 Breakfast','吉安鄉明太街18巷7號','06:00–11:00',[1],'','B',[1],['danbing'],['bookahead'],[],23.99106,121.56944,1],
+['大碗公冰甜品（博愛店）','Dawangong Ice (Bo’ai)','博愛街170號','11:00–22:00',[],'','S',[1],['fruitice'],[],[],23.97844,121.60569,1],
+['明新冰菓店','Mingxin Ice Shop','民國路32號','11:00–22:00（週日 13:00–22:00）',[],'','S',[1],['lemonice'],[],[],23.97869,121.60544,1],
+['玉里橋頭麵','Yuli Qiaotou Noodles','玉里鎮中正路126號','17:30–21:00',[3,4],'','D',[1],['yulimian'],[],[],23.33469,121.31544,1],
+['孔記牛排牛肉麵','Kongji Beef Noodles','中興路253號','11:00–12:50, 17:00–18:50（週六 11:00–12:50）',[0],'','LD',[2],['beefnoodle'],['checkpage'],[],23.99719,121.62194,1],
+['take a bread（光復店）','take a bread (Guangfu St)','光復街91號','09:00–17:00',[2],'','BL',[2],['brunch'],['bookahead'],[],23.97931,121.60556,1],
 ];
 
 </script>
