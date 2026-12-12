@@ -806,6 +806,12 @@ duckbraise:['煙燻鴨舌、滷鴨腳、鴨肩胛骨','烟熏鸭舌、卤鸭脚�
 sichuannoodle:['四川擔擔麵、紅油抄手、麻醬麵','四川担担面、红油抄手、麻酱面','Sichuan dandan noodles, chili-oil wontons & sesame noodles','四川担担麺・紅油ワンタン・胡麻だれ麺','쓰촨 탄탄면·홍유 완탕·마장면','บะหมี่ตันตันเสฉวน เกี๊ยวน้ำมันพริก บะหมี่งา','mì Đam Đam Tứ Xuyên, hoành thánh dầu ớt & mì sốt mè','mi dandan Sichuan, pangsit minyak cabai & mi wijen','fideos dandan de Sichuan, wantanes en aceite de chile y fideos con sésamo','nouilles dandan du Sichuan, raviolis à l’huile pimentée et nouilles au sésame'],
 majiangmian:['麻醬麵、湯麵、滷味小菜','麻酱面、汤面、卤味小菜','sesame-paste noodles, soup noodles & braised side dishes','胡麻だれ麺・湯麺・煮込み小皿','마장면·탕면·조림 반찬','บะหมี่ซอสงา บะหมี่น้ำ เครื่องเคียงพะโล้','mì sốt mè, mì nước & món kho ăn kèm','mi saus wijen, mi kuah & lauk semur','fideos con pasta de sésamo, fideos en sopa y guarniciones guisadas','nouilles à la pâte de sésame, nouilles en soupe et accompagnements braisés'],
 });
+Object.assign(D,{
+wontonmian:['餛飩白麵、控肉飯、滷肉飯','馄饨白面、控肉饭、卤肉饭','wonton noodles, braised pork belly rice & minced pork rice','ワンタン麺・豚角煮飯・魯肉飯','완탕면·동파육 덮밥·루러우판','บะหมี่เกี๊ยว ข้าวหมูสามชั้นตุ๋น ข้าวหมูสับพะโล้','mì hoành thánh, cơm thịt ba chỉ kho & cơm thịt băm kho','mi pangsit, nasi perut babi semur & nasi babi cincang','fideos con wantán, arroz con panceta guisada y arroz con cerdo picado','nouilles aux raviolis, riz au porc braisé et riz au porc haché'],
+almondtea:['油條蛋餅、古早味杏仁茶、蘿蔔糕','油条蛋饼、古早味杏仁茶、萝卜糕','fried-dough egg crepe, old-style almond tea & turnip cake','揚げパン入り卵クレープ・昔ながらの杏仁茶・大根餅','유탸오 계란전병·옛날식 아몬드차·무떡','เครปไข่ปาท่องโก๋ ชาอัลมอนด์แบบโบราณ ขนมผักกาด','bánh trứng cuộn quẩy, trà hạnh nhân kiểu xưa & bánh củ cải','krep telur cakwe, teh almond klasik & kue lobak','crepe de huevo con churro chino, té de almendra tradicional y pastel de nabo','crêpe à l’œuf et beignet chinois, thé aux amandes à l’ancienne et gâteau de navet'],
+friedrice:['炒飯、炒麵、什錦湯麵','炒饭、炒面、什锦汤面','fried rice, fried noodles & mixed soup noodles','チャーハン・焼きそば・五目湯麺','볶음밥·볶음면·모둠 탕면','ข้าวผัด บะหมี่ผัด บะหมี่น้ำรวมมิตร','cơm chiên, mì xào & mì nước thập cẩm','nasi goreng, mi goreng & mi kuah campur','arroz frito, fideos salteados y sopa de fideos mixta','riz sauté, nouilles sautées et soupe de nouilles garnie'],
+kstew:['泡菜豆腐鍋、大醬牛肉鍋、韓式炸醬麵','泡菜豆腐锅、大酱牛肉锅、韩式炸酱面','kimchi tofu stew, doenjang beef stew & jjajangmyeon','キムチスンドゥブ・テンジャン牛肉チゲ・ジャージャー麺','김치 순두부찌개·된장 소고기찌개·짜장면','ซุปเต้าหู้กิมจิ ซุปเต้าเจี้ยวเนื้อ จาจังมยอน','lẩu đậu phụ kim chi, canh tương bò & mì tương đen','sup tahu kimchi, sup doenjang sapi & jjajangmyeon','guiso de tofu con kimchi, guiso de doenjang con ternera y jjajangmyeon','ragoût de tofu au kimchi, ragoût de doenjang au bœuf et jjajangmyeon'],
+});
 /* [店名, 拼音, 地址, 營業時間, 公休(0=日…6=六), 補充說明key, 餐別, 價位級, 菜名keys, 備註keys, 價格項, 緯度, 經度, 價位概估?]
    價格項：['d',菜名key,金額,單位key] / ['k',價格key,金額] */
 const RAW=[
@@ -1375,6 +1381,22 @@ const RAW=[
 ['福華麵店','Fuhua Noodle Shop','鳳林鎮光復路36號','05:30–14:00（週二 05:00–14:00）',[1],'','BL',[1],['yulimian','biandou'],[],[],23.74869,121.45081,1],
 ['富田謝記麵店','Futian Xie Ji Noodles','光復鄉富田二街33號','11:00–20:30',[],'','LD',[1],['majiangmian'],['checkpage'],[],23.65881,121.45044,1],
 ['古早味小吃（北埔）','Old-style Eatery (Beipu)','新城鄉北埔路169號','05:00–15:00（週三、四 06:00–15:00）',[2,6],'','BL',[1],['majiangmian'],[],[],24.03206,121.60456,1],
+['鍋家','Guojia Hotpot','國聯三路25號','11:30–14:00, 17:00–22:00（週六、日 11:30–22:00）',[],'','LD',[2],['minihotpot'],[],[],23.99119,121.60369,1],
+['饗泰多 花蓮遠百店','Siam More (Far Eastern Dept. Store)','和平路581號遠東百貨花蓮店2樓','11:30–15:00, 17:30–21:30（週六、日 11:00–16:00, 17:00–21:30）',[],'','LD',[2],['thaifood'],[],[],23.97819,121.59956,1],
+['鳳林牛媽媽麵店','Niu Mama Noodles (Fenglin)','鳳林鎮中正路二段197號','11:00–14:00, 17:00–20:00',[4,5,6],'','LD',[1],['beefnoodle'],['checkpage'],[],23.74894,121.44981,1],
+['曉慧美食麵館','Xiaohui Noodle House','光復鄉中山路二段318號','11:00–18:00',[],'','LD',[1],['wontonmian'],[],[],23.66706,121.42431,1],
+['家意食坊','Jiayi Kitchen','建國路二段578號','11:00–14:00, 17:00–20:00（週日 11:00–14:00, 17:00–19:00）',[],'','LD',[1],['guoshao'],[],[],23.99394,121.57194,1],
+['廖早點','Liao Breakfast','吉安鄉海岸路673號','04:30–10:40',[0,6],'','B',[1],['danbing'],[],[],23.93956,121.58656,1],
+['南埔超大鍋貼早點','Nanpu Giant Potstickers Breakfast','吉安鄉南埔八街189號','05:30–11:30',[0],'','B',[1],['shaobing','guotie'],[],[],23.96694,121.58906,1],
+['杏仁茶早餐','Almond Tea Breakfast','吉安鄉建國路二段295-2號','06:00–11:00',[3],'','B',[1],['almondtea'],['takeaway'],[],23.99356,121.57269,1],
+['湘念快炒','Xiangnian Stir-fry','林森路37號','11:00–14:00, 17:00–21:00（週五、六 11:00–14:00, 17:00–22:00）',[],'','LD',[2],['stirfry'],['checkpage'],[],23.97569,121.59681,1],
+['吳記麵店','Wu Ji Noodle Shop','德安一街83號','10:30–13:00, 17:00–19:00',[0],'','LD',[1],['friedrice'],[],[],23.97319,121.59506,1],
+['黃手功小炒','Huang Handmade Stir-fry','中福路46號','17:00–20:30',[0,6],'','D',[1],['friedrice'],[],[],23.97044,121.60344,1],
+['花蓮老伯炒飯','Old Uncle Fried Rice','中山路458之1號','11:00–01:30',[],'','LDS',[1],['friedrice'],['latenight'],[],23.98844,121.60069,1],
+['小和山谷','Xiaohe Valley','壽豐鄉壽文路43號','10:00–17:00',[],'','BL',[2],['curry','souffle'],['noreserve'],[],23.87556,121.51319,1],
+['吉安玉里麵','Ji’an Yuli Noodles','吉安鄉仁里五街157號','11:00–13:30, 17:30–19:30（週一、五 11:00–17:00）',[0,6],'','LD',[1],['yulimian'],[],[],23.96944,121.58731,1],
+['咖多喜咖哩','Kaduoxi Curry','林森路196巷4號','11:00–14:00, 17:30–20:30',[4],'','LD',[2],['curry'],[],[],23.97969,121.60394,1],
+['沐食堂','Mok Sikdang Korean','博愛街76號','11:50–14:30, 17:00–21:00',[3,4],'','LD',[2],['kstew'],[],[],23.97544,121.60806,1],
 ];
 
 </script>
