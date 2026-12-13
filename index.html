@@ -950,6 +950,12 @@ cheesedanbing:['起司淋醬酥皮蛋餅、手工水煎包','起司淋酱酥皮�
 seafoodricenoodle:['炒麵、海鮮米粉湯、牛肉麵','炒面、海鲜米粉汤、牛肉面','fried noodles, seafood rice-noodle soup, beef noodles','焼きそば・海鮮ビーフンスープ・牛肉麺','볶음면·해물 쌀국수탕·우육면','บะหมี่ผัด ก๋วยเตี๋ยวเส้นหมี่ทะเล บะหมี่เนื้อ','mì xào, bún gạo hải sản, mì bò','mi goreng, sup bihun seafood, mi daging sapi','fideos salteados, sopa de fideos de arroz con marisco, fideos con ternera','nouilles sautées, soupe de vermicelles aux fruits de mer, nouilles au bœuf'],
 pigfeetchangjie:['滷豬腳、腸結、苦瓜鑲肉湯','卤猪脚、肠结、苦瓜镶肉汤','braised pork knuckle, knotted intestine, stuffed bitter melon soup','豚足煮込み・腸結び・ゴーヤの肉詰めスープ','족발 조림·매듭 곱창·여주 고기소 수프','ขาหมูตุ๋น ไส้หมูผูกปม ซุปมะระยัดไส้','chân giò kho, lòng thắt nút, canh khổ qua nhồi thịt','kaki babi rebus, usus simpul, sup pare isi daging','codillo estofado, tripa anudada, sopa de melón amargo relleno','jarret de porc braisé, tripes nouées, soupe de margose farcie'],
 });
+Object.assign(D,{
+katsucurry:['炸豬排咖哩飯','炸猪排咖喱饭','pork cutlet curry rice','カツカレー','돈가스 카레라이스','ข้าวแกงกะหรี่หมูทอด','cơm cà ri thịt heo chiên xù','nasi kari katsu babi','arroz con curry y chuleta empanada','riz au curry et escalope de porc panée'],
+thaimoon:['泰式料理：打拋豬、月亮蝦餅','泰式料理：打抛猪、月亮虾饼','Thai food: basil pork, moon shrimp cake','タイ料理：ガパオ豚・エビのすり身揚げ','태국 요리: 팟 카파오 돼지고기·문 새우전','อาหารไทย ผัดกะเพราหมู ทอดมันกุ้ง','món Thái: thịt heo xào lá é, bánh tôm mặt trăng','masakan Thailand: babi kemangi, kue udang bulan','comida tailandesa: cerdo con albahaca, tortita de gambas','cuisine thaïe : porc au basilic, galette de crevettes'],
+vegpho:['素食越南河粉、越式素食','素食越南河粉、越式素食','vegetarian pho, Vietnamese vegetarian dishes','ベジタリアンフォー・ベトナム風精進料理','채식 쌀국수·베트남식 채식','เฝอมังสวิรัติ อาหารเจสไตล์เวียดนาม','phở chay, món chay kiểu Việt','pho vegetarian, hidangan vegetarian Vietnam','pho vegetariano, platos vegetarianos vietnamitas','pho végétarien, plats végétariens vietnamiens'],
+vegteppannoodle:['素食鐵板麵、鍋燒拉麵','素食铁板面、锅烧拉面','vegetarian iron-plate noodles, hot-pot ramen','精進鉄板麺・鍋焼きラーメン','채식 철판면·냄비 라멘','บะหมี่กระทะร้อนมังสวิรัติ ราเมนหม้อร้อน','mì chảo gang chay, mì ramen nồi nóng','mi hotplate vegetarian, ramen panci panas','fideos vegetarianos a la plancha, ramen en olla','nouilles végétariennes sur plaque, ramen en marmite'],
+});
 /* [店名, 拼音, 地址, 營業時間, 公休(0=日…6=六), 補充說明key, 餐別, 價位級, 菜名keys, 備註keys, 價格項, 緯度, 經度, 價位概估?]
    價格項：['d',菜名key,金額,單位key] / ['k',價格key,金額] */
 const RAW=[
@@ -1786,6 +1792,14 @@ const RAW=[
 ['早醒早餐店','Zaoxing Breakfast (Xiulin)','秀林鄉秀林村治路41之1號','08:00–13:30（週二 08:00–17:00；週六 08:00–14:00）',[1],'','BL',[1],['cheesedanbing'],[],[],24.129371,121.6355852,1],
 ['口上小吃','Koushang Eatery (Fengbin)','豐濱鄉三民路41號','09:00–18:30',[],'','LD',[1],['seafoodricenoodle'],[],[],23.5984297,121.5215446,1],
 ['滿妹豬腳','Manmei Pork Knuckle (Fenglin)','鳳林鎮萬森路10號','10:30–18:00',[],'','LD',[2],['pigfeetchangjie'],[],[],23.7133944,121.4207886,1],
+['京郁和風拉麵','Jingyu Japanese Ramen','建國路二段508號','11:00–14:00, 17:00–20:30',[1],'','LD',[1],['ramen'],[],[],23.9935927,121.5731559,1],
+['餵咖哩 WAIT CURRY','Wait Curry','富強路7號','11:30–14:00, 17:00–20:00',[0,6],'','LD',[1],['katsucurry'],[],[],23.9951952,121.5957528,1],
+['泰宜味食館','Taiyiwei Thai Kitchen (Ji’an)','吉安鄉中山路一段152號','11:00–14:00, 17:00–21:00',[],'','LD',[1],['thaimoon'],[],[],23.9681333,121.5872278,1],
+['福幸台越素食館','Fuxing Taiwanese-Vietnamese Vegetarian (Ji’an)','吉安鄉中正路一段20號','08:00–14:00',[0,1,2],'','BL',[1],['vegpho'],['checkpage'],[],23.9683227,121.593782,1],
+['呷犇牛肉麵','Jiaben Beef Noodles','和平路552-2號','11:00–20:00',[3],'','LD',[1],['beefnoodle'],[],[],23.9786262,121.5999555,1],
+['綠杉純天然豆花','Lüshan Natural Tofu Pudding (Ji’an)','吉安鄉吉安路二段281號','10:00–22:00（週六、日 10:00–22:30）',[],'','S',[1],['icedouhua'],[],[],23.978363,121.566298,1],
+['Better Days BURGER 美好漢堡','Better Days Burger','建興街113號','11:00–14:00, 17:00–20:00',[1],'','LD',[2],['burger'],['checkpage'],[],23.99533,121.574735,1],
+['長健麵素食館','Changjian Vegetarian Noodles','建國路二段432號','11:00–14:00, 17:00–20:00',[2],'','LD',[1],['vegteppannoodle'],[],[],23.9932277,121.5744193,1],
 ];
 
 </script>
