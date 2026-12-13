@@ -956,6 +956,12 @@ thaimoon:['泰式料理：打拋豬、月亮蝦餅','泰式料理：打抛猪、
 vegpho:['素食越南河粉、越式素食','素食越南河粉、越式素食','vegetarian pho, Vietnamese vegetarian dishes','ベジタリアンフォー・ベトナム風精進料理','채식 쌀국수·베트남식 채식','เฝอมังสวิรัติ อาหารเจสไตล์เวียดนาม','phở chay, món chay kiểu Việt','pho vegetarian, hidangan vegetarian Vietnam','pho vegetariano, platos vegetarianos vietnamitas','pho végétarien, plats végétariens vietnamiens'],
 vegteppannoodle:['素食鐵板麵、鍋燒拉麵','素食铁板面、锅烧拉面','vegetarian iron-plate noodles, hot-pot ramen','精進鉄板麺・鍋焼きラーメン','채식 철판면·냄비 라멘','บะหมี่กระทะร้อนมังสวิรัติ ราเมนหม้อร้อน','mì chảo gang chay, mì ramen nồi nóng','mi hotplate vegetarian, ramen panci panas','fideos vegetarianos a la plancha, ramen en olla','nouilles végétariennes sur plaque, ramen en marmite'],
 });
+Object.assign(D,{
+friedcrab:['宵夜炸物：炸螃蟹、酸辣蝦、百頁豆腐','宵夜炸物：炸螃蟹、酸辣虾、百页豆腐','late-night fried food: fried crab, hot-and-sour shrimp, fried tofu','夜食の揚げ物：カニの唐揚げ・酸辣エビ・百頁豆腐','야식 튀김: 게튀김·새콤매콤 새우·두부튀김','ของทอดมื้อดึก ปูทอด กุ้งเปรี้ยวเผ็ด เต้าหู้ทอด','đồ chiên ăn khuya: cua chiên, tôm chua cay, đậu hũ chiên','gorengan larut malam: kepiting goreng, udang asam pedas, tahu goreng','fritos nocturnos: cangrejo frito, gambas agripicantes, tofu frito','fritures de nuit : crabe frit, crevettes aigres-piquantes, tofu frit'],
+choudoufumianxian:['臭豆腐、大腸麵線、豬血湯','臭豆腐、大肠面线、猪血汤','stinky tofu, pork intestine vermicelli, pork blood soup','臭豆腐・モツ入り麺線・豚血スープ','취두부·곱창 국수·선지국','เต้าหู้เหม็น หมี่ซั่วไส้หมู ซุปเลือดหมู','đậu hũ thối, miến lòng heo, canh tiết heo','tahu busuk, misua usus babi, sup darah babi','tofu apestoso, fideos finos con tripa, sopa de sangre de cerdo','tofu puant, vermicelles aux tripes, soupe au sang de porc'],
+frenchtoastbrunch:['起司煉乳法式吐司、鐵板麵、漢堡','起司炼乳法式吐司、铁板面、汉堡','cheese and condensed-milk French toast, iron-plate noodles, burgers','チーズ練乳フレンチトースト・鉄板麺・バーガー','치즈 연유 프렌치토스트·철판면·버거','เฟรนช์โทสต์ชีสนมข้น บะหมี่กระทะร้อน เบอร์เกอร์','bánh mì nướng kiểu Pháp phô mai sữa đặc, mì chảo gang, bánh burger','roti Prancis keju susu kental, mi hotplate, burger','torrija con queso y leche condensada, fideos a la plancha, hamburguesas','pain perdu fromage et lait concentré, nouilles sur plaque, burgers'],
+chickenwing:['炸雞翅、雞排、炸魷魚','炸鸡翅、鸡排、炸鱿鱼','fried chicken wings, chicken cutlet, fried squid','手羽先揚げ・鶏排・イカフライ','닭날개 튀김·대만식 치킨까스·오징어 튀김','ปีกไก่ทอด ไก่ทอดแผ่น ปลาหมึกทอด','cánh gà chiên, gà miếng chiên, mực chiên','sayap ayam goreng, ayam goreng pipih, cumi goreng','alitas de pollo fritas, filete de pollo frito, calamar frito','ailes de poulet frites, escalope de poulet frite, calmar frit'],
+});
 /* [店名, 拼音, 地址, 營業時間, 公休(0=日…6=六), 補充說明key, 餐別, 價位級, 菜名keys, 備註keys, 價格項, 緯度, 經度, 價位概估?]
    價格項：['d',菜名key,金額,單位key] / ['k',價格key,金額] */
 const RAW=[
@@ -1800,6 +1806,14 @@ const RAW=[
 ['綠杉純天然豆花','Lüshan Natural Tofu Pudding (Ji’an)','吉安鄉吉安路二段281號','10:00–22:00（週六、日 10:00–22:30）',[],'','S',[1],['icedouhua'],[],[],23.978363,121.566298,1],
 ['Better Days BURGER 美好漢堡','Better Days Burger','建興街113號','11:00–14:00, 17:00–20:00',[1],'','LD',[2],['burger'],['checkpage'],[],23.99533,121.574735,1],
 ['長健麵素食館','Changjian Vegetarian Noodles','建國路二段432號','11:00–14:00, 17:00–20:00',[2],'','LD',[1],['vegteppannoodle'],[],[],23.9932277,121.5744193,1],
+['宜蘭香炸螃蟹（慶豐店）','Yilan Fried Crab (Qingfeng, late night)','吉安鄉中山路三段386-1號','18:00–02:00',[2,3],'','D',[1],['friedcrab'],[],[],23.9790444,121.5687738,1],
+['海岸美女臭豆腐','Coast Beauty Stinky Tofu (Ji’an)','吉安鄉海岸路28號','11:00–19:40',[],'','LS',[1],['choudoufumianxian'],[],[],23.9632141,121.5904477,1],
+['貓語啡早午餐','Maoyufei Brunch (Ji’an)','吉安鄉中山路二段195號','06:30–14:00（週六、日 06:30–13:00）',[1],'','BL',[1],['frenchtoastbrunch'],[],[],23.972419,121.5804056,1],
+['平和小館','Pinghe Diner (Shoufeng)','壽豐鄉中華路二段53號1樓','11:00–14:00, 17:00–20:00',[6],'','LD',[1],['friedrice','stirfry'],[],[],23.8829325,121.5216899,1],
+['甄麵食館（壽豐店）','Zhen Noodle House (Shoufeng)','壽豐鄉壽豐路二段2-1號','09:30–14:00, 17:00–20:00',[0],'','LD',[1],['friedrice'],[],[],23.8720151,121.5123162,1],
+['佰元熱炒','Baiyuan Stir-fry (Ji’an)','吉安鄉建國路二段77-1號','17:00–00:00',[],'','D',[1],['stirfry'],[],[],23.9900358,121.5819398,1],
+['勇記炸雞翅','Yongji Fried Chicken Wings (Ji’an)','吉安鄉南埔八街28號','15:00–23:00',[1,2],'','DS',[1],['chickenwing'],[],[],23.9698542,121.5914971,1],
+['元寶小吃店','Yuanbao Eatery (Ji’an)','吉安鄉中原路一段226號','10:30–20:00',[],'','LD',[1],['wontonmian'],[],[],23.9800499,121.5863817,1],
 ];
 
 </script>
