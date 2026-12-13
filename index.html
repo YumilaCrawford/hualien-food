@@ -914,6 +914,10 @@ kongrouset:['滷爌肉飯、每日家常配菜簡餐','卤焢肉饭、每日家�
 jianjiaoluobo:['粉漿蛋餅、韭菜煎餃、蘿蔔糕','粉浆蛋饼、韭菜煎饺、萝卜糕','batter egg crepes, chive pan-fried dumplings, turnip cake','粉漿卵餅・ニラ焼き餃子・大根餅','반죽 계란전병·부추 군만두·무떡','แป้งไข่ม้วน เกี๊ยวซ่ากุยช่าย ขนมผักกาด','bánh trứng bột, sủi cảo hẹ chiên, bánh củ cải','dadar telur adonan, pangsit goreng kucai, kue lobak','crepes de huevo, empanadillas fritas de cebollino, pastel de nabo','crêpes aux œufs, raviolis grillés à la ciboulette, gâteau de navet'],
 tiramisu:['提拉米蘇、布朗尼、芋頭蛋糕','提拉米苏、布朗尼、芋头蛋糕','tiramisu, brownies, taro cake','ティラミス・ブラウニー・タロイモケーキ','티라미수·브라우니·토란 케이크','ทีรามิสุ บราวนี่ เค้กเผือก','tiramisu, bánh brownie, bánh khoai môn','tiramisu, brownies, kue talas','tiramisú, brownies, pastel de taro','tiramisu, brownies, gâteau au taro'],
 });
+Object.assign(D,{
+mianxianzong:['大腸麵線、客家肉粽','大肠面线、客家肉粽','pork intestine vermicelli, Hakka rice dumplings','モツ入り麺線・客家ちまき','곱창 국수·객가 쫑쯔','หมี่ซั่วไส้หมู บ๊ะจ่างแคะ','miến lòng heo, bánh ú Khách Gia','misua usus babi, bakcang Hakka','fideos finos con tripa de cerdo, zongzi hakka','vermicelles aux tripes de porc, zongzi hakka'],
+amisxiaochi:['原住民小吃：情人的眼淚炒蛋、山豬香腸、鹹豬肉','原住民小吃：情人的眼泪炒蛋、山猪香肠、咸猪肉','Indigenous dishes: nostoc egg scramble, wild boar sausage, salted pork','先住民料理（イシクラゲ卵炒め・猪ソーセージ・塩豚）','원주민 요리: 구슬말 계란볶음·멧돼지 소시지·소금 돼지고기','อาหารชนพื้นเมือง ไข่ผัดสาหร่ายน้ำตาคนรัก ไส้กรอกหมูป่า หมูเค็ม','món bản địa: trứng xào tảo nước mắt người tình, xúc xích heo rừng, thịt heo muối','masakan pribumi: telur orak nostoc, sosis babi hutan, babi asin','platos indígenas: huevos con nostoc, salchicha de jabalí, cerdo salado','plats autochtones : œufs brouillés au nostoc, saucisse de sanglier, porc salé'],
+});
 /* [店名, 拼音, 地址, 營業時間, 公休(0=日…6=六), 補充說明key, 餐別, 價位級, 菜名keys, 備註keys, 價格項, 緯度, 經度, 價位概估?]
    價格項：['d',菜名key,金額,單位key] / ['k',價格key,金額] */
 const RAW=[
@@ -1708,6 +1712,14 @@ const RAW=[
 ['蛋糕甜 Sweet Cake','Sweet Cake','榮正街78巷9-1號','10:00–20:00',[],'','S',[2],['cakes'],[],[],23.973835,121.598232,1],
 ['杜倫先生','Mr. Durian Mochi & Sweets','中華路23號','09:00–21:00',[],'','S',[2],['mochi'],[],[],23.976201,121.609346,1],
 ['霍爾Bagel手工麵包','Howl Bagel (Ji’an)','吉安鄉自立路二段50號','10:00–16:00（週一 10:00–15:00；週六 09:30–16:00；週日 09:30–16:30）',[],'','BL',[2],['bagel'],[],[],23.982148,121.593536,1],
+['吃得飽小火鍋','Chidebao Mini Hotpot (Fenglin)','鳳林鎮中和路208號','16:30–21:30',[6],'','D',[1],['minihotpot'],[],[],23.748488,121.450045,1],
+['福星港式燒臘店','Fuxing Cantonese BBQ (Fenglin)','鳳林鎮公正街32號','10:30–13:00',[0],'','L',[1],['shaola'],[],[],23.746178,121.449058,1],
+['拾渡早午餐','Shidu Brunch (Xincheng)','新城鄉北埔路197號','06:30–14:00',[],'','BL',[1],['brunch'],[],[],24.032971,121.604103,1],
+['穀司鐵板燒','Gusi Teppanyaki (Xincheng)','新城鄉北埔路110號1樓','11:30–14:00, 16:00–20:00（週一 16:00–20:00）',[3],'','LD',[2],['teppanyaki'],[],[],24.029006,121.605875,1],
+['馬克麵線（壽豐）','Mark’s Vermicelli (Shoufeng)','壽豐鄉壽豐路一段86號','08:00–16:00',[2,3],'','BL',[1],['mianxianzong'],[],[],23.869115,121.51017,1],
+['杋扎徠原住民小吃','Fanzalai Indigenous Eatery (Yanliao)','壽豐鄉台11線24號','11:00–14:30, 17:00–19:30',[3],'','LD',[2],['amisxiaochi'],[],[],23.919275,121.606151,1],
+['郭記港式燒臘','Guo’s Cantonese BBQ (Ji’an)','吉安鄉自強路218號','10:30–13:30, 16:30–19:30',[0],'','LD',[1],['shaola'],[],[],23.980676,121.587718,1],
+['胖鬍子鐵板燒','Fat Beard Teppanyaki','博愛街191號','11:30–15:00, 17:00–21:00',[2],'','LD',[2],['teppanyaki'],[],[],23.977132,121.606445,1],
 ];
 
 </script>
