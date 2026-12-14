@@ -46,6 +46,8 @@ html:not(:lang(zh)):not(:lang(ja)) body{font-family:system-ui,-apple-system,"Seg
 .lab{font-weight:700;font-size:14px;min-width:3.2em}
 .chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:15px;transition:transform .15s,background .2s,border-color .2s,box-shadow .2s}
 .chip small{color:var(--mute);font-size:12px;margin-left:4px}
+.wmeal{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:4px 0 10px}
+.wmeal .lab{font-weight:700;margin-right:2px}
 .chip:hover{transform:translateY(-2px)}
 .chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.15)}
 .chip[aria-pressed=true] small{color:#ddd}
@@ -2274,11 +2276,15 @@ function confetti(n){
     box.appendChild(p)}
   document.body.appendChild(box);setTimeout(()=>box.remove(),6000);
 }
+// Meal buttons on the wheel page share st.m with the main meal chips.
+const wheelMeals=()=>`<div class="wmeal"><span class="lab">${t('meal')}</span>${Object.entries(MEALS).map(([k,m])=>`<button class="chip" data-wm="${k}" aria-pressed="${st.m.has(k)}">${m.e} ${t(m.k)}</button>`).join('')}</div>`;
+GA.addEventListener('click',e=>{const b=e.target.closest('[data-wm]');if(!b)return;const k=b.dataset.wm;st.m.has(k)?st.m.delete(k):st.m.add(k);
+  const ks=Object.keys(MEALS);[...$('#mealChips').children].forEach((c,i)=>c.setAttribute('aria-pressed',st.m.has(ks[i])));render();if(gameStop){gameStop();gameStop=null}gameWheel()});
 function gameWheel(){
   const pool=visible();
-  if(!pool.length){area(`<p class="lead">${t('gNone')}</p>${back()}`);return}
+  if(!pool.length){area(`<h3>${t('gWheel')}</h3>${wheelMeals()}<p class="lead">${t('gNone')}</p>${back()}`);return}
   const picks=shuffle(pool).slice(0,16),n=picks.length,seg=Math.PI*2/n;
-  area(`<h3>${t('gWheel')}</h3>${legend()}<div class="wheelwrap"><canvas id="wheel" width="640" height="640"></canvas><div class="ptr">▼</div></div>
+  area(`<h3>${t('gWheel')}</h3>${wheelMeals()}${legend()}<div class="wheelwrap"><canvas id="wheel" width="640" height="640"></canvas><div class="ptr">▼</div></div>
    <div class="grow"><button class="btn go" id="spin">${t('gSpin')}</button><button class="btn" id="reshuf">🔀</button></div><div id="wres"></div>${back()}`);
   $('#reshuf').onclick=()=>gameWheel();
   const cv=$('#wheel'),cx=cv.getContext('2d');
