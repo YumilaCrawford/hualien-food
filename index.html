@@ -231,6 +231,12 @@ footer p{margin:4px 0}
 .rlist .amt{font-weight:700;color:var(--acc);margin-left:6px}
 .sub2{font-size:12.5px;color:var(--mute)}
 .gmenu{display:grid;gap:12px}
+.stonebar{display:flex;justify-content:center;gap:16px;margin:0 0 8px;font-size:15px}.stonebar span{color:var(--mute)}
+.stonewrap{position:relative;max-width:360px;margin:0 auto}
+#stone{display:block;width:100%;height:auto;border-radius:16px;touch-action:none;-webkit-user-select:none;user-select:none;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.smsg{position:absolute;left:12px;right:12px;top:30%;display:none;text-align:center;background:rgba(255,248,238,.94);border-radius:14px;padding:12px 14px;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+.smsg.on{display:block}.smsg.click{pointer-events:auto}.smsg p{margin:0 0 8px;font-weight:700}
+.stonehow{text-align:center;margin:8px 0}
 .gcard{text-align:left;border:2px solid var(--ink);background:var(--card);border-radius:18px;padding:14px 16px;display:grid;gap:4px;box-shadow:0 5px 0 rgba(43,33,24,.15);transition:transform .15s,box-shadow .15s}
 .gcard:hover{transform:translateY(-3px);box-shadow:0 8px 0 rgba(43,33,24,.15)}
 .gcard b{font-size:19px}.gcard span{color:var(--mute);font-size:14px}.gcard em{font-style:normal;font-size:12.5px;color:var(--acc);font-weight:700}
@@ -482,6 +488,13 @@ fSoon:['回報功能準備中，很快就能用。','回报功能准备中，很
 gTitle:['小遊戲','小游戏','Mini games','ミニゲーム','미니 게임','มินิเกม','Trò chơi nhỏ','Gim mini','Minijuegos','Mini-jeux'],
 gWheel:['🎡 今天吃什麼轉盤','🎡 今天吃什么转盘','🎡 Lunch wheel','🎡 今日のごはんルーレット','🎡 오늘 뭐 먹지 룰렛','🎡 วงล้อเลือกร้าน','🎡 Vòng quay chọn quán','🎡 Roda pilih makan','🎡 Ruleta de comida','🎡 Roue du repas'],
 gWheelD:['轉一下，讓命運決定吃哪間（會用你目前的篩選條件）。','转一下，让命运决定吃哪间（会用你目前的筛选条件）。','Spin and let fate pick (uses your current filters).','回して運命に任せよう（現在の絞り込み条件を使います）。','돌려서 운명에 맡겨 보세요(현재 필터 기준).','หมุนให้โชคชะตาเลือก (ใช้ตัวกรองปัจจุบัน)','Quay để số phận chọn (dùng bộ lọc hiện tại).','Putar dan biarkan takdir memilih (memakai filter saat ini).','Gira y deja que el destino elija (usa tus filtros actuales).','Tournez et laissez le destin choisir (selon vos filtres actuels).'],
+gStone:['🪨 七星潭疊石頭','🪨 七星潭叠石头','🪨 Qixingtan stone stacking','🪨 七星潭の石積み','🪨 치싱탄 돌 쌓기','🪨 ต่อหินที่ชายหาดชีซิงถัน','🪨 Xếp đá ở biển Thất Tinh Đàm','🪨 Menumpuk batu di Qixingtan','🪨 Apila piedras en Qixingtan','🪨 Empile les galets de Qixingtan'],
+gStoneD:['每次給你一顆形狀不同的石頭，疊越高越好，疊歪就會倒。','每次给你一颗形状不同的石头，叠越高越好，叠歪就会倒。','Get one odd-shaped stone at a time and stack as high as you can. Stack it crooked and it falls.','形の違う石が1つずつ出てきます。高く積むほど良し、傾くと崩れます。','모양이 다른 돌이 하나씩 나와요. 높이 쌓을수록 좋고, 삐뚤면 무너져요.','ได้หินรูปร่างต่างกันทีละก้อน ต่อให้สูงที่สุด ถ้าเอียงจะล้ม','Mỗi lần nhận một viên đá hình dạng khác nhau, xếp càng cao càng tốt, lệch là đổ.','Dapat satu batu berbentuk acak tiap giliran. Tumpuk setinggi mungkin, kalau miring akan runtuh.','Recibes una piedra de forma distinta cada vez. Apílalas lo más alto posible; si queda torcida, se cae.','Un galet de forme différente à chaque tour : empile le plus haut possible, s’il penche, tout tombe.'],
+gStoneIntro:['七星潭是一片圓石海灘，遊客常在這裡把石頭疊高，據說疊越高越好運。石頭請留在海灘，帶走是違法的。','七星潭是一片圆石海滩，游客常在这里把石头叠高，据说叠越高越好运。石头请留在海滩，带走是违法的。','Qixingtan is a pebble beach where visitors like to stack stones; it’s said the higher you stack, the better your luck. Leave the stones on the beach: taking them home is illegal.','七星潭は丸石の海岸で、訪れた人がよく石を積み上げます。高く積むほど運が良くなると言われています。石は浜に残してください（持ち帰りは違法です）。','치싱탄은 둥근 자갈 해변으로, 사람들이 돌을 높이 쌓곤 해요. 높이 쌓을수록 운이 좋아진다고 해요. 돌은 해변에 두고 가세요. 가져가는 건 불법이에요.','ชีซิงถันเป็นหาดหินกรวด นักท่องเที่ยวชอบต่อหินให้สูง เชื่อกันว่ายิ่งสูงยิ่งโชคดี กรุณาทิ้งหินไว้ที่หาด การนำกลับบ้านผิดกฎหมาย','Thất Tinh Đàm là bãi biển đá cuội, du khách hay xếp đá thật cao; người ta nói càng cao càng may mắn. Hãy để đá lại bãi biển, mang về là vi phạm pháp luật.','Qixingtan adalah pantai kerikil tempat pengunjung suka menumpuk batu; konon makin tinggi makin beruntung. Biarkan batu di pantai, membawanya pulang itu melanggar hukum.','Qixingtan es una playa de cantos rodados donde la gente apila piedras; dicen que cuanto más alto, más suerte. Deja las piedras en la playa: llevárselas es ilegal.','Qixingtan est une plage de galets où l’on aime empiler des pierres ; on dit que plus c’est haut, plus ça porte chance. Laisse les galets sur la plage : les emporter est interdit.'],
+gStoneHow:['石頭會左右移動：點一下就落下，或按住拖曳調整位置，放開就落下。','石头会左右移动：点一下就落下，或按住拖动调整位置，松开就落下。','The stone slides side to side: tap to drop it, or drag to aim and let go.','石は左右に動きます。タップで落とすか、ドラッグで位置を決めて指を離すと落ちます。','돌이 좌우로 움직여요. 탭하면 떨어지고, 드래그로 위치를 맞춘 뒤 손을 떼도 떨어져요.','หินจะเลื่อนซ้ายขวา แตะเพื่อปล่อย หรือลากเพื่อเล็งแล้วปล่อยนิ้ว','Viên đá trượt qua lại: chạm để thả, hoặc kéo để chỉnh vị trí rồi buông tay.','Batu bergeser ke kiri-kanan: ketuk untuk menjatuhkan, atau geser untuk membidik lalu lepaskan.','La piedra se mueve de lado a lado: toca para soltarla, o arrastra para apuntar y suelta.','Le galet glisse de gauche à droite : touche pour le lâcher, ou fais-le glisser pour viser puis relâche.'],
+gStoneH:['高度：#n# 顆','高度：#n# 颗','Height: #n#','高さ：#n#個','높이: #n#개','ความสูง: #n# ก้อน','Chiều cao: #n# viên','Tinggi: #n# batu','Altura: #n#','Hauteur : #n#'],
+gStone7:['✨ 疊到第 7 顆了！有人說情侶一起疊超過七層，感情會長長久久。','✨ 叠到第 7 颗了！有人说情侣一起叠超过七层，感情会长长久久。','✨ 7 stones! Some say couples who stack more than seven together will last.','✨ 7個目！カップルで7段より高く積むと長続きする、という話もあります。','✨ 7개 돌파! 연인이 함께 7층 넘게 쌓으면 오래간다는 말도 있어요.','✨ ครบ 7 ก้อนแล้ว! มีคนว่าคู่รักที่ต่อหินด้วยกันเกินเจ็ดชั้นจะรักกันยืนยาว','✨ Được 7 viên rồi! Có người nói cặp đôi cùng xếp quá bảy tầng sẽ bên nhau lâu dài.','✨ Sudah 7 batu! Katanya pasangan yang menumpuk lebih dari tujuh lapis bersama akan langgeng.','✨ ¡7 piedras! Dicen que las parejas que apilan más de siete juntas durarán.','✨ 7 galets ! On dit que les couples qui en empilent plus de sept ensemble resteront unis.'],
+gStoneOver:['倒了！這次疊了 #n# 顆。','倒了！这次叠了 #n# 颗。','It fell! You stacked #n#.','崩れた！今回は#n#個でした。','무너졌어요! 이번엔 #n#개.','ล้มแล้ว! รอบนี้ต่อได้ #n# ก้อน','Đổ rồi! Lần này xếp được #n# viên.','Runtuh! Kali ini #n# batu.','¡Se cayó! Apilaste #n#.','Tout est tombé ! Tu en as empilé #n#.'],
 gQuiz:['🧐 這道菜哪間賣？','🧐 这道菜哪间卖？','🧐 Which shop sells it?','🧐 どの店の料理？','🧐 어느 가게 메뉴일까?','🧐 ร้านไหนขายเมนูนี้?','🧐 Quán nào bán món này?','🧐 Toko mana yang menjualnya?','🧐 ¿Qué local lo vende?','🧐 Quelle adresse le sert ?'],
 gQuizD:['看菜名，猜是花蓮哪間店的招牌，共 5 題。','看菜名，猜是花莲哪间店的招牌，共 5 题。','Guess which Hualien shop serves the dish. 5 questions.','料理名から花蓮のどの店か当てよう。全5問。','메뉴를 보고 화롄의 어느 가게인지 맞혀 보세요. 총 5문제.','ทายว่าเมนูนี้เป็นของร้านไหนในฮวาเหลียน รวม 5 ข้อ','Đoán quán nào ở Hoa Liên bán món này. 5 câu.','Tebak toko mana di Hualien yang menjual hidangan ini. 5 soal.','Adivina qué local de Hualien sirve el plato. 5 preguntas.','Devinez quelle adresse de Hualien sert ce plat. 5 questions.'],
 gMem:['🃏 翻牌配對','🃏 翻牌配对','🃏 Memory match','🃏 神経衰弱','🃏 짝 맞추기','🃏 เกมจับคู่','🃏 Lật thẻ ghép đôi','🃏 Cocokkan kartu','🃏 Parejas de memoria','🃏 Jeu de paires'],
@@ -2252,7 +2265,7 @@ GA.addEventListener('click',e=>{
   const b=e.target.closest('[data-g]');if(!b)return;
   const g=b.dataset.g;
   const enter=f=>{if(!inSub())history.pushState({pg:'games',sub:1},'');f()};
-  if(g==='menu'){if(inSub())history.back();else showGameMenu()}else if(g==='wheel')enter(gameWheel);else if(g==='quiz')enter(gameQuiz);
+  if(g==='menu'){if(inSub())history.back();else showGameMenu()}else if(g==='wheel')enter(gameWheel);else if(g==='quiz')enter(gameQuiz);else if(g==='stone')enter(gameStone);else if(g==='stoneAgain')gameStone();
   else if(g==='map'){const id=+b.dataset.id;showPage('home');select(id,{mapView:true})}
 });
 let gameStop=null;
@@ -2261,6 +2274,7 @@ function showGameMenu(){
   const best=lsGet('hl-best',{});
   area(`<div class="gmenu">
    <button class="gcard" data-g="wheel"><b>${t('gWheel')}</b><span>${t('gWheelD')}</span></button>
+   <button class="gcard" data-g="stone"><b>${t('gStone')}</b><span>${t('gStoneD')}</span>${best.stone!=null?`<em>${fmt(t('gBest'),{b:best.stone})}</em>`:''}</button>
    <button class="gcard" data-g="quiz"><b>${t('gQuiz')}</b><span>${t('gQuizD')}</span>${best.quiz!=null?`<em>${fmt(t('gBest'),{b:best.quiz+' / 5'})}</em>`:''}</button>
   </div>`);
 }
@@ -2314,6 +2328,74 @@ function gameWheel(){
     raf2=requestAnimationFrame(f);
   };
   let raf2=0;gameStop=()=>cancelAnimationFrame(raf2);
+}
+/* 七星潭疊石頭 */
+function gameStone(){
+  if(gameStop){gameStop();gameStop=null}
+  const best=lsGet('hl-best',{});
+  area(`<h3>${t('gStone')}</h3><p class="lead stoneintro">${t('gStoneIntro')}</p>
+   <div class="stonebar"><b id="sh">${fmt(t('gStoneH'),{n:0})}</b><span id="sbest">${best.stone!=null?fmt(t('gBest'),{b:best.stone}):''}</span></div>
+   <div class="stonewrap"><canvas id="stone" width="720" height="960"></canvas><div id="smsg" class="smsg"></div></div>
+   <p class="sub2 stonehow">${t('gStoneHow')}</p>${back()}`);
+  const cv=$('#stone'),cx=cv.getContext('2d'),W=360,H=480,G=H-44,HOV=64;
+  const COLS=['#8d8f8a','#a7a49c','#6f7570','#b9b4a8','#5f6661','#cfc8b8','#7d756b','#9a958c'];
+  const stack=[];let cur=null,state='aim',cam=0,dir=1,score=0,raf=0,last=0,drag=null,msgT=0,fallT=0,lost=[];
+  const R=(a,b)=>a+Math.random()*(b-a);
+  const make=()=>{const n=stack.length,w=Math.max(46,R(66,118)-Math.min(n,12)*3),h=w*R(.3,.46),k=16,raw=[];
+    for(let i=0;i<k;i++)raw.push(1+R(-.09,.09));
+    const pts=raw.map((r,i)=>{const a=i/k*Math.PI*2,rr=(raw[(i+k-1)%k]+r+raw[(i+1)%k])/3,s=Math.sin(a);
+      return [Math.cos(a)*w/2*rr,s*h/2*rr*(Math.abs(s)>.75?.94:1)]});
+    return {x:W/2,y:HOV,w,h,pts,col:COLS[Math.floor(Math.random()*COLS.length)],rot:0,vx:0,vy:0,vr:0}};
+  const topY=()=>stack.length?stack[stack.length-1].y-stack[stack.length-1].h/2:G;
+  const drawStone=(s,sy)=>{cx.save();cx.translate(s.x,sy);cx.rotate(s.rot);cx.beginPath();
+    s.pts.forEach(([px,py],i)=>{const [nx,ny]=s.pts[(i+1)%s.pts.length],mx=(px+nx)/2,my=(py+ny)/2;i?cx.quadraticCurveTo(px,py,mx,my):cx.moveTo(mx,my)});
+    const [px,py]=s.pts[0],[nx,ny]=s.pts[1];cx.quadraticCurveTo(px,py,(px+nx)/2,(py+ny)/2);cx.closePath();
+    cx.fillStyle=s.col;cx.fill();cx.lineWidth=1.5;cx.strokeStyle='rgba(40,35,30,.35)';cx.stroke();
+    cx.beginPath();cx.ellipse(-s.w*.14,-s.h*.18,s.w*.26,s.h*.17,-.15,0,7);cx.fillStyle='rgba(255,255,255,.2)';cx.fill();cx.restore()};
+  const draw=()=>{
+    const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#bfe0f2');g.addColorStop(1,'#eef7fb');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+    const sea=G-120+cam;if(sea<H){cx.fillStyle='#2f7fa8';cx.fillRect(0,sea,W,H-sea);cx.strokeStyle='rgba(255,255,255,.45)';cx.lineWidth=2;
+      for(let i=0;i<3;i++){const y=sea+22+i*30;if(y>H)break;cx.beginPath();for(let x=0;x<=W;x+=10)cx.lineTo(x,y+Math.sin(x/22+i+last/700)*3);cx.stroke()}}
+    const gy=G+cam;if(gy<H){cx.fillStyle='#cbbfa9';cx.fillRect(0,gy,W,H-gy);cx.fillStyle='rgba(90,80,70,.25)';
+      for(let i=0;i<40;i++){const x=(i*73)%W,y=gy+8+((i*37)%40);if(y<H){cx.beginPath();cx.ellipse(x,y,5+(i%4),3,0,0,7);cx.fill()}}}
+    stack.forEach(s=>drawStone(s,s.y+cam));lost.forEach(s=>drawStone(s,s.y+cam));
+    if(cur&&state!=='over')drawStone(cur,state==='fall'?cur.y+cam:HOV);
+    if(cur&&state==='aim'){cx.setLineDash([4,6]);cx.strokeStyle='rgba(43,33,24,.3)';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(cur.x,HOV+cur.h/2+6);cx.lineTo(cur.x,topY()+cam-4);cx.stroke();cx.setLineDash([])}
+  };
+  const msg=(h,click)=>{const m=$('#smsg');if(!m)return;m.innerHTML=h;m.classList.toggle('on',!!h);m.classList.toggle('click',!!click)};
+  const over=()=>{state='over';const b=lsGet('hl-best',{});if(b.stone==null||score>b.stone){b.stone=score;lsSet('hl-best',b)}
+    $('#sbest').textContent=fmt(t('gBest'),{b:Math.max(score,b.stone)});
+    msg(`<p>${fmt(t('gStoneOver'),{n:score})}</p><button class="btn go" data-g="stoneAgain">${t('gAgain')}</button>`,true)};
+  const land=()=>{
+    const n=stack.length;cur.x+=R(-1,1)*(1.5+n*.45);cur.rot=R(-.05,.05);cur.y=topY()-cur.h/2+3;
+    if(n){const sup=stack[n-1];if(Math.abs(cur.x-sup.x)>(sup.w+cur.w)/2*.88){cur.vx=Math.sign(cur.x-sup.x)*60;cur.vy=-60;cur.vr=Math.sign(cur.x-sup.x)*2;lost.push(cur);cur=null;state='collapse';fallT=0;return}}
+    stack.push(cur);cur=null;
+    for(let k=stack.length-2;k>=0;k--){let m=0,mx=0;for(let j=k+1;j<stack.length;j++){const a=stack[j].w*stack[j].h;m+=a;mx+=a*stack[j].x}
+      const com=mx/m,d=com-stack[k].x;
+      if(Math.abs(d)>stack[k].w*.4){const sg=Math.sign(d);lost=stack.splice(k+1);lost.forEach((s,i)=>{s.vx=sg*R(50,110);s.vy=-R(20,80);s.vr=sg*R(1.5,3.2)*(i%2?1:.7)});state='collapse';fallT=0;return}}
+    score=stack.length;$('#sh').textContent=fmt(t('gStoneH'),{n:score});
+    if(score===7){msg(`<p>${t('gStone7')}</p>`);msgT=4.5}
+    cur=make();state='aim';
+  };
+  const step=tm=>{const dt=Math.min(.05,last?(tm-last)/1000:0);last=tm;
+    if(state==='aim'&&cur&&!drag){const sp=70+stack.length*9;cur.x+=dir*sp*dt;if(cur.x>W-cur.w/2-6){cur.x=W-cur.w/2-6;dir=-1}if(cur.x<cur.w/2+6){cur.x=cur.w/2+6;dir=1}}
+    if(state==='fall'){cur.vy+=1500*dt;cur.y+=cur.vy*dt;if(cur.y+cur.h/2>=topY()+3)land()}
+    if(state==='collapse'){fallT+=dt;lost.forEach(s=>{s.vy+=900*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.rot+=s.vr*dt;if(s.y+s.h/2>G){s.y=G-s.h/2;s.vy=0;s.vx*=.9;s.vr*=.85}});if(fallT>1.4)over()}
+    const want=Math.max(0,H*.56-topY());cam+=(want-cam)*Math.min(1,dt*4);
+    if(msgT>0){msgT-=dt;if(msgT<=0&&state!=='over')msg('')}
+    draw();raf=requestAnimationFrame(step)};
+  const lx=e=>{const r=cv.getBoundingClientRect();return (e.clientX-r.left)/(r.width||W)*W};
+  const drop=()=>{if(state!=='aim'||!cur)return;cur.y=HOV-cam;cur.vy=0;state='fall'};
+  cv.addEventListener('pointerdown',e=>{if(state!=='aim')return;e.preventDefault();drag={x0:lx(e),c0:cur.x,moved:false};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+  cv.addEventListener('pointermove',e=>{if(!drag||state!=='aim')return;const dx=lx(e)-drag.x0;if(Math.abs(dx)>4)drag.moved=true;cur.x=Math.min(W-cur.w/2-6,Math.max(cur.w/2+6,drag.c0+dx))});
+  const up=()=>{if(!drag)return;drag=null;drop()};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>{drag=null});
+  const key=e=>{if(state!=='aim'||!cur)return;
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();drag=drag||{kb:1};cur.x=Math.min(W-cur.w/2-6,Math.max(cur.w/2+6,cur.x+(e.key==='ArrowLeft'?-10:10)))}
+    else if(e.key===' '||e.key==='Enter'||e.key==='ArrowDown'){e.preventDefault();drag=null;drop()}};
+  document.addEventListener('keydown',key);
+  cx.setTransform(2,0,0,2,0,0);cur=make();draw();raf=requestAnimationFrame(step);
+  gameStop=()=>{cancelAnimationFrame(raf);document.removeEventListener('keydown',key)};
 }
 /* 猜是哪間店 */
 function gameQuiz(){
