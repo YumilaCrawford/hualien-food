@@ -2391,7 +2391,7 @@ function gameStone(){
     cur=make();state='aim';spm=stack.length>=3?R(.65,1.35):1;
   };
   const step=tm=>{const dt=Math.min(.05,last?(tm-last)/1000:0);last=tm;
-    if(state==='aim'&&cur){const n=stack.length,sp=(n<3?150+n*10:n<7?175+n*10:Math.min(380,235+(n-7)*18))*spm;cur.x+=dir*sp*dt;
+    if(state==='aim'&&cur){const n=stack.length,sp=(n<3?95+n*8:n<7?110+n*8:Math.min(260,155+(n-7)*12))*spm;cur.x+=dir*sp*dt;
       const re=()=>{if(n>=7)spm=R(.65,1.4)};if(cur.x>W-cur.w/2-6){cur.x=W-cur.w/2-6;dir=-1;re()}if(cur.x<cur.w/2+6){cur.x=cur.w/2+6;dir=1;re()}}
     if(wob){wob.t+=dt;wob.s.rot=wob.a*Math.exp(-wob.t*5)*Math.cos(wob.t*22);if(wob.t>.8){wob.s.rot=wob.a*.15;wob=null}}
     if(state==='fall'){cur.vy+=1500*dt;cur.y+=cur.vy*dt;if(cur.y+cur.h/2>=topY()+3)land()}
