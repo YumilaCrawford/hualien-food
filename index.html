@@ -237,6 +237,12 @@ footer p{margin:4px 0}
 .smsg{position:absolute;left:12px;right:12px;top:30%;display:none;text-align:center;background:rgba(255,248,238,.94);border-radius:14px;padding:12px 14px;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,.15)}
 .smsg.on{display:block}.smsg.click{pointer-events:auto}.smsg p{margin:0 0 8px;font-weight:700}
 .stonehow{text-align:center;margin:8px 0}
+.slb{max-width:360px;margin:14px auto 6px;background:var(--card,#fffaf2);border:1.5px solid rgba(43,33,24,.15);border-radius:14px;padding:10px 14px}
+.slb h4{margin:0 0 6px;font-size:16px}.slb ol{margin:0;padding:0;list-style:none}.slb li{display:flex;gap:8px;padding:4px 0;border-top:1px dashed rgba(43,33,24,.12);font-size:15px}
+.slb li:first-child{border-top:0}.slb .rk{width:26px;color:var(--mute);font-weight:700}.slb .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.slb .sc{font-weight:700}.slb li.me{color:#d9570f}
+.slb .mine,.slb .wait{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.lbf{display:flex;gap:6px;margin:0 0 8px}.lbf input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid rgba(43,33,24,.3);border-radius:10px}.lbf .btn{white-space:nowrap}
+.smsg .lbm{margin:0 0 8px;font-size:14px;font-weight:400}
 .gcard{text-align:left;border:2px solid var(--ink);background:var(--card);border-radius:18px;padding:14px 16px;display:grid;gap:4px;box-shadow:0 5px 0 rgba(43,33,24,.15);transition:transform .15s,box-shadow .15s}
 .gcard:hover{transform:translateY(-3px);box-shadow:0 8px 0 rgba(43,33,24,.15)}
 .gcard b{font-size:19px}.gcard span{color:var(--mute);font-size:14px}.gcard em{font-style:normal;font-size:12.5px;color:var(--acc);font-weight:700}
@@ -508,6 +514,16 @@ gQuizD:['看菜名，猜是花蓮哪間店的招牌，共 5 題。','看菜名�
 gMem:['🃏 翻牌配對','🃏 翻牌配对','🃏 Memory match','🃏 神経衰弱','🃏 짝 맞추기','🃏 เกมจับคู่','🃏 Lật thẻ ghép đôi','🃏 Cocokkan kartu','🃏 Parejas de memoria','🃏 Jeu de paires'],
 gMemD:['把美食圖案和名稱配成一對，越少步越好。','把美食图案和名称配成一对，越少步越好。','Match each food picture with its name — fewer moves is better.','料理の絵と名前をペアにしよう。少ない手数ほど高得点。','음식 그림과 이름을 짝지어 보세요. 적은 횟수일수록 좋아요.','จับคู่รูปอาหารกับชื่อ ยิ่งใช้ครั้งน้อยยิ่งดี','Ghép hình món ăn với tên — càng ít lượt càng tốt.','Cocokkan gambar makanan dengan namanya — makin sedikit langkah makin bagus.','Empareja cada imagen con su nombre: cuantos menos movimientos, mejor.','Associez chaque image à son nom : moins il y a de coups, mieux c’est.'],
 gSpin:['轉！','转！','SPIN!','回す！','돌려!','หมุน!','Quay!','Putar!','¡Girar!','Tourner !'],
+gLb:['🏆 排行榜','🏆 排行榜','🏆 Leaderboard','🏆 ランキング','🏆 랭킹','🏆 อันดับ','🏆 Bảng xếp hạng','🏆 Papan peringkat','🏆 Clasificación','🏆 Classement'],
+gLbWait:['排行榜準備中','排行榜准备中','Leaderboard coming soon','ランキング準備中','랭킹 준비 중','กำลังเตรียมตารางอันดับ','Bảng xếp hạng sắp ra mắt','Papan peringkat segera hadir','Clasificación próximamente','Classement bientôt disponible'],
+gLbName:['你的暱稱（最多12字）','你的昵称（最多12字）','Your nickname (max 12)','ニックネーム（12文字まで）','닉네임 (최대 12자)','ชื่อเล่น (ไม่เกิน 12 ตัว)','Biệt danh (tối đa 12 ký tự)','Nama panggilan (maks. 12)','Tu apodo (máx. 12)','Ton pseudo (12 max)'],
+gLbSend:['上傳成績','上传成绩','Submit score','スコアを登録','점수 등록','ส่งคะแนน','Gửi điểm','Kirim skor','Enviar puntuación','Envoyer le score'],
+gLbSent:['已上傳！','已上传！','Submitted!','登録しました！','등록했어요!','ส่งแล้ว!','Đã gửi!','Terkirim!','¡Enviado!','Envoyé !'],
+gLbErr:['上傳失敗，請稍後再試','上传失败，请稍后再试','Couldn’t submit, please try again later','登録できませんでした。後でもう一度お試しください','등록하지 못했어요. 잠시 후 다시 시도해 주세요','ส่งไม่สำเร็จ ลองใหม่ภายหลัง','Gửi không được, vui lòng thử lại sau','Gagal mengirim, coba lagi nanti','No se pudo enviar, inténtalo más tarde','Échec de l’envoi, réessaie plus tard'],
+gLbBad:['這個暱稱不能用，換一個吧','这个昵称不能用，换一个吧','That nickname can’t be used, try another','そのニックネームは使えません','이 닉네임은 쓸 수 없어요','ใช้ชื่อนี้ไม่ได้ ลองชื่ออื่น','Không dùng được biệt danh này','Nama itu tidak bisa dipakai','Ese apodo no se puede usar','Ce pseudo n’est pas autorisé'],
+gLbMine:['你的最佳：#b# 顆（第 #r# 名）','你的最佳：#b# 颗（第 #r# 名）','Your best: #b# (rank #r#)','あなたのベスト：#b#個（#r#位）','내 최고: #b#개 (#r#위)','ดีที่สุดของคุณ: #b# (อันดับ #r#)','Tốt nhất của bạn: #b# (hạng #r#)','Terbaikmu: #b# (peringkat #r#)','Tu mejor: #b# (puesto #r#)','Ton meilleur : #b# (rang #r#)'],
+gLbEmpty:['還沒有人上榜，來當第一個吧！','还没有人上榜，来当第一个吧！','No scores yet. Be the first!','まだ誰もいません。一番乗りしよう！','아직 기록이 없어요. 첫 번째가 되어 보세요!','ยังไม่มีใครเลย มาเป็นคนแรกกัน!','Chưa có ai, hãy là người đầu tiên!','Belum ada skor. Jadilah yang pertama!','Aún no hay puntuaciones. ¡Sé el primero!','Aucun score pour l’instant. Sois le premier !'],
+gLbLoad:['載入中…','载入中…','Loading…','読み込み中…','불러오는 중…','กำลังโหลด…','Đang tải…','Memuat…','Cargando…','Chargement…'],
 gAgain:['再玩一次','再玩一次','Play again','もう一度','다시 하기','เล่นอีกครั้ง','Chơi lại','Main lagi','Jugar otra vez','Rejouer'],
 gBack:['← 返回','← 返回','← Back','← 戻る','← 뒤로','← กลับ','← Quay lại','← Kembali','← Volver','← Retour'],
 gGo:['在地圖上看','在地图上看','Show on map','地図で見る','지도에서 보기','ดูบนแผนที่','Xem trên bản đồ','Lihat di peta','Ver en el mapa','Voir sur la carte'],
@@ -2339,13 +2355,28 @@ function gameWheel(){
 }
 /* 七星潭疊石頭 */
 const STONE_MS={3:'gStoneM3',5:'gStoneM5',7:'gStone7',8:'gStoneUp',10:'gStoneM10',12:'gStoneM12',15:'gStoneM15',20:'gStoneM20',30:'gStoneM30'};
+/* 疊石頭排行榜 */
+const LB={ok:true};
+const LB_BAD=['幹你','干你','操你','肏','屌','雞巴','鸡巴','靠北','靠杯','婊','賤人','贱人','強姦','强奸','畜生','智障','白癡','白痴','廢物','废物','王八','fuck','shit','bitch','cunt','dick','nigg','fag','porn','penis','pussy','asshole','rape','nazi','hitler','sex','xxx'];
+const lbClean=v=>Array.from(String(v).replace(/[<>&"'`\\\u0000-\u001f\u007f]/g,'').replace(/\s+/g,' ').trim()).slice(0,12).join('');
+const lbBad=v=>{const x=v.toLowerCase().replace(/[\s._\-*]/g,'');return LB_BAD.some(w=>x.includes(w))};
+async function lbSend(name,score){if(!SB_ON)return false;try{const r=await fetch(`${SB_URL}/rest/v1/stone_scores`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({name,score})});return r.ok}catch(e){return false}}
+async function lbShow(){const el=$('#slb');if(!el)return;el.innerHTML=`<h4>${t('gLb')}</h4><p class="wait">${t('gLbLoad')}</p>`;
+  let rows=null;if(SB_ON){try{const r=await fetch(`${SB_URL}/rest/v1/stone_scores?select=name,score,created_at&order=score.desc,created_at.asc&limit=300`,{headers:{apikey:SB_KEY}});if(r.ok)rows=await r.json()}catch(e){}}
+  const el2=$('#slb');if(!el2)return;
+  if(!Array.isArray(rows)){LB.ok=false;el2.innerHTML=`<h4>${t('gLb')}</h4><p class="wait">${t('gLbWait')}</p>`;return}
+  LB.ok=true;const seen=new Set(),list=[];rows.forEach(x=>{if(!seen.has(x.name)){seen.add(x.name);list.push(x)}});
+  const me=lsGet('hl-lb',{});
+  const li=list.slice(0,10).map((x,i)=>`<li class="${x.name===me.name?'me':''}"><span class="rk">${i+1}</span><span class="nm">${esc(x.name)}</span><span class="sc">🪨 ${x.score|0}</span></li>`).join('');
+  const mine=me.name&&me.best?`<p class="mine">${fmt(t('gLbMine'),{b:me.best,r:list.filter(x=>x.score>me.best).length+1})}</p>`:'';
+  el2.innerHTML=`<h4>${t('gLb')}</h4>${li?`<ol>${li}</ol>`:`<p class="wait">${t('gLbEmpty')}</p>`}${mine}`}
 function gameStone(){
   if(gameStop){gameStop();gameStop=null}
   const best=lsGet('hl-best',{});
   area(`<h3>${t('gStone')}</h3><p class="lead stoneintro">${t('gStoneIntro')}</p>
    <div class="stonebar"><b id="sh">${fmt(t('gStoneH'),{n:0})}</b><span id="sbest">${best.stone!=null?fmt(t('gBest'),{b:best.stone}):''}</span></div>
    <div class="stonewrap"><canvas id="stone" width="720" height="960"></canvas><div id="smsg" class="smsg"></div></div>
-   <p class="sub2 stonehow">${t('gStoneHow')}</p>${back()}`);
+   <p class="sub2 stonehow">${t('gStoneHow')}</p><div id="slb" class="slb"></div>${back()}`);
   const cv=$('#stone'),cx=cv.getContext('2d'),W=360,H=480,G=H-44,HOV=64;
   const COLS=['#8d8f8a','#a7a49c','#6f7570','#b9b4a8','#5f6661','#cfc8b8','#7d756b','#9a958c'];
   const stack=[];let cur=null,state='aim',cam=0,dir=1,score=0,raf=0,last=0,msgT=0,fallT=0,lost=[],spm=1,wob=null;
@@ -2375,7 +2406,11 @@ function gameStone(){
   const msg=(h,click)=>{const m=$('#smsg');if(!m)return;m.innerHTML=h;m.classList.toggle('on',!!h);m.classList.toggle('click',!!click)};
   const over=()=>{state='over';const b=lsGet('hl-best',{});if(b.stone==null||score>b.stone){b.stone=score;lsSet('hl-best',b)}
     $('#sbest').textContent=fmt(t('gBest'),{b:Math.max(score,b.stone)});
-    msg(`<p>${fmt(t('gStoneOver'),{n:score})}</p><button class="btn go" data-g="stoneAgain">${t('gAgain')}</button>`,true)};
+    const canSend=LB.ok&&score>=1;
+    msg(`<p>${fmt(t('gStoneOver'),{n:score})}</p>${canSend?`<div class="lbf"><input id="lbn" maxlength="12" autocomplete="nickname" placeholder="${esc(t('gLbName'))}" value="${esc(lsGet('hl-nick',''))}"><button class="btn" id="lbs">${t('gLbSend')}</button></div><p class="lbm" id="lbm"></p>`:''}<button class="btn go" data-g="stoneAgain">${t('gAgain')}</button>`,true);
+    if(canSend){const sc=score;$('#lbs').addEventListener('click',async()=>{const b=$('#lbs'),m=$('#lbm'),nm=lbClean($('#lbn').value);
+      if(!nm||lbBad(nm)){m.textContent=t('gLbBad');return}b.disabled=true;lsSet('hl-nick',nm);
+      const ok=await lbSend(nm,sc);if(ok){m.textContent=t('gLbSent');b.textContent=t('gLbSent');const me=lsGet('hl-lb',{});if(!(me.best>=sc)||me.name!==nm){lsSet('hl-lb',{name:nm,best:Math.max(sc,me.name===nm?me.best||0:0)})}lbShow()}else{m.textContent=t('gLbErr');b.disabled=false}})}};
   const land=()=>{
     const n=stack.length;cur.x+=R(-1,1)*Math.min(8,n<3?1.5:n<7?2.5+n*.3:3.5+(n-7)*.5);cur.rot=R(-.05,.05);cur.y=topY()-cur.h/2+3;
     if(n){const sup=stack[n-1],off=cur.x-sup.x,r=Math.abs(off)/(sup.w/2);
@@ -2404,7 +2439,7 @@ function gameStone(){
   const key=e=>{if(state!=='aim'||!cur)return;
     if(e.key===' '||e.key==='Enter'||e.key==='ArrowDown'){e.preventDefault();drop()}};
   document.addEventListener('keydown',key);
-  cx.setTransform(2,0,0,2,0,0);cur=make();draw();raf=requestAnimationFrame(step);
+  cx.setTransform(2,0,0,2,0,0);cur=make();draw();raf=requestAnimationFrame(step);lbShow();
   gameStop=()=>{cancelAnimationFrame(raf);document.removeEventListener('keydown',key)};
 }
 /* 猜是哪間店 */
